@@ -34,7 +34,8 @@ public static class BuildTown{
   PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android,"com.townstudio.startuptycoon");
   EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene("Assets/Neighborhood.unity",true)};
   AssetDatabase.SaveAssets();
-  var result=BuildPipeline.BuildPlayer(new[]{"Assets/Neighborhood.unity"},android?"Build/StartupTycoon.apk":"Build/Windows/Startup Tycoon.exe",android?BuildTarget.Android:BuildTarget.StandaloneWindows64,BuildOptions.None);
+  var result=BuildPipeline.BuildPlayer(new[]{"Assets/Neighborhood.unity"},android?"Build/3D/StartupTycoon.apk":"Build/3D/Windows/Startup Tycoon.exe",android?BuildTarget.Android:BuildTarget.StandaloneWindows64,BuildOptions.None);
   if(result.summary.result!=BuildResult.Succeeded)throw new Exception("Build failed");
  }
 }
+
