@@ -15,7 +15,46 @@ public sealed class District {
    if(j<7)O(p,x+Cos(a)*r,h-.56f+j*.143f,z+Sin(a)*r,1.41f,1.36f,1.28f,j>4?"9ABB29":j>2?"68A41C":"418424");
   }
   O(p,x,h+.4f,z,1.53f,1.22f,1.54f,"8EBB21");
+  for(int j=0;j<38;j++){
+   float a=j*2.4f,u=(j+.5f)/38f,ring=1.04f*Sqrt(1-u*u);
+   var tuft=O(p,x+Cos(a)*ring,h-.189f+u*1.04f,z+Sin(a)*ring,.556f,.403f,.533f,j%3==0?"7FAD22":j%3==1?"9BBE24":"5F9524");
+   tuft.localEulerAngles=new(18,j*23,43);
+  }
  }
+ void FinishFront(Transform p,float w,string trim,int index){
+  string iron=index==2?"987452":"3F3029";
+  for(int i=-1;i<=1;i+=2){
+   for(int j=0;j<2;j++){
+    float post=i*w*(j==0?.134f:.372f);
+    B(p,post,1.12f,-.054f,.069f,2.24f,.105f,iron);
+    B(p,post-.012f,1.12f,-.109f,.014f,2.24f,.009f,"BC9671");
+   }
+   B(p,i*w*.298f,.093f,-.069f,w*.343f,.186f,.159f,iron);
+   B(p,i*w*.299f,.195f,-.09f,w*.35f,.048f,.196f,"DFB17F");
+   B(p,i*.102f,1.012f,-.115f,.033f,.446f,.037f,"DBAD63");
+   for(int j=0;j<2;j++)B(p,i*.102f,.823f+.369f*j,-.062f,.041f,.032f,.109f,"C69958");
+   if(index<2){
+    B(p,i*w*.302f,.243f,-.39f,.992f,.468f,.525f,"774728");
+    for(int j=0;j<4;j++)B(p,i*w*.302f,.081f+j*.112f,-.67f,1.041f,.085f,.056f,j%2==0?"C67B3D":"AB612F");
+    for(int j=0;j<8;j++){
+     float xx=i*w*.302f+(j%4-1.5f)*.226f;
+     O(p,xx,.49f,-.299f-j/4*.21f,.234f,.241f,.217f,index==1?(j%2==0?"599025":"76A62E"):colors[(j*3+1)%5]);
+    }
+   }
+  }
+  B(p,0,1.996f,-.044f,w-.33f,.064f,.09f,iron);
+  B(p,0,1.02f,-.062f,.042f,2.04f,.063f,iron);
+  B(p,0,.031f,-.201f,w*.276f,.063f,.425f,"DEC09A");
+  if(index<2){
+   B(p,0,3.997f,-.086f,w-.12f,.085f,.194f,trim);
+   B(p,0,2.862f,-.114f,w-.23f,.056f,.22f,"FFDB86");
+   for(int k=0;k<16;k++){
+    float xx=w*((k+.5f)/16-.5f);
+    O(p,xx,2.116f,-.89f,w/16,.132f,.093f,k%2==0?trim:"FFEDCC");
+   }
+  }
+ }
+
  void Facade(float x,float w,int index,float left,float right){
   Transform p=Node(town,"Shop",x,0,-6.29f);
   string trim=index switch{0=>"DC2527",1=>"D66213",2=>"DDC2A0",_=>"246EBC"};
@@ -27,6 +66,7 @@ public sealed class District {
    B(p,k*w*.19f,5.24f,-.08f,w*.12f,1.076f,.08f,"406583");
    B(p,k*w*.19f,5.24f,-.13f,.046f,1.1f,.048f,"EAD4BB");
   }
+  FinishFront(p,w,trim,index);
   Print(p,0,2.02f,0,w,4.04f,"city",left,71,right-left,195);
   for(int i=-1;i<=1;i+=2){
    B(p,i*(w*.5f-.125f),2,-.12f,.25f,4,.34f,trim);
@@ -74,6 +114,10 @@ public sealed class District {
   for(int i=0;i<5;i++){
    float x=3+i*6;if(i==1)continue;
    B(p,x,1.39f,-11.78f,.081f,2.78f,.081f,"203049");B(p,x,.22f,-11.78f,.23f,.44f,.23f,"253551");
+   for(int dx=-1;dx<=1;dx+=2)for(int dz=-1;dz<=1;dz+=2)B(p,x+dx*.158f,2.8f,-11.78f+dz*.158f,.036f,.474f,.036f,"1A2740");
+   B(p,x,2.562f,-11.78f,.367f,.058f,.367f,"23344A");
+   O(p,x,3.13f,-11.78f,.37f,.211f,.37f,"20314B");
+   O(p,x,3.265f,-11.78f,.082f,.151f,.082f,"D49A46");
    B(p,x,2.8f,-11.78f,.31f,.42f,.31f,"FFF6BE");B(p,x,3.05f,-11.78f,.46f,.1f,.46f,"23344A");
   }
   stall=Node(p,"Stall",8.37f,0,-12.18f);
@@ -116,6 +160,3 @@ public sealed class District {
   for(int i=0;i<3;i++)upgrades[i].gameObject.SetActive(!s.Inside&&s.level>i);
  }
 }
-
-
-

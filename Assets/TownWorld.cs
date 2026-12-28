@@ -11,9 +11,24 @@ public partial class Town {
  float elapsed;
  bool Talking=>panel>=0&&panel<10;
  Vector3 World(Vector2 v)=>new(v.x/70,0,-v.y/70);
+ Light sun;
+ void LightStreet(){
+  QualitySettings.shadows=ShadowQuality.All;
+  QualitySettings.shadowResolution=ShadowResolution.VeryHigh;
+  QualitySettings.shadowDistance=48;
+  QualitySettings.shadowCascades=2;
+  QualitySettings.antiAliasing=4;
+  sun=new GameObject("Afternoon sun").AddComponent<Light>();
+  sun.type=LightType.Directional;sun.shadows=LightShadows.Soft;
+  sun.color=new Color(1,.88f,.71f);sun.intensity=1.1f;
+  sun.shadowBias=.026f;sun.shadowNormalBias=.22f;
+  sun.transform.rotation=Quaternion.Euler(48,54,0);
+  RenderSettings.sun=sun;
+ }
  void CreateWorld(){
   eye=GetComponent<Camera>();yaw=180;eye.backgroundColor=new Color(.55f,.79f,.98f);
   eye.nearClipPlane=.05f;eye.farClipPlane=70;
+  LightStreet();
   city=new District();player=new Citizen(-1);courier=new Citizen(0);commuter=new Citizen(12);
   for(int i=0;i<10;i++)if(ids[i]>=0)locals[i]=new Citizen(ids[i]);
  }
@@ -46,9 +61,11 @@ public partial class Town {
   actor.root.rotation=Quaternion.Euler(0,speed>0?-90:90,0);
   actor.Pose(panel<0?Mathf.Abs(speed)*Time.deltaTime:0,false,false,clock);
  }
- 
+
  void LateUpdate(){
   city.Show(s);
+  sun.shadowStrength=Talking?.28f:s.Inside?.36f:.72f;
+  Shader.SetGlobalFloat("_CloseUp",Talking?1:0);
   Shader.SetGlobalVector("_Hero",World(Pos));
   Shader.SetGlobalFloat("_Inside",s.Inside?1:0);
   float ratio=Screen.height/(1280*Scale);
@@ -59,6 +76,7 @@ public partial class Town {
   var hero=player.root;
   hero.position=pos;
   hero.rotation=Quaternion.RotateTowards(hero.rotation,Quaternion.Euler(0,yaw,0),Time.deltaTime*840);
+  player.Expression(dialog?clock-opened+1.4f:clock,false);
   player.Pose(travel.magnitude/70,s.phase==2||handling==1,false,clock);
   if(handling!=0){
    float t=Mathf.Clamp01((clock-started)/.72f);
@@ -83,8 +101,9 @@ public partial class Town {
     float t=Mathf.Clamp01((clock-opened)*4);
     c.root.position=focus+new Vector3(.407f+.25f*(1-t),-.779f+.082f*Mathf.Sin(t*Mathf.PI),0);
     c.root.rotation=Quaternion.Euler(0,45,0);
- 
+
    }
+   c.Expression(dialog?clock-opened+1.31f:clock+i,dialog&&clock-opened<4.8f);
    c.Pose(0,false,dialog,clock+i);
    if(dialog)c.head.localRotation*=Quaternion.Euler(0,-14,0);
   }
@@ -94,8 +113,3 @@ public partial class Town {
   eye.transform.position=focus-eye.transform.forward*(dialog?2.91f:23);
  }
 }
-
-
-
-
-

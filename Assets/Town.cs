@@ -179,8 +179,17 @@ public partial class Town:MonoBehaviour {
   frame.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0);frame.Apply();
   File.WriteAllBytes(Path.Combine(Application.dataPath,"..","..",file+".png"),frame.EncodeToPNG());Destroy(frame);
  }
+ System.Collections.IEnumerator Record(){
+  for(int frame=0;frame<120;frame++){
+   yield return new WaitForEndOfFrame();
+   Capture("Frames/Take"+frame.ToString("D3"));
+  }
+  Time.captureFramerate=0;
+ }
  System.Collections.IEnumerator Verify(){
   var original=s;
+  bool record=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-townClip")>=0;
+  if(record){Time.captureFramerate=24;StartCoroutine(Record());}
   s=new RunState();Snap();
   yield return new WaitForSeconds(.5f);
   yield return new WaitForEndOfFrame();Capture("Plaza");
@@ -193,6 +202,7 @@ public partial class Town:MonoBehaviour {
    while(handling!=0)yield return null;
    yield return new WaitForSeconds(.4f);
    yield return new WaitForEndOfFrame();Capture("Shift"+step);
+   if(step==0){yield return new WaitForSeconds(record?3.45f:.22f);yield return new WaitForEndOfFrame();Capture("Reply");}
    if(panel>=0)Act(step);
   }
   if(s.cash!=150||s.day!=2||s.phase!=0)throw new System.Exception("Shift totals failed");
@@ -201,11 +211,3 @@ public partial class Town:MonoBehaviour {
   s=original;Snap();Application.Quit();
  }
 }
-
-
-
-
-
-
-
-

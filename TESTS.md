@@ -13,3 +13,9 @@ Android APK compiled. Device installation, touch, profiling, save restoration, s
 The final Windows player completed the scripted first shift in a rendered 504 x 896 window. The shift assertion passed with cash 150, day 2 and phase 0. The economy suite passed in both build targets. Movement uses a distance-driven procedural gait with two-link leg bending. Visual checks covered the plaza, walking, stocking and conversation views. The test directly invokes dialogue actions. It does not measure foot sliding or check manual input.
 
 The 3D screenshot set is in Build/3D. Plaza and Walking show the street. Shift0, Shift3 and Shift4 cover employer, checkout and payday. Handling1 and Handling2 show the reach animation. Meet5 through Meet9 are staged conversation checks for the other roles. No Android hardware tests were run.
+
+## Studio visual update
+
+Windows and Android builds succeeded in Unity 6000.3.31f1. BuildTown.Test passed on both targets. The scripted Windows shift ended at 150 cash on day 2 in phase 0. The Windows archive contains 142 files matching the build folder count. Android apksigner verified the v2 signature. Android hardware performance, shadows and input remain untested.
+
+The silent Street.mp4 clip was encoded from 120 consecutive Unity frames and decoded successfully at 24 fps over five seconds. Windows screenshots and video are in Build/Studio. The walkthrough uses scripted movement and actions without save writes. Visual review found improvements in face alignment, clothing clarity and shadows. Hair, shoulder seams, glasses during blinks and background texture resolution still differ from the concept art. Expressions use timed animation rather than voice tracks.

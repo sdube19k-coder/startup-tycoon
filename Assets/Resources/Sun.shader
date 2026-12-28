@@ -1,22 +1,44 @@
 Shader "Town/Sun" {
  Properties { _MainTex("Artwork",2D)="white"{} }
  SubShader { Tags{"RenderType"="Opaque"} Pass {
+ Tags {"LightMode"="ForwardBase"}
  Cull Off
  CGPROGRAM
  #pragma vertex vert
+ #pragma multi_compile_fwdbase nolightmap nodirlightmap nodynlightmap novertexlight
+ #pragma target 3.0
  #pragma fragment frag
  #include "UnityCG.cginc"
+#include "AutoLight.cginc"
+ float _CloseUp;float _Vowel;
  sampler2D _MainTex;
  float3 _Hero;float _Inside;
- struct data { float4 p:SV_POSITION; float4 c:COLOR; float2 uv:TEXCOORD0; float3 n:TEXCOORD1;float3 world:TEXCOORD2; };
- data vert(appdata_full a){
- data o;o.world=mul(unity_ObjectToWorld,a.vertex).xyz;o.p=UnityObjectToClipPos(a.vertex);o.c=a.color;o.uv=a.texcoord.xy;o.n=UnityObjectToWorldNormal(a.normal);return o;}
+ struct data { float4 pos:SV_POSITION; float4 c:COLOR; float2 uv:TEXCOORD0; float3 n:TEXCOORD1;float3 world:TEXCOORD2; SHADOW_COORDS(3) float2 lip:TEXCOORD4; };
+ data vert(appdata_full v){
+ data o;o.world=mul(unity_ObjectToWorld,v.vertex).xyz;o.pos=UnityObjectToClipPos(v.vertex);o.c=v.color;o.uv=v.texcoord.xy;o.n=UnityObjectToWorldNormal(v.normal); o.lip=v.texcoord1.xy; TRANSFER_SHADOW(o) return o;}
  float4 frag(data i):SV_Target{
  float3 n=normalize(i.n);
- float light=dot(n,normalize(float3(-0.55,0.85,-0.45)));
+ float3 l=normalize(_WorldSpaceLightPos0.xyz);
+ float light=dot(n,l);
+ float3 view=normalize(UNITY_MATRIX_V[2].xyz);
+ float rim=pow(1-saturate(dot(view,n)),3);
+ float vis=SHADOW_ATTENUATION(i);
+ float sun=saturate(.23+.95*light)*vis;
  float3 tex=tex2D(_MainTex,i.uv).rgb;
- float3 shade=lerp(float3(.52,.57,.69),float3(1.16,1.11,1.04),saturate(.42+light*.7));
+ float3 shade=lerp(float3(.51,.55,.68),float3(.73,.72,.76),.5+.5*n.y)+sun*float3(.47,.407,.302);
+ shade=lerp(shade,.34+shade*.71,_CloseUp);
+ shade+=rim*float3(.28,.21,.16)*saturate(light+.6);
+
  float3 color=lerp(i.c.rgb,tex*lerp(float3(1,1,1),i.c.rgb,step(.999,i.c.a)),i.c.a)*shade;
+ if(_Vowel>.03){
+ float2 mouth=float2(i.lip.x/(.215+.053*_Vowel),(i.lip.y+.006-i.lip.x*i.lip.x*.19)/(.007+.04*_Vowel));
+ float shape=length(mouth);
+ float3 cavity=lerp(float3(.205,.038,.036),float3(.96,.80,.67),smoothstep(.19,.39,mouth.y)*smoothstep(.0,.33,1-abs(mouth.x)));
+ color=lerp(color,cavity*shade,(1-smoothstep(.77,1.1,shape))*saturate(_Vowel*4));
+ }
+ float sheen=pow(saturate(dot(n,normalize(view+l))),24)*vis;
+ color+=float3(.093,.073,.056)*sheen;
+ color+=rim*.042*float3(1,.82,.62);
  if(i.world.y<.018){
  float2 pt=i.world.xz;
  float ao=saturate(abs(pt.y+6.1)*.72);
@@ -35,10 +57,10 @@ Shader "Town/Sun" {
  color*=lerp(.79,1.0,ao)*(.91+.061*tile);
  }
  color*=.936+.064*saturate(i.world.y*2.4);
- 
+
  return float4(color,1);}
  ENDCG
- } }
+ }
+ UsePass "Legacy Shaders/VertexLit/SHADOWCASTER"
+ }
 }
-
-

@@ -9,3 +9,9 @@ These are 2D textures. No purchased assets, third-party character models or audi
 ## 3D update
 
 The builder in Citizen.cs uses articulated 3D profiles and meshes with texture regions from cast.png and support.png (copies of supplied ref0 and ref1), the h0 player view and NPC clothing crops. District.cs maps regions of city.png and shop.png to building facades, signage and shelves. Model.cs and Sun.shader implement geometry and stylized shading. The game does not require external asset downloads. The earlier sprite and background descriptions above refer to the prior build.
+
+## Studio character and lighting update
+
+PortraitAtlas.png and GarmentAtlas.png are generated texture sheets adapted from the three supplied boards in SourceArt (ref0, ref1, ref3). Each sheet has two rows of four cells. The first row contains Sushil, Shyamlal, Panditji and Arjun. The second contains Meera, Kavya, the clerk and the customer. Landmark positions for each head are in Citizen.cs. Portrait.cs drives the head mesh. Atelier.cs adds curved locks of hair, clothing trim and accessories. These are interpretations of the boards. There are no imported character rigs or recorded voices.
+
+The previous sprite and cast sheets remain available for reference. The Studio build uses the new textures on the character meshes. The plaza and interior use procedural geometry, the existing facade and shop textures, a Unity directional light, real-time shadows and a custom shader for fill and rim lighting.
