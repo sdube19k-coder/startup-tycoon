@@ -1,35 +1,29 @@
 using UnityEngine;
 using static Model;
 using static UnityEngine.Mathf;
-public sealed class Citizen {
+public sealed partial class Citizen {
  public Transform root,body,head,parcel;
  Transform[] thigh=new Transform[2],shin=new Transform[2],foot=new Transform[2],upper=new Transform[2],lower=new Transform[2];
  float cycle,blend;
  static readonly float[] tube={.05f,.91f,1,.98f,.91f,.85f,.82f,.76f,.08f};
- static readonly float[] oval={.1f,.61f,.83f,.94f,1,1,.98f,.93f,.77f,.56f,.05f};
- static Rect Crop(string key,float x,float y,float w,float h){
-  var a=Resources.Load<Texture2D>(key);return new(x/a.width,y/a.height,w/a.width,h/a.height);
- }
  public Citizen(int id){
   bool hero=id==-1,woman=id is 1 or 3 or 10 or 12,large=id==5||id==7;
-  string key=hero?"h0":"npc"+id;
-  string shirt=id switch{-1=>"B62320",0=>"FFBF15",1=>"F6E1CC",3=>"272944",5=>"FFF0CF",7=>"DBBFB4",10=>"92B5ED",_=>"FC8798"};
+  string key="GarmentAtlas";
+  string shirt=id switch{-1=>"B62320",0=>"FFBF15",1=>"F6E1CC",3=>"272944",5=>"FFF0CF",7=>"DFBEA8",10=>"92B5ED",_=>"FC8798"};
   string pants=id switch{-1=>"403936",5=>"625158",1=>"35496D",12=>"EBCBAC",_=>"23253B"};
   string skin="ED985D",hair="27191D",shoe=hero?"F6EAE1":id is 0 or 1?"FFEED3":"282028";
   float width=large?.55f:woman?.38f:.45f;
   root=Node(null,hero?"Sushil":"Citizen "+id);
   body=Node(root,"Pelvis",0,.80f,0);
-  O(root,.06f,.017f,.04f,.65f,.011f,.354f,"947C6C");
-  O(body,0,.05f,0,width,.25f,.29f,pants);
+
+  O(body,0,.05f,0,width*.86f,.193f,.25f,pants);
   var chest=Node(body,"Chest");
-  Rect region=id switch{
-   -1=>new(.225f,.193f,.55f,.283f),7=>new(.23f,.21f,.54f,.435f),5=>new(.20f,.20f,.60f,.368f),
-   1=>new(.24f,.216f,.52f,.42f),_=>new(.235f,.22f,.53f,.29f)};
-  float hem=id==7?-.16f:id==1?-.115f:0;
-  Form(chest,0,hem,0,width,.64f-hem,large?.431f:.346f,"FFFFFF",new[]{.88f,.99f,.98f,.95f,.99f,1,.96f,.82f,.32f},key,region,1,id==7?"703E29":id==1?"674037":shirt);
+  int tile=id switch{-1=>0,7=>1,5=>2,0=>3,1=>4,3=>5,10=>6,_=>7};
+  Rect region=new((tile%4)*.25f+.006f,(tile/4)*.5f+.008f,.238f,.484f);
+  float hem=id==7?-.16f:id==1?-.115f:id==5?-.061f:-.011f;
+  Form(chest,0,hem,0,width,.64f-hem,large?.431f:.346f,"FFFFFF",new[]{.92f,.993f,.98f,.961f,.943f,.958f,.98f,1,.99f,.954f,.841f,.65f,.36f},key,region,1,id==7?"703E29":id==1?"674037":shirt);
   if(id is 10 or 3)Form(chest,0,-.15f,0,width+.025f,.23f,.31f,pants,new[]{1f,1,.95f,.87f});
-  if(id==7){for(int i=-1;i<=1;i+=2)O(chest,i*.234f,.205f,0,.108f,.601f,.241f,"66351F");}
-  if(id==3||id==10){B(chest,0,.284f,-.167f,.074f,.103f,.011f,"FDEDD4");B(chest,0,.318f,-.175f,.068f,.02f,.01f,"3372C6");}
+
   if(id==12)O(chest,.24f,.04f,-.08f,.23f,.23f,.15f,"743B27");
   if(hero||id==0){
    string bag=hero?"30282D":"FFB915";
@@ -38,24 +32,19 @@ public sealed class Citizen {
    B(chest,0,.23f,.32f,.32f,.018f,.009f,"927252");
    for(int i=-1;i<=1;i+=2)O(chest,.156f*i,.526f,.07f,.075f,.19f,.28f,"302129");
   }
-  O(chest,0,.63f,0,.172f,.23f,.17f,skin);
+  O(chest,0,.628f,0,.194f,.232f,.184f,skin);
+  if(id==0)O(chest,0,.558f,.09f,.401f,.183f,.315f,"252334");
   head=Node(body,"Neck",0,.638f,0);
   Rect face=id switch{
-   -1=>Crop("h0",.345f*Resources.Load<Texture2D>(key).width,35,.31f*Resources.Load<Texture2D>(key).width,122),
-   7=>Crop("cast",1195,895,60,73),5=>Crop("cast",432,900,52,66),
-   0=>Crop("cast",43,463,51,59),1=>Crop("cast",441,462,44,61),
-   3=>Crop("cast",1211,459,51,66),10=>Crop("support",63,424,74,95),
-   _=>Crop("support",57,645,77,92)};
-  float hw=large?.415f:.385f;
-  Form(head,0,-.016f,-.026f,hw,.441f,.366f,"FFFFFF",oval,hero?key:id>7?"support":"cast",face,1.04f,hero?"59332B":"DE8859");
+   -1=>new(230,225,333,426),7=>new(668,218,325,425),5=>new(1110,213,322,419),
+   0=>new(1554,222,331,415),1=>new(241,689,787,858),
+   3=>new(670,680,786,858),10=>new(1114,687,787,859),
+   _=>new(1556,681,783,854)};
+  float hw=large?.427f:.387f;
+  portrait=new Portrait(head,id,hw,"PortraitAtlas",face);
   O(head,0,.25f,.058f,hw*1.085f,.42f,.37f,hair);
   if(hero)O(head,0,.108f,.051f,.363f,.247f,.242f,hair);
   if(id!=5&&id!=0)O(head,-.023f,.386f,-.012f,hw*1.085f,.181f,.382f,hair).localEulerAngles=new(0,0,9);
-  if(id!=5&&id!=0)for(int j=0;j<7;j++){
-    var lockPart=O(head,-.113f+.034f*j,.37f+.011f*j,-.134f+.003f*j,.166f,.061f,.109f,j%2==0?"412925":"362124");
-    lockPart.localRotation=Quaternion.Euler(14,8,26-j*3);
-  }
-  
   for(int i=-1;i<=1;i+=2)O(head,i*hw*.465f,.166f,-.019f,.065f,.094f,.064f,skin);
   if(id is 0 or 5){
    string cap=id==0?"FFC31A":"FBEFDD";
@@ -68,8 +57,8 @@ public sealed class Citizen {
   }else for(int i=0;i<5;i++)O(head,-.122f+i*.055f,.413f-.013f*Abs(2-i),-.081f,.169f,.118f,.201f,"342328").localEulerAngles=new(0,0,28);
   for(int i=0;i<2;i++){
    int side=2*i-1;
-   thigh[i]=Node(body,"Hip",side*width*.226f,0,0);
-   Form(thigh[i],0,-.39f,0,width*.418f,.46f,.222f,pants,tube);
+   thigh[i]=Node(body,"Hip",side*width*.187f,0,0);
+   Form(thigh[i],0,-.39f,0,width*.389f,.46f,.222f,pants,tube);
    shin[i]=Node(thigh[i],"Knee",0,-.36f,0);
    Form(shin[i],0,-.375f,0,width*.361f,.44f,.181f,id==10?skin:pants,tube);
    foot[i]=Node(shin[i],"Ankle",0,-.35f,0);
@@ -80,9 +69,10 @@ public sealed class Citizen {
    Form(upper[i],0,-.31f,0,.163f,.38f,.174f,shirt,tube);
    lower[i]=Node(upper[i],"Elbow",0,-.271f,0);
    Form(lower[i],0,-.269f,0,.132f,.316f,.144f,id is 0 or 3 or 12?shirt:skin,tube);
-   O(lower[i],0,-.267f,0,.125f,.178f,.123f,id==0?"352D31":skin);
+   O(lower[i],0,-.267f,0,.122f,.151f,.123f,id==0?"352D31":skin);
    O(lower[i],-side*.05f,-.25f,-.046f,.051f,.092f,.052f,skin);
   }
+  Groom(id,woman);Dress(chest,id,width,shirt,large);
   parcel=Node(body,"Delivery",0,.275f,-.39f);
   B(parcel,0,0,0,.5f,.348f,.38f,"C98541");B(parcel,0,0,0,.087f,.352f,.386f,"F1CB87");
   parcel.gameObject.SetActive(false);
@@ -120,6 +110,3 @@ public sealed class Citizen {
   }
  }
 }
-
-
-

@@ -39,19 +39,20 @@ public static class Model {
   for(int j=0;j<rows;j++)for(int i=0;i<=N;i++){
    float a=2*PI*(i/(float)N-.5f),f=j/(rows-1f),r=profile[j]*.5f;
    float slope=(profile[Max(0,j-1)]-profile[Min(rows-1,j+1)])*(rows-1)*.25f;
-   float nose=span>1?.085f*Exp(-a*a*51-(f-.48f)*(f-.48f)*106):0;
-   v.Add(new(Sin(a)*r,f,-Cos(a)*r-nose));normals.Add(new Vector3(Sin(a),slope,-Cos(a)).normalized);
-   float facing=Cos(a);float mask=baseTone==""?1:SmoothStep(0,1,InverseLerp(.04f,.57f,facing));if(span>1){mask*=SmoothStep(0,1,InverseLerp(.24f,.7f,facing+f*.31f));if(f<.49f)mask*=SmoothStep(0,1,InverseLerp(.59f,.84f,facing));}
+
+   v.Add(new(Sin(a)*r,f,-Cos(a)*r));normals.Add(new Vector3(Sin(a),slope,-Cos(a)).normalized);
+   float facing=Cos(a);float mask=baseTone==""?1:SmoothStep(0,1,InverseLerp(.04f,.57f,facing));
    weights.Add(mask);
-   
-   uv.Add(new(rect.x+rect.width*(.5f+.5f*Clamp(Sin(a)*span*(span>1 && f<.49f?.83f:1),-1,1)),1-rect.y-rect.height*(1-f)));
+
+   uv.Add(new(rect.x+rect.width*(.5f+.5f*Clamp(Sin(a)*span,-1,1)),1-rect.y-rect.height*(1-f)));
    int k=v.Count-1;if(i>0&&j>0)tris.AddRange(new[]{k-N-2,k-1,k,k-N-2,k,k-N-1});
   }
   return Shape(p,"Profile",new(x,y,z),new(w,h,depth),baseTone==""?c:baseTone,v.ToArray(),normals.ToArray(),uv.ToArray(),tris.ToArray(),tex,baseTone==""?null:weights.ToArray());
  }
  public static void Batch(Transform root){
   var groups=new Dictionary<Material,List<CombineInstance>>();
-  foreach(var f in root.GetComponentsInChildren<MeshFilter>()){
+  var sources=root.GetComponentsInChildren<MeshFilter>();
+  foreach(var f in sources){
    var mat=f.GetComponent<MeshRenderer>().sharedMaterial;
    if(!groups.ContainsKey(mat))groups[mat]=new();
    groups[mat].Add(new CombineInstance{mesh=f.sharedMesh,transform=root.worldToLocalMatrix*f.transform.localToWorldMatrix});
@@ -61,9 +62,7 @@ public static class Model {
    var t=Node(root,"Combined");var mesh=new Mesh{indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
    mesh.CombineMeshes(g.Value.ToArray());t.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;t.gameObject.AddComponent<MeshRenderer>().sharedMaterial=g.Key;
   }
+  // All inputs to a static batch are private runtime meshes.
+  foreach(var f in sources){Object.Destroy(f.sharedMesh);Object.Destroy(f.GetComponent<MeshRenderer>());Object.Destroy(f);}
  }
 }
-
-
-
-
