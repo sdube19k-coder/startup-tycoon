@@ -152,6 +152,3 @@ public sealed partial class Citizen {
   }
  }
 }
-
-
-

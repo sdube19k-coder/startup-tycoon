@@ -1,7 +1,7 @@
 using UnityEngine;
 using static Model;
 using static UnityEngine.Mathf;
-public sealed class District {
+public sealed partial class District {
  public Transform town=Node(null,"Market Street"),market=Node(null,"SuperMart interior"),goods,stall;
  public Transform[] upgrades=new Transform[3];
  string[] colors={"E73530","F6B420","417DB9","70AD35","F88223","F6E2AD"};
@@ -15,11 +15,7 @@ public sealed class District {
    if(j<7)O(p,x+Cos(a)*r,h-.56f+j*.143f,z+Sin(a)*r,1.41f,1.36f,1.28f,j>4?"9ABB29":j>2?"68A41C":"418424");
   }
   O(p,x,h+.4f,z,1.53f,1.22f,1.54f,"8EBB21");
-  for(int j=0;j<38;j++){
-   float a=j*2.4f,u=(j+.5f)/38f,ring=1.04f*Sqrt(1-u*u);
-   var tuft=O(p,x+Cos(a)*ring,h-.189f+u*1.04f,z+Sin(a)*ring,.556f,.403f,.533f,j%3==0?"7FAD22":j%3==1?"9BBE24":"5F9524");
-   tuft.localEulerAngles=new(18,j*23,43);
-  }
+  Crown(p,new(x,h-.036f,z),new(1.27f,1.158f,1.271f),1480,.258f);
  }
  void FinishFront(Transform p,float w,string trim,int index){
   string iron=index==2?"987452":"3F3029";
@@ -106,6 +102,7 @@ public sealed class District {
   for(int j=0;j<11;j++){
    float x=j*3+.9f;if(j==3||j==5)continue;
    B(p,x,.212f,-11.69f,2.37f,.422f,.54f,"C98558");B(p,x,.441f,-11.69f,2.46f,.081f,.6f,"FFE6B6");
+   for(int k=0;k<5;k++)Crown(p,new(x-.92f+k*.457f,.572f,-11.69f),new(.245f,.165f,.25f),82,.119f);
    for(int i=0;i<8;i++){float xx=x-1+i*.285f;
     O(p,xx,.543f,-11.68f,.457f,.438f,.516f,i%2==0?"679721":"45851C");
     O(p,xx,.746f,-11.67f,.169f,.127f,.159f,i%3==0?"FFD021":"FF4961");
@@ -136,7 +133,7 @@ public sealed class District {
    B(stall,-.99f+i*.22f,.651f,-.461f,.19f,.679f,.06f,"CD6D28");
    O(stall,-.99f+i*.22f,2.064f,-.607f,.23f,.248f,.143f,i%2==0?"D82827":"FFF3DB");
   }
-  Batch(town);
+  Avenue();Batch(town);
   p=market;
   B(p,5,-.111f,-8,30,.21f,40,"FCE3BC");
   for(int i=0;i<18;i++){B(p,i,0,-8,.017f,.008f,18,"DEBA94");B(p,5,0,-i,17,.008f,.017f,"DEBA94");}
@@ -156,6 +153,8 @@ public sealed class District {
   Rack(9.16f,-6.51f,90);Rack(9.16f,-9,90);Batch(market);
  }
  public void Show(RunState s){
+  water.gameObject.SetActive(!s.Inside);
+  water.localScale=new(1,1+.047f*Sin(Time.time*3.6f),1);
   town.gameObject.SetActive(!s.Inside);market.gameObject.SetActive(s.Inside);goods.gameObject.SetActive(s.Inside&&s.phase>=3);
   for(int i=0;i<3;i++)upgrades[i].gameObject.SetActive(!s.Inside&&s.level>i);
  }

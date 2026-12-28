@@ -4,7 +4,7 @@ using System.IO;
 
 public partial class Town:MonoBehaviour {
  RunState s;
- float clock,opened,until;
+ float clock,opened,until,pace;
  string toast="";
  int panel=-1,walk=-1;
  bool drag,manual;
@@ -33,7 +33,7 @@ public partial class Town:MonoBehaviour {
  void Snap(){goal=Pos;walk=-1;yaw=180;manual=false;}
  void OnApplicationPause(bool pause){if(pause&&s!=null)s.Save();}
  void OnApplicationQuit(){if(s!=null)s.Save();}
- void Open(int i){goal=Pos;walk=-1;drag=false;stick=Vector2.zero;panel=i;opened=clock;manual=false;}
+ void Open(int i){pace=0;goal=Pos;walk=-1;drag=false;stick=Vector2.zero;panel=i;opened=clock;manual=false;}
  void Go(int i){Open(-1);walk=i;goal=stops[i];}
  void Act(int a){
   bool inside=s.Inside;
@@ -69,9 +69,10 @@ public partial class Town:MonoBehaviour {
   else if(drag||manual)goal=Pos;
   manual=dir.magnitude>.1f;
   if(Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.Space)){if(Near()>=0)Talk(Near());else Go(Objective);return;}
-  goal.x=Mathf.Clamp(goal.x,s.Inside?198:285,s.Inside?510:2010);
-  goal.y=Mathf.Clamp(goal.y,s.Inside?400:517,s.Inside?972:748);
-  var next=Vector2.MoveTowards(Pos,goal,Time.deltaTime*169);
+  float maxSpeed=manual&&Input.GetKey(KeyCode.LeftShift)?226:s.phase==2?113:143;
+  float braking=Mathf.Sqrt(2*750*Mathf.Max(0,Vector2.Distance(Pos,goal)));
+  pace=Mathf.MoveTowards(pace,Mathf.Min(maxSpeed,braking),Time.deltaTime*750);
+  var next=Navigate(Time.deltaTime*pace);
   var delta=next-Pos;travel=delta;
 
   s.x=next.x;s.y=next.y;
@@ -142,7 +143,8 @@ public partial class Town:MonoBehaviour {
    if(Button("Visit SuperMart",628,false))Go(s.Inside?s.phase:0);
    if(Button("Save game",736,false)){s.Save();Open(-1);toast="Saved";until=clock+2;}
    if(Button("Start over",844,false))Open(11);
-   Txt("Tap to walk   •   WASD to move\nE to interact   •   Esc to pause",55,961,610,108,23);
+   if(!s.Inside&&Button("Visit Fountain Square",957,false))VisitSquare();
+   if(s.Inside)Txt("Tap to walk   •   WASD to move\nE to interact   •   Esc to pause",55,961,610,108,23);
    return;
   }
   if(panel==11){
@@ -179,17 +181,20 @@ public partial class Town:MonoBehaviour {
   frame.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0);frame.Apply();
   File.WriteAllBytes(Path.Combine(Application.dataPath,"..","..",file+".png"),frame.EncodeToPNG());Destroy(frame);
  }
+ bool filming;
  System.Collections.IEnumerator Record(){
-  for(int frame=0;frame<120;frame++){
+  for(int frame=0;filming&&frame<720;frame++){
    yield return new WaitForEndOfFrame();
    Capture("Frames/Take"+frame.ToString("D3"));
   }
   Time.captureFramerate=0;
  }
  System.Collections.IEnumerator Verify(){
+  player.CheckRig();
+  foreach(var actor in locals)if(actor!=null)actor.CheckRig();
   var original=s;
   bool record=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-townClip")>=0;
-  if(record){Time.captureFramerate=24;StartCoroutine(Record());}
+  if(record){filming=true;Time.captureFramerate=24;StartCoroutine(Record());}
   s=new RunState();Snap();
   yield return new WaitForSeconds(.5f);
   yield return new WaitForEndOfFrame();Capture("Plaza");
@@ -207,7 +212,19 @@ public partial class Town:MonoBehaviour {
   }
   if(s.cash!=150||s.day!=2||s.phase!=0)throw new System.Exception("Shift totals failed");
   Debug.Log("Shift test cash "+s.cash+" day "+s.day+" phase "+s.phase);
+  if(record){yield return new WaitForSeconds(.65f);filming=false;yield return null;}
   foreach(int i in new[]{5,6,7,8,9}){s.x=stops[i].x;s.y=stops[i].y;Open(i);yield return new WaitForSeconds(.4f);yield return new WaitForEndOfFrame();Capture("Meet"+i);}
+  VisitSquare();
+  Time.timeScale=3;
+  float deadline=clock+19;
+  while(Vector2.Distance(Pos,Square)>1&&clock<deadline)yield return null;
+  if(Vector2.Distance(Pos,Square)>1)throw new System.Exception("Crossing blocked");
+  yield return new WaitForEndOfFrame();Capture("Square");
+  Go(7);deadline=clock+16;
+  while(walk>=0&&clock<deadline)yield return null;
+  if(panel!=7)throw new System.Exception("Bank return failed");
+  Debug.Log("Square round trip passed");
+  Time.timeScale=1;
   s=original;Snap();Application.Quit();
  }
 }

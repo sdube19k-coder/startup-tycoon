@@ -113,5 +113,3 @@ public sealed partial class Citizen {
   Batch(detail);
  }
 }
-
-

@@ -30,6 +30,29 @@ Shader "Town/Sun" {
  shade+=rim*float3(.28,.21,.16)*saturate(light+.6);
 
  float3 color=lerp(i.c.rgb,tex*lerp(float3(1,1,1),i.c.rgb,step(.999,i.c.a)),i.c.a)*shade;
+ if(i.uv.x>=2.9 && i.uv.x<4.1){
+  float theta=6.2831853*i.uv.x;
+  float3 halfDir=normalize(view+l);
+  float shine=pow(saturate(dot(n,halfDir)),6);
+  float grain=.62*sin(theta*25+i.uv.y*2)+.32*sin(theta*57-i.uv.y*3);
+  color*=.95+.13*grain;
+  color+=float3(.145,.102,.073)*shine*(1+grain*.48);
+ }
+ if(i.uv.x>=4.95 && i.uv.x<6.1){
+  float2 grid=abs(frac(i.uv*float2(12,21))-.5);
+  float2 band=1-smoothstep(.08,.15,grid);
+  color*=1.18-.25*(band.x+band.y);
+ }
+ if(i.uv.x>6.9){
+ float2 q=i.world.xz;
+ float time=_Time.y;
+ float dist=length(q-float2(20.96,-17.26));
+ float waves=sin(18*q.x+sin(q.y*7+time*2)+time)*sin(13*q.y+sin(q.x*9-time*2));
+ float rings=cos(30*dist-5*time+waves);
+ float ripples=pow(saturate(.47+.29*rings+.27*waves),3);
+ color=lerp(float3(.035,.334,.592),float3(.061,.804,.869),saturate(.9-dist*.068+.16*waves))*shade;
+ color+=ripples*.38+float3(.38,.54,.53)*smoothstep(.83,.99,rings)*saturate(1-abs(dist-1.21)*4);
+ }
  if(_Vowel>.03){
  float2 mouth=float2(i.lip.x/(.215+.053*_Vowel),(i.lip.y+.006-i.lip.x*i.lip.x*.19)/(.007+.04*_Vowel));
  float shape=length(mouth);
@@ -52,7 +75,11 @@ Shader "Town/Sun" {
  }else{
  sha*=.72+.28*smoothstep(.0,.88,min(abs(pt.x-2.1),abs(pt.x-7.9)));
  }
- color*=sha;
+ float2 tileEdge=abs(frac(pt)-.5);
+ float edge=smoothstep(.469,.497,max(tileEdge.x,tileEdge.y));
+ float grit=frac(52.982*frac(dot(floor(pt*143),float2(.06711,.00583))));
+ color*=sha*(.966+.061*grit-.068*edge);
+
  float tile=frac(sin(dot(floor(i.world.xz),float2(53.3,93.21)))*473.2);
  color*=lerp(.79,1.0,ao)*(.91+.061*tile);
  }

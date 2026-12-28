@@ -19,3 +19,9 @@ The 3D screenshot set is in Build/3D. Plaza and Walking show the street. Shift0,
 Windows and Android builds succeeded in Unity 6000.3.31f1. BuildTown.Test passed on both targets. The scripted Windows shift ended at 150 cash on day 2 in phase 0. The Windows archive contains 142 files matching the build folder count. Android apksigner verified the v2 signature. Android hardware performance, shadows and input remain untested.
 
 The silent Street.mp4 clip was encoded from 120 consecutive Unity frames and decoded successfully at 24 fps over five seconds. Windows screenshots and video are in Build/Studio. The walkthrough uses scripted movement and actions without save writes. Visual review found improvements in face alignment, clothing clarity and shadows. Hair, shoulder seams, glasses during blinks and background texture resolution still differ from the concept art. Expressions use timed animation rather than voice tracks.
+
+## Market Quarter verification
+
+The Windows standalone test checked bind pose counts, bone indices and normalized weights for the founder and all seven active NPC designs. Each instance passed with 19 to 28 skinned sections and at least 3,239 blended vertices. The first shift ended on day 2 with 150 cash and phase 0. Automatic routing reached Fountain Square and returned to the bank. A second capture confirmed the foreground tree and bollard no longer obstruct the plaza and fountain.
+
+Build/Quarter/FirstShift.mp4 decoded to 380 frames at 24 fps. The Windows archive contains 142 files matching the source folder count. The automated walkthrough bypasses save writes and invokes dialogue actions directly. Manual controls, unusual route choices, every outfit pose, sustained frame rate and Android hardware remain unverified.

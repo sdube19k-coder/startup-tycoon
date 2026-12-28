@@ -15,3 +15,9 @@ The builder in Citizen.cs uses articulated 3D profiles and meshes with texture r
 PortraitAtlas.png and GarmentAtlas.png are generated texture sheets adapted from the three supplied boards in SourceArt (ref0, ref1, ref3). Each sheet has two rows of four cells. The first row contains Sushil, Shyamlal, Panditji and Arjun. The second contains Meera, Kavya, the clerk and the customer. Landmark positions for each head are in Citizen.cs. Portrait.cs drives the head mesh. Atelier.cs adds curved locks of hair, clothing trim and accessories. These are interpretations of the boards. There are no imported character rigs or recorded voices.
 
 The previous sprite and cast sheets remain available for reference. The Studio build uses the new textures on the character meshes. The plaza and interior use procedural geometry, the existing facade and shop textures, a Unity directional light, real-time shadows and a custom shader for fill and rim lighting.
+
+## Market Quarter update
+
+Rig.cs builds and binds continuous arm and leg meshes, garments, digits and footwear at runtime. Portrait.cs remains the separate facial deformation system. Hair.cs generates swept mesh locks with strand highlights and a moving parent bone. Accessories include rigid attachments. The project does not include external FBX files or Unity Humanoid retargeting.
+
+Avenue.cs adds original procedural street and waterfront geometry. Water motion and hair highlights run in Sun.shader. Trees and planting beds use seeded folded leaf meshes. Vehicles are scenery.
