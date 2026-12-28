@@ -6,7 +6,7 @@ using UnityEngine;
 public class RunState {
  public int version=1,cash=100,day=1,phase,stock,level,debt,due,sales,shifts;
  public bool leased;
- public float x=1100,y=803;
+ public float x=512,y=675;
  public bool Inside=>phase>=1&&phase<=4;
  public string Apply(int action){
   switch(action){
@@ -62,4 +62,5 @@ public class RunState {
   }else File.Move(p+".tmp",p);
  }
 }
+
 

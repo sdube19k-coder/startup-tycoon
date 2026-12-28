@@ -58,11 +58,11 @@ public class Town:MonoBehaviour {
     for(int i=0;i<10;i++)if(Visible(i)&&Mathf.Abs(goal.x-stops[i].x)<84&&goal.y>stops[i].y-210&&goal.y<stops[i].y+40){Go(i);break;}
    }
   }
-  if(!Input.GetMouseButton(0))drag=false;
+  if(!Input.GetMouseButton(0)&&drag){drag=false;goal=Pos;}
   stick=drag?Vector2.ClampMagnitude((p-center)/70,1):Vector2.zero;
   var dir=stick+new Vector2((Input.GetKey(KeyCode.D)?1:0)-(Input.GetKey(KeyCode.A)?1:0),(Input.GetKey(KeyCode.S)?1:0)-(Input.GetKey(KeyCode.W)?1:0));
   if(dir.magnitude>.1f){walk=-1;goal=Pos+dir.normalized*120;}
-  else if(Input.GetMouseButtonUp(0)&&p.y>990&&p.x<250){goal=Pos;walk=-1;}
+  else if(drag)goal=Pos;
   if(Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.Space)){if(Near()>=0)Talk(Near());else Go(Objective);return;}
   goal.x=Mathf.Clamp(goal.x,s.Inside?198:285,s.Inside?510:2010);
   goal.y=Mathf.Clamp(goal.y,s.Inside?400:495,s.Inside?972:804);
@@ -116,15 +116,15 @@ public class Town:MonoBehaviour {
    if(x< -100||x>820)continue;
    if(ids[i]>=0)Person("npc"+ids[i],x,y,s.Inside?180:142);
    string label=i==5&&s.leased?"My stall  Lv. "+(s.level+1):names[i];
-   Marker(x,y-(ids[i]<0?75:s.Inside?229:191),(Objective==i?"!  ":"")+label,Objective==i);
+   if(x>65&&x<655)Marker(x,y-(ids[i]<0?75:s.Inside?229:191),(Objective==i?"!  ":"")+label,Objective==i);
   }
   Person("h"+face,s.x-cam,s.y,s.Inside?194:155,true);
-  if(s.phase==2){Box(s.x-32,s.y-107,64,53,"C57734",6);Box(s.x-6,s.y-107,12,53,"FFE19A",1);}
+  if(s.phase==2){GUI.DrawTextureWithTexCoords(new Rect(s.x+(face==1?-68:0),s.y-114,68,65),Img("shop"),new Rect(31/941f,1-1218/1672f,115/941f,110/1672f));}
   Card(18,22,684,83);
   GUI.DrawTexture(new Rect(25,25,76,76),Img("face"));
   Txt("Sushil",102,26,110,70,28);Txt("Day "+s.day,226,26,124,70,25);
   Box(361,36,228,54,"09162E");Txt("$  "+s.cash,361,36,228,54,32,"FFDA45");
-  Txt("III",598,27,92,68,31);
+  for(int k=0;k<3;k++)Box(623,47+k*12,40,5,"FFFFFF",2);
   Card(22,124,676,78);
   Txt(tasks[Task],30,125,531,76,27,"FFDC54");
   var diff=stops[Objective]-Pos;
@@ -143,7 +143,7 @@ public class Town:MonoBehaviour {
   return GUI.Button(rect,"",GUIStyle.none);
  }
  void Popup(){
-  Box(0,0,720,1280,"050C21AC",0);
+  Box(0,0,720,1280,"050C21CA",0);
   if(panel==10){
    Card(44,155,632,985);
    Txt("Startup Tycoon",50,181,620,88,48,"FFD42C");
@@ -165,7 +165,7 @@ public class Town:MonoBehaviour {
   float jump=1-Mathf.Clamp01((clock-opened)*3.6f);
   Person("h3",186,783,530);
   Person("npc"+ids[panel],514+340*jump,785-90*Mathf.Sin(jump*Mathf.PI),545);
-  Card(35,733,650,499);
+  Card(35,733,650,panel==5&&s.leased&&s.level<3?499:427);
   Txt(names[panel],50,753,620,60,36,"FFDC44");
   string line="",choice="Continue";int action=panel;
   switch(panel){
@@ -186,7 +186,7 @@ public class Town:MonoBehaviour {
   }
   Txt(line,77,809,566,110,25);
   if(Button(choice,927)){if(action>=15)Go(action==15?5:0);else Act(action);return;}
-  if(Button("Back",1120,false))Open(-1);
+  if(Button("Back",panel==5&&s.leased&&s.level<3?1120:1040,false))Open(-1);
  }
  void Capture(string file){
   var frame=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
@@ -211,4 +211,5 @@ public class Town:MonoBehaviour {
   s=original;Snap();Application.Quit();
  }
 }
+
 
