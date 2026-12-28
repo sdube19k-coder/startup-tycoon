@@ -7,3 +7,9 @@ BuildTown.Test passed four shifts, duplicate wage prevention, lease and stock co
 Windows -townTest reached each station and completed pickup, stocking, checkout and payday. The log reported cash 150, day 2, phase 0. Dialogue choices were called directly. This bypasses saves and does not check manual button taps. Build/Plaza.png and Build/Shift0.png through Shift4.png came from the Windows game window. Hidden windows skipped rendering.
 
 Android APK compiled. Device installation, touch, profiling, save restoration, storage failures and long sessions remain untested. Build/Test is a diagnostic copy only. Use Build/Windows for play.
+
+## 3D phase
+
+The final Windows player completed the scripted first shift in a rendered 504 x 896 window. The shift assertion passed with cash 150, day 2 and phase 0. The economy suite passed in both build targets. Movement uses a distance-driven procedural gait with two-link leg bending. Visual checks covered the plaza, walking, stocking and conversation views. The test directly invokes dialogue actions. It does not measure foot sliding or check manual input.
+
+The 3D screenshot set is in Build/3D. Plaza and Walking show the street. Shift0, Shift3 and Shift4 cover employer, checkout and payday. Handling1 and Handling2 show the reach animation. Meet5 through Meet9 are staged conversation checks for the other roles. No Android hardware tests were run.

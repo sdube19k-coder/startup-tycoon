@@ -1,11 +1,10 @@
-# Milestones
+# 3D milestone
 
-Assets/Town.cs handles walking, shop entry, proximity, portrait HUD and character conversations. Assets/RunState.cs handles wages, stock, sales, three upgrades, a bank loan, reduced demand every third day and local saves. Assets/Editor includes build and import scripts.
+Implemented runtime geometry for the existing neighborhood and store, seven interactive NPC appearances plus the founder, two walking pedestrians reusing cast designs, an orthographic camera, close conversation shots, arm gestures and carry and stocking poses. The original day loop, inventory, banking, savings and upgrade logic remain in use.
 
-Remaining work
+## Remaining
 
-1. Build the modular 3D neighborhood, home, depot, pathfinding, follow camera and physical stall upgrades.
-2. Model and rig the cast from the supplied artwork. Replace cropped sprites, simple shelf indicators and movement bobbing with detailed props and skeletal animation.
-3. Add a seven-day story, rival NPC, more job types, staff, automation, deeper demand, recovery and loan consequences.
-4. Add accessibility options, audio, customization, phone, map, tutorial replay and save export.
-5. Test storage failures, Android performance and release packaging. No publishing or monetization configured.
+- Improve model fidelity. Replace segmented generated bodies and fixed face textures with artist-sculpted, skinned characters, rigged expressions and authored hair, clothing and hands. Add the remaining roles from the sheets.
+- Refine lighting, foliage, building depth, contact shadows and props. Add the home, depot, navigable cross streets, pathfinding and collision avoidance. The current playable area uses bounded movement and stationary mission locations.
+- Build the seven-day story, rival, additional jobs, staff, automation and deeper demand.
+- Test touch, persistence recovery, performance, accessibility and long sessions on Android hardware.

@@ -5,3 +5,7 @@ SourceArt/ref0.png and ref1.png are the supplied turnaround and supporting lineu
 SourceArt/ref2.png is the supplied UI board. SourceArt/ref3.png is the supplied empire board, source of the HUD portrait and unused store preview. SourceArt/hero.png, Assets/Resources/city.png and shop.png are generated for this project from the empire board. h0–3 are cropped player views with the left profile mirrored. To regenerate crops run the compiled Import.cs in a scratch directory containing the five SourceArt PNGs and copy the resulting crops to Assets/Resources.
 
 These are 2D textures. No purchased assets, third-party character models or audio. Verify rights to the supplied art before distribution.
+
+## 3D update
+
+The builder in Citizen.cs uses articulated 3D profiles and meshes with texture regions from cast.png and support.png (copies of supplied ref0 and ref1), the h0 player view and NPC clothing crops. District.cs maps regions of city.png and shop.png to building facades, signage and shelves. Model.cs and Sun.shader implement geometry and stylized shading. The game does not require external asset downloads. The earlier sprite and background descriptions above refer to the prior build.
