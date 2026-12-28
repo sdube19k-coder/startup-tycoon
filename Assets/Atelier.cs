@@ -32,46 +32,18 @@ public sealed partial class Citizen {
  }
  void Groom(int id,bool woman){
   var g=Node(head,"Sculpted hair");
-  string dark=id==7?"20171B":"291B1C";
+  hairTip=Node(head,"Hair spring",0,.307f,.02f);
+  if(id!=0&&id!=5)g.SetParent(hairTip,true);
+
   if(id==0||id==5){
    for(int j=0;j<3;j++)Sweep(g,new(-.18f,.366f+.02f*j,-.108f),new(0,.294f+.036f*j,-.30f),new(.18f,.36f+.021f*j,-.108f),.011f,id==0?"DB8311":"EEE0CD");
    if(id==0){O(g,0,.412f,-.214f,.092f,.075f,.014f,"332529");O(g,0,.412f,-.222f,.045f,.043f,.01f,"FFC622");}
   }else{
-   for(int i=0;i<10;i++){
-    float t=i/9f;
-    var a=new Vector3(-.183f+.04f*t,.285f+.034f*t,-.069f-.062f*t);
-    var b=new Vector3(-.09f+.126f*t,.484f+.052f*t,-.231f+.089f*t);
-    var c=new Vector3(.117f+.046f*t,.352f+.083f*t,-.102f+.145f*t);
-    Sweep(g,a,b,c,.045f-.014f*t,i%3==0?"382322":dark);
-    Sweep(g,a+new Vector3(0,0,-.022f),b+new Vector3(0,.027f,-.061f),c,.0036f,i%2==0?"58362A":"482C24");
-   }
-   for(int i=0;i<6;i++){
-    float h=.252f+i*.019f;
-    Sweep(g,new(.121f,h+.077f,-.144f),new(.253f,h+.045f,-.036f),new(.174f,h-.036f,.099f),.027f,dark);
-   }
-   if(id==-1)for(int i=0;i<8;i++){
-    float x=-.142f+i*.028f;
-    float lift=.481f+.076f*Sin(.41f*i);
-    var start=new Vector3(x-.025f,.337f+i*.011f,-.141f);
-    var peak=new Vector3(x+.037f,lift,-.201f+i*.008f);
-    var tip=new Vector3(x+.133f,.432f-i*.006f,.037f);
-    Sweep(g,start,peak,tip,.043f,i%3==0?"392322":"28181B");
-    Sweep(g,start,peak+new Vector3(.019f,.057f,-.055f),tip,.0024f,"422821");
-   }
-   if(woman)for(int i=0;i<6;i++){
-    float h=.31f+i*.021f;
-    Sweep(g,new(-.18f,h,-.084f),new(-.237f,h+.03f,.167f),new(-.026f,.399f,.235f),.016f,"3A2420");
-   }
+   Coiffure(g,id,woman);
   }
   for(int s=-1;s<=1;s+=2){
    if(woman)O(g,s*.187f,.122f,-.039f,.029f,.039f,.024f,"F9BE4C");
    if(id is 3 or 7 or 10)Sweep(g,new(s*.143f,.23f,-.156f),new(s*.204f,.237f,-.08f),new(s*.195f,.214f,.023f),.007f,"22161A",.95f);
-  }
-  if(id==-1){
-   for(int i=0;i<8;i++){
-    float h=.393f+.008f*i;
-    Sweep(g,new(-.155f,.315f,-.123f),new(-.054f,h,-.286f+i*.005f),new(.093f+.009f*i,.434f,-.039f),.023f,i%2==0?"231618":"311C1B");
-   }
   }
   if(id==12){
    for(int sign=-1;sign<=1;sign+=2){
@@ -104,16 +76,12 @@ public sealed partial class Citizen {
    }
 
    int i=side<0?0:1;
-   for(int f=0;f<4;f++){
-    float z=-.042f+.028f*f;
-    O(lower[i],sign*.003f,-.314f+.004f*Abs(f-1),z,.082f,.093f-.008f*Abs(f-1),.035f,id==0?"352D31":"EC965B");
-   }
    var sleeve=Node(upper[i],"Folded sleeve");
    for(int k=0;k<3;k++){
     float y=-.225f-k*.029f;
     O(sleeve,0,y,0,.163f-k*.003f,.058f,.171f-k*.002f,k==1&&id==-1?"8F211F":shirt).localEulerAngles=new(5*k,0,side*5);
    }
-   Sweep(sleeve,new(sign*.062f,.018f,-.007f),new(sign*.094f,-.112f,.015f),new(sign*.068f,-.229f,0),.003f,id==-1?"ED6854":"C6A992");
+
    Batch(sleeve);
    if(id==-1||id==7||id==1){
     O(lower[i],0,-.012f,0,.145f,.091f,.153f,shirt);
@@ -145,3 +113,5 @@ public sealed partial class Citizen {
   Batch(detail);
  }
 }
+
+
