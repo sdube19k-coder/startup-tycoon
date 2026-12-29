@@ -19,7 +19,7 @@ public partial class Town {
    if(Button("Trading   /   Wholesale market",706,false))Visit(42);
    if(Button("CRM   /   Customers & growth",805))Visit(43);
    if(Button("Investments",904,false))Visit(45);
-   Txt("Setup costs reduce cash separately from operating profit.",56,994,608,54,21);
+   if(Button("Other industries",997,false))Visit(67);
   }else if(panel==41){
    Sheet("Software studio","Cash "+Money(s.cash)+"    •    "+s.delivered+" projects delivered");
    Row(-1,216,68,"Brief","Blocks","Fee","Dev cost");
@@ -90,6 +90,6 @@ public partial class Town {
    string hint=panel==44?"A warm reply may improve the next offer.":panel==45?"Fund prices can fall. Tools cut block costs by $4.":panel==42?Dealers[s.supplier]+" • "+s.TransitTime/60+"h transit. Storage $1 per lot per night.":"Late delivery costs $10 per day. QA may require retests.";
    Txt(info==""?hint:info,62,929,596,108,23,"FFDB52");
   }
-  if(Button("Back",1074,false))Visit(panel==40?10:panel==44?43:40);
+  if(Button("Back",panel==40?1095:1074,false))Visit(panel==40?10:panel==44?43:40);
  }
 }

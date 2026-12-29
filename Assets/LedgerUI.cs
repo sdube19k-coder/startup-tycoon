@@ -28,7 +28,7 @@ public partial class Town{
   for(int i=0;i<4;i++){
    var a=s.Summary(span,i);if(span==2){var today=s.Summary(1,i);a[0]-=today[0];a[1]-=today[1];}
    if(i==1)foreach(var o in s.outlets){var branch=s.Summary(span,o.id);var now=s.Summary(1,o.id);for(int j=0;j<2;j++)a[j]+=branch[j]-(span==2?now[j]:0);}
-   Row(i,271+75*i,75,i==1?"All retail":firms[i],Money(a[0]),Money(a[1]),Money(a[0]-a[1]));
+   Row(i,271+75*i,75,i==1?"Sites + retail":firms[i],Money(a[0]),Money(a[1]),Money(a[0]-a[1]));
   }
   Row(-1,604,60,"Wallet","Stock","Loan","Worth");
   Row(0,666,71,Money(s.cash),Money(s.Value),Money(s.debt),Money(s.NetWorth));

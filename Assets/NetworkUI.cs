@@ -6,10 +6,10 @@ public partial class Town {
  void NetworkPanel(){
   var m=s.sim;
   if(panel==58){
-   Sheet("Locations",Money(s.cash)+"    /    "+s.outlets.Count+" branches");
+   Sheet("Locations",Money(s.cash)+"    /    "+s.outlets.FindAll(a=>a.kind==0&&!a.closed).Count+" branches");
    Row(-1,201,55,"Location","Cash","Sold","Net","Rating");
-   for(int i=0;i<s.outlets.Count;i++){
-    var o=s.outlets[i];int y=256+51*i;
+   int row=0;for(int i=0;i<s.outlets.Count;i++){
+    var o=s.outlets[i];if(o.kind!=0||o.closed)continue;int y=256+51*row++;
     Row(i,y,51,s.AccountName(o.id),Money(m.funds[o.id]),""+o.sold,Money(m.net[o.id]),o.reputation+"%");
     if(GUI.Button(new Rect(50,y,610,51),"",GUIStyle.none)){branch=i;confirmClosure=false;Visit(59);return;}
    }

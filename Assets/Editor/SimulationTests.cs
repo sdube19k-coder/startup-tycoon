@@ -53,6 +53,24 @@ public static class SimulationTests {
   for(int i=0;i<29;i++)bank.Rest();
   Check(bank.invested==100,"early redemption");bank.Rest();
   Check(bank.invested==0&&bank.returns==bank.sim.depositRate,"term settlement");Audit(bank);
+  int[][] jobsBySector={null,new[]{0,1,2},new[]{0,1,2},new[]{0,1,2},new[]{0,1,2},new[]{0,0,1,2,2,2,2},new[]{0,2},new[]{0,1,2},new[]{0,1,2,2,3},new[]{0,1,1,2},new[]{0,1,-1,2}};
+  for(int k=1;k<=10;k++){
+   int withSales=0;
+   for(int n=1;n<=8;n++){
+    var business=New(n,5000);business.Launch(k);business.Advance(180);
+    Check(business.Summary(1)[0]==0&&business.Site(k)==0,"no automatic sales");
+    foreach(int cmd in jobsBySector[k]){if(cmd==-1)business.Rest();else business.Operate(k,cmd);Audit(business);}
+    if(business.Summary(7)[0]>0)withSales++;
+    business.Rest();business.WindDown(0);Audit(business);
+   }
+   Check(withSales>0,"industry "+k);Debug.Log("Industry "+k+" sales paths "+withSales+"/8");
+  }
+  var mixed=New(919,45000);mixed.Apply(5);mixed.Venture(0);mixed.Venture(1);
+  for(int i=1;i<=10;i++){mixed.Launch(i);mixed.Operate(i,0);}
+  mixed.Expand(1,false);mixed.Direct(10,0);mixed.Direct(10,1);
+  for(int i=0;i<365;i++){mixed.Rest();Audit(mixed);}
+  Check(mixed.sim.funds.Length==15&&mixed.sim.journal.Count>4000,"mixed portfolio");
+  Debug.Log("Mixed 15 account year passed • cash "+mixed.cash+" • entries "+mixed.sim.journal.Count);
   var credit=New(310,2500);credit.Apply(5);credit.FinanceAction(0);Check(credit.line==25,"secured advance");
   credit.Personal(2);credit.Recruit(0,0,0);credit.Recruit(0,1,1);credit.wageOffer=30;credit.Recruit(0,4,1);
   Check(credit.staff==1&&credit.Worker(0).name!=null,"interview hire");
@@ -82,6 +100,7 @@ public static class SimulationTests {
   group.CRM(8,0);group.CRM(8,3);Check(group.reminders[8]==0&&group.follow[8]>=group.day,"trade follow");
   var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".json");RunState.testPath=path;
   try{
+   mixed.Save();var allReload=RunState.Load();Check(allReload.outlets.Count==11&&allReload.cash==mixed.cash&&allReload.sim.journal.Count==mixed.sim.journal.Count,"year save");Audit(allReload);
    group.Save();var loaded=RunState.Load();Check(loaded.outlets.Count==3&&loaded.history.Count==group.history.Count,"branch restore");Audit(loaded);
    loaded.WindDown(1);Audit(loaded);Check(loaded.outlets[1].closed&&loaded.sim.plant[5]==0,"closure");
    Debug.Log("Network, CRM, consolidated statements and 90 day portfolio restore passed");

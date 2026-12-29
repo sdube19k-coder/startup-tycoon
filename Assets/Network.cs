@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 [Serializable] public class Outlet {
+ public int kind,resource,work,clients,wear,contract,until,quality=80,price,used,last,cycle;
  public int id,region,reputation=40,markup=7,manager,visits,sold,missed,opened,lastOrder,stockCost;
  public bool closed,franchise,auto;
  public int[] shelf=new int[5],cost=new int[5],expires=new int[5];
- public int Fixed=>closed?0:6+region*3+(manager>0?14:0);
+ public int Fixed=>closed?0:kind>0?RunState.Running[kind]:6+region*3+(manager>0?14:0);
 }
 [Serializable] public class Interaction {
  public int day,customer,unit,amount;
@@ -15,7 +16,7 @@ public partial class RunState {
  public List<Interaction> history=new();
  public int[] reminders=new int[10],referrals=new int[10],resolved=new int[10];
  public static string[] Regions={"Riverside","Midtown","Airport"};
- public string AccountName(int id)=>id<4?new[]{"Personal","Retail","Software","Trading"}[id]:Regions[outlets[id-4].region]+" "+(id-3);
+ public string AccountName(int id)=>id<4?new[]{"Personal","Retail","Software","Trading"}[id]:(outlets[id-4].kind>0?Industries[outlets[id-4].kind]:Regions[outlets[id-4].region])+" "+(id-3);
  public void LogClient(int i,int u,string reason,int amount=0){
   history.Add(new Interaction{day=day,customer=i,unit=u,reason=reason,amount=amount});
  }
@@ -44,13 +45,16 @@ public partial class RunState {
  }
  public int ExpansionCost(int region,bool franchise)=>Index((franchise?170:260)+region*70);
  public string Expand(int region,bool franchise){
-  if(Inside||!leased||region<0||region>2||outlets.Count>=9)return "Lease a shop first • max 9 branches";
+  if(Inside||!leased||region<0||region>2||outlets.FindAll(x=>x.kind==0&&!x.closed).Count>=9)return "Lease a shop first • max 9 branches";
   int price=ExpansionCost(region,franchise);
   if(cash<price+150||late>0)return "Need fitout plus $150 reserve and current debt";
+  return Incorporate(region,franchise,price,0);
+ }
+ string Incorporate(int region,bool franchise,int price,int kind){
   int id=sim.funds.Length;
   Array.Resize(ref sim.funds,id+1);Array.Resize(ref sim.ar,id+1);Array.Resize(ref sim.net,id+1);
   Array.Resize(ref sim.owed,id+1);Array.Resize(ref sim.equity,id+1);Array.Resize(ref sim.plant,id+1);Array.Resize(ref sim.book,id+1);
-  outlets.Add(new Outlet{id=id,region=region,opened=day,franchise=franchise,reputation=franchise?65:40});
+  outlets.Add(new Outlet{id=id,kind=kind,price=QuotesLocal[kind],region=region,opened=day,franchise=franchise,reputation=franchise?65:40});
   Post(id,"Branch fitout",-price,plant:price);
   Fund(id,150);Advance(120);return "Opened "+AccountName(id);
  }
@@ -60,7 +64,7 @@ public partial class RunState {
  public int NetworkCosts(){int n=0;foreach(var o in outlets)n+=o.Fixed;return n;}
  public string Direct(int idx,int cmd){
   if(Inside||idx<0||idx>=outlets.Count)return "Choose a branch";
-  var o=outlets[idx];if(o.closed)return "Closed";int u=o.id;
+  var o=outlets[idx];if(o.closed||o.kind>0)return "Closed";int u=o.id;
   switch(cmd){
    case 0:
     if(o.manager>0||cash<50)return "Check staffing and funds";
@@ -97,7 +101,7 @@ public partial class RunState {
  }
  void Service(Outlet o){
   int u=o.id,key=u*300+Hour*7;o.lastOrder=Now;
-  if(Roll(key,100)>Math.Clamp(35+o.reputation/2+sim.mood/2+o.manager-6*outlets.FindAll(x=>!x.closed&&x.region==o.region&&x!=o).Count,5,96))return;
+  if(Roll(key,100)>Math.Clamp(35+o.reputation/2+sim.mood/2+o.manager-6*outlets.FindAll(x=>x.kind==0&&!x.closed&&x.region==o.region&&x!=o).Count,5,96))return;
   int id=Roll(key+1,5);var p=sim.people[id];int i=Roll(key+2,3)==0?p.likes:Roll(key+3,5);
   int price=Index(Cost[i])+o.markup+o.region;
   o.visits++;
@@ -111,13 +115,14 @@ public partial class RunState {
   Contact(id,price,u,Products[i]);
  }
  void NetworkHour(){
-  foreach(var o in outlets)if(!o.closed&&o.manager>0&&Hour>=9&&Hour<17&&sim.funds[o.id]>=o.Fixed&&o.lastOrder<Now){
+  foreach(var o in outlets)if(!o.closed&&o.kind==0&&o.manager>0&&Hour>=9&&Hour<17&&sim.funds[o.id]>=o.Fixed&&o.lastOrder<Now){
    if(o.auto)Replenish(o);Service(o);
   }
  }
  void NetworkClose(){
   foreach(var o in outlets){
    if(o.closed)continue;
+   if(o.kind>0){CloseIndustry(o);continue;}
    for(int i=0;i<5;i++)if(o.shelf[i]>0&&day>=o.expires[i]){
     int v=o.shelf[i]*o.cost[i];o.shelf[i]=0;Post(o.id,"Expired "+Products[i],0,goods:-v,cost:v);
    }
