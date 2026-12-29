@@ -64,7 +64,7 @@ public partial class Town{
    float stride=Abs(p.position.x-Workplace.origin.x-x);
    p.position=Workplace.origin+new Vector3(x,0,3.56f);
    p.rotation=Quaternion.Euler(0,Clamp((x-here.x)*16,-32,32),0);
-   host.Expression(clock+1.2f,speak);host.Pose(stride<.1f?stride:0,false,speak,clock+1.2f);
+   host.Expression(clock+1.2f,speak&&Sin(clock*2.6f)>-.45f);host.Pose(stride<.1f?stride:0,false,speak,clock+1.2f);
    if(!speak&&Sin(clock*1.1f)>.58f)host.Reach((Sin(clock*1.1f)-.58f)/.42f,1);
   }
   Visitors();
@@ -73,13 +73,13 @@ public partial class Town{
   if(venue==12){a=s.stock;b=s.lots[selection];}
   if(venue==14&&slot>=0){var o=s.outlets[slot];a=o.shelf[0]+o.shelf[1];b=o.shelf[2]+o.shelf[3]+o.shelf[4];}
   for(int i=0;i<8;i++)room.units[i].gameObject.SetActive(i%4<(i<4?a:b));
-  bool close=on&&confirm==4&&!s.reduce;
+  bool close=on&&(confirm==4||acting==4)&&!s.reduce;
   float zoom=close?2.88f:Max(7.27f,4.43f*Screen.height/Screen.width);
   float t=clock-roomStart<.06f||s.reduce?1:1-Exp(-9*Time.deltaTime);
   eye.orthographicSize=Lerp(eye.orthographicSize,zoom,t);
   var rot=Quaternion.Euler(close?18:49,close?-18:0,0);
   eye.transform.rotation=Quaternion.Slerp(eye.transform.rotation,rot,t);
-  var focus=Workplace.origin+(close?new Vector3(0,.52f,2.65f):new Vector3(0,.02f,.18f));
+  var focus=Workplace.origin+(close?new Vector3(0,.38f,2.65f):new Vector3(0,.02f,.18f));
   eye.transform.position=focus-eye.transform.forward*23;
  }
 }

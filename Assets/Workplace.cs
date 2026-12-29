@@ -12,6 +12,7 @@ public sealed partial class Workplace {
  const string oak="B96537",wood="693931",ivory="FFF0D2",gold="EAB04F",metal="27364A",glass="7ECBE5";
  string accent;
  int kind;
+ public int Kind=>kind;
  Transform shell;
  public Workplace(int k,string title){
   kind=k;accent=new[]{"266386","247266","CB5936","255984","357689","DB792F","B64A6C","166F72","BB3830","455794","8C485F","166891","C86230","22437B","34784F","294979"}[k];

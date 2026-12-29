@@ -85,6 +85,10 @@ public static class SimulationTests {
    else Check(venues.cash==openingGuest,"no charge on rejection");Audit(venues);
   }
   Debug.Log("Venue purchases "+paid+" of "+venues.outlets[0].visits);Check(venues.outlets[0].visits==14&&paid>0&&paid<14,"customer choices");
+  var office=New(13,3000);office.Apply(5);office.Advance(180);office.DeskService(11,-1);office.DeskService(11,-1);Check(office.studio&&office.Worker(1)!=null,"office management");
+  office.DeskService(12,-1);int after=office.sim.minute;office.DeskService(12,-1);Check(office.sim.minute==after,"supplier retry guard");
+  office.AtStation(13,0,-1,0,-1);Check(office.debt>0,"bank counter");Audit(office);
+  office.currentVenue=11;office.venueItem=2;office.CheckIn(11);
   var holding=New(104,8000);holding.Launch(2);holding.Launch(9);holding.Group(0,0);holding.Group(2,0);
   var worth=holding.NetWorth;var beforeGroup=holding.GroupResult(30);int beforeHQ=holding.sim.funds[6];holding.Group(3,0);var afterGroup=holding.GroupResult(30);Check(holding.sim.funds[6]==beforeHQ+50&&holding.NetWorth==worth&&afterGroup[2]==beforeGroup[2]&&beforeGroup[0]==afterGroup[0]&&beforeGroup[1]==afterGroup[1]&&beforeGroup[3]==afterGroup[3],"intercompany elimination");
   holding.Group(1,0);holding.Group(1,0);Check(holding.outlets.Count==4&&holding.outlets[3].parent==6,"acquisition");Audit(holding);
@@ -117,6 +121,7 @@ public static class SimulationTests {
   group.CRM(8,0);group.CRM(8,3);Check(group.reminders[8]==0&&group.follow[8]>=group.day,"trade follow");
   var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".json");RunState.testPath=path;
   try{
+   office.Save();var resumed=RunState.Load();Check(resumed.currentVenue==11&&resumed.venueItem==2&&resumed.hostTrust[11]==8,"venue restoration");
    mixed.Save();var allReload=RunState.Load();Check(allReload.outlets.Count==11&&allReload.cash==mixed.cash&&allReload.sim.journal.Count==mixed.sim.journal.Count,"year save");Audit(allReload);
    group.Save();var loaded=RunState.Load();Check(loaded.outlets.Count==3&&loaded.history.Count==group.history.Count,"branch restore");Audit(loaded);
    loaded.WindDown(1);Audit(loaded);Check(loaded.outlets[1].closed&&loaded.sim.plant[5]==0,"closure");

@@ -6,7 +6,7 @@ public partial class Town{
   s.Expand(0,false);for(int i=1;i<=10;i++)s.Launch(i);
   s.Group(0,0);s.Rest();s.Advance(180);s.x=670;s.y=611;Snap();
   bool record=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-townClip")>=0;
-  if(record){filming=true;Time.captureFramerate=24;StartCoroutine(Record());}
+  if(record){roomFilm=true;filming=true;Time.captureFramerate=24;StartCoroutine(Record());}
   VisitPlace(1);
   float end=clock+10;
   while(room==null&&clock<end)yield return null;
@@ -26,13 +26,15 @@ public partial class Town{
   var cafe=s.outlets[s.Site(1)];
   if(cafe.resource!=2||cafe.visits!=1||s.hostTrust[1]!=8||cafe.work!=2-cafe.sold)throw new System.Exception("Café mismatch");
   yield return new WaitForEndOfFrame();Capture("CafeResult");
+  if(record){filming=false;yield return null;}
   ExitRoom();yield return null;
   foreach(int k in new[]{11,12,13,2,3,4,5,6,7,8,9,10,14,15}){
-   EnterRoom(k);yield return new WaitForSeconds(record&&k>=11?.92f:.35f);yield return new WaitForEndOfFrame();Capture("Venue"+k);
+   EnterRoom(k);yield return new WaitForSeconds(.38f);yield return new WaitForEndOfFrame();Capture("Venue"+k);
    if(k is 7 or 8 or 11 or 15){here=aim=Approach(4);angle=180;confirm=4;yield return new WaitForSeconds(.86f);yield return new WaitForEndOfFrame();Capture("Host"+k);}
    ExitRoom();yield return null;
   }
   if(record){filming=false;yield return null;}
+  Debug.Log("Managed bytes after venue loop "+System.GC.GetTotalMemory(false)+" • allocated "+UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong());
   Debug.Log("Venue walkthrough passed • 15 rooms • café sales "+cafe.sold);
   Application.Quit();
  }

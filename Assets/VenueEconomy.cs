@@ -1,5 +1,6 @@
 using System;
 public partial class RunState{
+ public int currentVenue,venueSlot=-1,venueItem;
  public int[] hostTrust=new int[16],metDay=new int[16],visitsBySite=new int[16],promises=new int[16];
  public int[] guestLoyalty=new int[10],lastGuestDay=new int[10];
  [NonSerialized]public int visitingCustomer=-1;
@@ -10,15 +11,40 @@ public partial class RunState{
  public string CheckIn(int k){
   if(!Attended(k))return "Staff hours "+StaffStart(k)+":00–"+StaffEnd(k)+":00";
   if(metDay[k]==day)return "We already met today. See you tomorrow.";
-  metDay[k]=day;hostTrust[k]=Math.Min(100,hostTrust[k]+8);sim.skill[8]++;
+  metDay[k]=day;contactCount[k]++;hostTrust[k]=Math.Min(100,hostTrust[k]+8);sim.skill[8]++;
   if(hostTrust[k]>=24){
    int id=GuestFor(k,visitsBySite[k]);follow[id]=day+2;
    LogClient(id,0,"Introduction");Advance(15);return "Introduced to "+Accounts[id]+" • warm lead";
   }
   Advance(15);return "Rapport "+hostTrust[k]+" / 100 • introductions at 24";
  }
+ public int[] lastDeal=new int[16],contactCount=new int[16];
+ public bool SupplierTerms=>promises[12]>=day;
+ public string NegotiateSupply(){
+  if(!Attended(12)||Inside||!leased)return "Requires a shop and an open depot";
+  if(lastDeal[12]==day)return "One negotiation per day";
+  lastDeal[12]=day;
+  int chance=Math.Clamp(35+hostTrust[12]/3+sim.skill[1]*3+(sim.supply-80)/2,10,92);
+  bool ok=Roll(34561,100)<chance;
+  if(ok)promises[12]=day+2;
+  sim.skill[1]++;Advance(30);
+  return ok?"Save $1 per delayed unit through D"+promises[12]:"No discount • try after another delivery";
+ }
+ public string DeskService(int k,int slot){
+  if(Inside||!Attended(k))return "Return during staffed hours";
+  if(k<=10&&Site(k)<0)return Launch(k);
+  if(k==11&&!studio)return Venture(0);
+  if(k==12)return NegotiateSupply();
+  if(k==13)return FinanceAction(2);
+  if(k==14)return Direct(slot,0);
+  if(k==15&&HQ<0)return Group(0,0);
+  if(k==11)return Operation(Worker(1)==null?6:7,1);
+  if(k==7)return Personal(0);
+  if(k<=10)return Operate(k,4);
+  return Group(4,slot);
+ }
  public string AtStation(int k,int a,int slot,int selected,int guest){
-  if(Inside||k<1||k>15||a<0||a>4)return "Unavailable";
+  if(Inside||k<1||k>15||a<0||a>4||guest< -1||guest>=10||selected<0||selected>2)return "Unavailable";
   if(a==4)return CheckIn(k);
   if(k<=10){
    if(Site(k)<0)return "Open this company in Business first";

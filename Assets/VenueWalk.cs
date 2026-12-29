@@ -3,6 +3,12 @@ using static UnityEngine.Mathf;
 using static RunState;
 public partial class Town {
  Workplace room;
+ readonly System.Collections.Generic.List<Workplace> pool=new();
+ Workplace RoomFor(int k){
+  int at=pool.FindIndex(w=>w.Kind==k);
+  if(at>=0){var reuse=pool[at];pool.RemoveAt(at);reuse.root.gameObject.SetActive(true);return reuse;}
+  return new Workplace(k,RoomName(k));
+ }
  int venue,destination,slot,selection,station=-1,acting=-1,confirm=-1,ordinal,guest,routeLeg;
  Vector3 here,aim,walker,stepDelta;
  float actionStart,angle,guestWait,nextVisitor,visitorSpeed,roomStart;
@@ -34,11 +40,15 @@ public partial class Town {
   if(s.Inside)return;
   Open(-1);destination=k;goal=Door(k);
  }
- void EnterRoom(int k){
-  Open(-1);venue=k;room=new Workplace(k,RoomName(k));roomStart=clock;
+ void EnterRoom(int k,bool resume=false){
+  Open(-1);venue=k;room=RoomFor(k);roomStart=clock;
   here=aim=new(0,0,-3.62f);angle=180;selection=0;station=acting=confirm=-1;result="";
   hostActor=StaffMember(k);visitor=null;slot=k==14?s.outlets.FindIndex(o=>!o.closed&&o.kind==0):s.outlets.FindIndex(o=>o.kind!=11&&!o.closed);
-  s.visitsBySite[k]++;ordinal=s.visitsBySite[k];visitorActive=false;nextVisitor=clock+.35f;
+  if(resume){
+   selection=Clamp(s.venueItem,0,2);
+   if(s.venueSlot>=0&&s.venueSlot<s.outlets.Count&&!s.outlets[s.venueSlot].closed)slot=s.venueSlot;
+  }else s.visitsBySite[k]++;
+  s.currentVenue=k;s.venueSlot=slot;s.venueItem=selection;ordinal=s.visitsBySite[k];visitorActive=false;nextVisitor=clock+.35f;
   foreach(var person in locals)if(person!=null)person.root.gameObject.SetActive(false);
   courier.root.gameObject.SetActive(false);commuter.root.gameObject.SetActive(false);
   s.Save();
@@ -46,9 +56,11 @@ public partial class Town {
  void ExitRoom(){
   if(visitor!=null)visitor.root.gameObject.SetActive(false);
   hostActor.root.gameObject.SetActive(false);
-  room.Dispose();room=null;venue=0;stepDelta=travel=Vector2.zero;
+  room.root.gameObject.SetActive(false);pool.Add(room);
+  if(pool.Count>2){pool[0].Dispose();pool.RemoveAt(0);}
+  s.currentVenue=0;s.Save();room=null;venue=0;stepDelta=travel=Vector2.zero;
   courier.root.gameObject.SetActive(false);commuter.root.gameObject.SetActive(false);
-  Snap();Open(-1);s.Save();
+  Snap();Open(-1);
  }
  Vector3 Approach(int i)=>i==4?new Vector3(0,0,1.94f):Workplace.Stand(i);
  void ApproachDesk(int i){station=i;aim=Approach(i);result="";}
@@ -108,7 +120,7 @@ public partial class Town {
  string WorkLabel(int i){
   if(i==4)return s.Attended(venue)?hostNames[venue]:"Off duty";
   if(venue<=10)return Actions[venue].Split('|')[i];
-  if(venue==11)return new[]{"Client brief","Quote +$5",s.Stage,"Tools $90"}[i];
+  if(venue==11)return new[]{"Client brief","Quote +$5",s.sim.buildStage switch{0=>"Choose brief",1=>"Discovery",2=>"Propose",3=>"Accept",4=>"Build 3h",5=>"Test",6=>"Deliver",7=>"Invoice",_=>"Support"},"Tools $90"}[i];
   if(venue==12)return new[]{"Order stock","Supplier","Buy lot","Sell lot"}[i];
   if(venue==13)return new[]{s.debt>0?"Repay loan":"Borrow $100","Deposit $100","Draw $25","Repay $25"}[i];
   if(venue==14)return new[]{"Fill shelves","Raise price","Serve","Auto orders"}[i];
@@ -120,7 +132,7 @@ public partial class Town {
    var o=s.outlets[index];var v=s.MeasuresAt(o);var labels=Measures[venue].Split('|');
    return labels[0]+" "+v[0]+"    "+labels[1]+" "+v[1]+"    "+labels[2]+" "+v[2]+"    "+labels[3]+" "+v[3];
   }
-  if(venue==11)return Brief[selection]+"  /  "+s.Stage+"  /  "+s.progress+" blocks";
+  if(venue==11)return Brief[s.sim.buildStage==0?selection:s.sim.lead]+"  /  "+s.Stage+"  /  "+s.progress+" blocks";
   if(venue==12)return Dealers[s.supplier]+" • "+AssetsList[selection]+"   "+s.lots[selection]+" lots • "+s.stock+" retail units";
   if(venue==13)return "Loan "+Money(s.debt)+"    Credit line "+Money(s.line)+"    Savings "+Money(s.invested);
   return slot<0?"No eligible location":s.AccountName(s.outlets[slot].id)+"  /  Funds "+Money(s.sim.funds[s.outlets[slot].id]);
@@ -137,6 +149,7 @@ public partial class Town {
    Txt(label,x-width/2,q.y-22,width,42,19,active?"162037":"FFFFFF");
   }
   if(confirm>=0){
+   if(confirm==4&&s.Attended(venue)&&Tap(DeskLabel(),64,801,592)){result=s.DeskService(venue,slot);s.Save();confirm=-1;return;}
    Card(28,904,664,330);
    string caption=confirm==4?hostNames[venue]+"   /   Rapport "+s.hostTrust[venue]+"%":WorkLabel(confirm);
    Txt(caption,50,917,620,63,30,"FFCC48");
@@ -153,17 +166,27 @@ public partial class Town {
   if(Tap("Leave",35,1083,201))ExitRoom();
   else if(Tap("Wait 1h",250,1083,216)){s.Advance(60);s.Save();result="";}
   else if(Tap(venue is 11 or 12?"Next item":venue>=14?"Next site":"Help",480,1083,206,true)){
-   if(venue is 11 or 12){selection=(selection+1)%3;result=ContextLine();}
-   else if(venue>=14&&slot>=0){for(int i=0;i<s.outlets.Count;i++){slot=(slot+1)%s.outlets.Count;var o=s.outlets[slot];if(!o.closed&&(venue==14?o.kind==0:o.kind!=11))break;}result=ContextLine();}
+   if(venue is 11 or 12){selection=(selection+1)%3;s.venueItem=selection;result=ContextLine();}
+   else if(venue>=14&&slot>=0){for(int i=0;i<s.outlets.Count;i++){slot=(slot+1)%s.outlets.Count;var o=s.outlets[slot];if(!o.closed&&(venue==14?o.kind==0:o.kind!=11))break;}s.venueSlot=slot;result=ContextLine();}
    else result=venue<=10?tips[venue]:"Bank services available from 09:00 to 17:00";
   }
   if(room!=null)Txt("Staff   "+s.StaffStart(venue)+":00 – "+s.StaffEnd(venue)+":00     /     "+(s.Attended(venue)?"On duty":"Off duty"),45,1182,630,63,22);
+ }
+ string DeskLabel(){
+  if(venue<=10&&s.Site(venue)<0)return "Open here   "+Money(Setup[venue])+" + $150 reserve";
+  if(venue==11)return !s.studio?"Launch studio   $80":s.Worker(1)==null?"Hire developer   $35 + "+Money(s.Expected(1))+" daily":"Train developer   $15";
+  if(venue==12)return "Negotiate delayed orders   /   30 min";
+  if(venue==13)return "File and pay tax   "+Money(s.levy);
+  if(venue==14)return "Hire manager   $35 + $14 daily";
+  if(venue==15)return s.HQ<0?"Register group   $500 + $150 reserve":"Fund subsidiary   $50";
+  if(venue==7)return "Train with Nisha   $6";
+  return "Adjust quote   /   Current "+Money(s.outlets[s.Site(venue)].price);
  }
  string Greeting(){
   if(!s.Attended(venue))return "Come back when the desk is staffed.";
   if(s.metDay[venue]==s.day)return "We’ve already caught up today. Come back tomorrow.";
   if(s.hostTrust[venue]>=16)return "I know someone who might be interested. Let me introduce you.";
-  return venue switch{1=>"Prepare food in pairs. I’ll send guests over when a table opens.",12=>"Pick a supplier first. Check transit times before agreeing to a delivery.",13=>"Check your cash before borrowing. The credit line collects every week.",11=>"Choose a client brief, then use the workstation to move the project forward.",_=>"Let’s talk about the business. Come back regularly and I can introduce new clients."};
+  return venue switch{7=>"I can coach you for an hour. A regular workout improves recovery after a long day.",8=>"Diagnose the car first. You need two spare parts and two repair sessions.",5=>"Get a quote signed before building. Check safety before each stage.",2=>"Load once and check the fuel. Late trips lose half the base fee.",10=>"Clean first, take bookings after noon and collect after the overnight stay.",1=>"Prepare food in pairs. I’ll send guests over when a table opens.",12=>"Pick a supplier first. Check transit times before agreeing to a delivery.",13=>"Check your cash before borrowing. The credit line collects every week.",11=>"Choose a client brief, then use the workstation to move the project forward.",_=>"Let’s talk about the business. Come back regularly and I can introduce new clients."};
  }
  string WorkDetails(int i){
   if(venue==11)return i==0?"Select "+Brief[selection]+" and meet the client.":s.Stage+"   /   Quote "+Money(s.sim.priceOffer)+"   /   Budget "+Money(s.sim.clientBudget);

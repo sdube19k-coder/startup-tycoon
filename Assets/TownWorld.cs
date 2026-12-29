@@ -44,8 +44,14 @@ public partial class Town {
   var feet=ScreenAt(World(stops[i]));
   return Mathf.Abs(p.x-feet.x)<73&&p.y>top.y-56&&p.y<feet.y+33;
  }
+ int ClosestDoor(){
+  float min=72;int index=0;
+  for(int k=1;k<=15;k++){float d=Vector2.Distance(Pos,Door(k));if(d<min){min=d;index=k;}}
+  return index;
+ }
  void Labels(){
   if(handling!=0)return;
+  if(!s.Inside&&panel<0&&destination==0&&ClosestDoor()>0){int k=ClosestDoor();Box(412,894,284,57,"0B203BEF");Txt("Enter "+RoomName(k),412,894,284,57,22,"FFDA5D");}
   if(destination>0){var q=ScreenAt(World(Door(destination))+Vector3.up*1.8f);Marker(Mathf.Clamp(q.x,130,590),Mathf.Clamp(q.y,227,860),"Enter "+RoomName(destination),true);}
   for(int i=0;i<10;i++)if(Visible(i)){
    var point=ScreenAt(World(stops[i])+Vector3.up*(ids[i]<0?1.47f:1.99f));

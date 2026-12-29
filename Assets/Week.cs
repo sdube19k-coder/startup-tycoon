@@ -44,7 +44,7 @@ public partial class RunState {
   catalog=1;reportDay=0;Bootstrap();if(phase==6){FillAll();StartLedger();}
  }
 
- public int UnitCost(int i,bool delayed=false)=>Math.Max(2,Index(Cost[i])+(sim.supply<80?2:0)-(delayed?1:0)-(sim.skill[1]>=8?1:0));
+ public int UnitCost(int i,bool delayed=false)=>Math.Max(2,Index(Cost[i])+(sim.supply<80?2:0)-(delayed?(SupplierTerms?2:1):0)-(sim.skill[1]>=8?1:0));
  public int CasePrice(int n,bool delayed=false){int v=0;for(int i=0;i<5;i++)v+=UnitCost(i,delayed)*n;return v;}
  public int Held{get{int n=0;foreach(var b in sim.lots)n+=b.count;return n;}}
  bool Acquire(int i,int n,bool delayed){
