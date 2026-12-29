@@ -9,3 +9,7 @@ The workplace build is a playable development checkpoint. The master release cri
 - **Customers and work.** Ten fixed CRM contacts, three simultaneous software briefs and a limited career question pool. No complete forecasting, custom products, client acquisition channels, payroll regulation or NPC dialogue arcs. Promotions and task scoring do not enforce all proposed shift restrictions.
 - **Finance.** The game supports default protection, restructuring and site wind-down. Formal bankruptcy and creditor settlements, sales tax, a full license system and bonds and individual equities remain open. The pricing experiment shows a large gap between policies. No general exploit or fairness guarantee.
 - **Persistence and performance.** No real user save fixture was available. Interior work suspends away simulation. Local timestamps and whole hours leave edge cases. History is unbounded. Saving uses synchronous JSON. Small-screen accessibility, localization, per-device profiling and uninterrupted play remain open.
+
+## Stock planning and client calls
+
+Promotions and forecasts apply to the original retail shop. Booking reminders rely on the game clock. Client intentions cover current commercial needs. Long-term goals outside commerce remain open.

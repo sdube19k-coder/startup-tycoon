@@ -9,6 +9,7 @@ public partial class Town {
   info=s.Operation(a,i);s.Save();Chime(false);
  }
  void Operations(){
+  if(panel==71||panel==72){Planner();return;}
   if(panel==69){Board();return;}
   if(panel>=67){IndustryPanel();return;}
   if(panel>=65){Office();return;}
@@ -66,9 +67,11 @@ public partial class Town {
    Sheet("Local outreach",cash+"    /    Three-day campaigns");
    Row(-1,216,64,"Leads","Orders","Margin","Spend");
    Row(0,280,72,""+m.adLeads,""+m.marketingHits,Money(m.marketingGross),Money(m.marketingSpend));
-   Txt("Attributed margin less spend   "+Money(m.marketingGross-m.marketingSpend),64,382,590,75);
+   Txt("Attributed margin less spend   "+Money(m.marketingGross-m.marketingSpend),64,350,590,45);
    if(m.marketingUntil>=s.day)Txt("Campaign runs through day "+m.marketingUntil,60,520,600,100);
    else for(int i=0;i<3;i++)if(Button(new[]{"Flyers","Social ads","Street event"}[i]+"   /   "+Money((i+1)*rules.marketingCost),500+105*i,false))Command(12,i);
+   if(Tap("Stock planner",55,395,296))Visit(71);
+   if(Tap("Calendar",365,395,300))Visit(72);
    if(Button(m.discount?"Remove discount":"Reduce shelf prices by $2",819))Command(13);
   }else if(panel==54){
    var r=m.rival;

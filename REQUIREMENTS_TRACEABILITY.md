@@ -123,7 +123,7 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 5.7 | Business opening hours | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
 | 5.8 | Employee shifts | Missing | Partially implemented | SimulationClock | A / I | No appointment calendar |
 | 5.9 | Delivery schedules | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.10 | Appointment schedules | Partially implemented | Missing | SimulationClock | None | No appointment calendar |
+| 5.10 | Appointment schedules | Partially implemented | Partially implemented | Planning + SimulationClock | Calendar overlap, call, miss and restore | One phone booking per contact, hourly slots only |
 | 5.11 | Project deadlines | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
 | 5.12 | Loan repayment dates | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
 | 5.13 | Rent and salary payment dates | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
@@ -159,7 +159,7 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 6.12 | Expiry dates for perishable goods | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
 | 6.13 | Damaged and expired inventory | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
 | 6.14 | Inventory losses | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.15 | Stock forecasting | Partially implemented | Missing | Week + LedgerUI | None | One location and generic supplier |
+| 6.15 | Stock forecasting | Partially implemented | Partially implemented | Planning + PlanningUI | Daily demand roll and save | Base retail requests only, excludes add-ons and trend modelling |
 | 6.16 | Automated replenishment | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
 | 6.17 | Each product must have its own demand, cost, margin, popularity and applicable shelf life. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
 | 6.18 | Customers must be persistent individual entities, not anonymous product-category counters. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
@@ -178,9 +178,9 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 6.31 | Individual product prices | Implemented and verified | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
 | 6.32 | Discounts | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
 | 6.33 | Promotional offers | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.34 | Bundles | Partially implemented | Missing | Week + LedgerUI | None | One location and generic supplier |
+| 6.34 | Bundles | Partially implemented | Partially implemented | Week + Planning | Basket settlement | Preset pairs at original store only |
 | 6.35 | Clearance sales | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.36 | Loyalty rewards | Partially implemented | Missing | Week + LedgerUI | None | One location and generic supplier |
+| 6.36 | Loyalty rewards | Partially implemented | Partially implemented | Week + Planning | Redemption and refusal | Only stamps in original store |
 | 6.37 | Higher prices may improve margins but reduce conversion. Lower prices may increase demand but create cash-flow problems. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
 | 6.38 | Calculate profitability using actual costs and transaction records. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
 | 6.39 | Allow players to: | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
@@ -689,7 +689,7 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 22.8 | Reputation | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
 | 22.9 | Relationship history | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
 | 22.10 | Relevant dialogue | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
-| 22.11 | Individual goals | Partially implemented | Missing | VenueScene + VenueEconomy + TownWorld | None | Independent goals absent |
+| 22.11 | Individual goals | Partially implemented | Partially implemented | Planning + Week | Call and checkout fixtures | Current customer intentions only, no independent life plans |
 | 22.12 | Connect NPCs to employment, businesses, suppliers, customers, competitors and service providers. | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
 | 22.13 | Existing characters such as Shyamlal, Meera, Arjun and Kavya should have meaningful roles rather than functioning only as static dialogue triggers. | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
 | 22.14 | Relationships should influence referrals, negotiations, employment opportunities and partnerships. | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |

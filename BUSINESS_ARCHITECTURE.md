@@ -27,3 +27,7 @@ Town routes street navigation through VenueWalk. Placement is independent of pla
 ## Workplace layouts and routines
 
 FloorPlan owns station positions, directions and walking clearance. Workplace creates fixtures from it. VenueWalk and VenueScene use the same paths. A visitor approaching a counter never posts a sale on arrival. AtStation resolves the economic action.
+
+## Stock planning and client calls
+
+Planning stores a rolling 35-value array on RunState. ContactCard stores an absolute meeting minute, misses, stamps and goals met. Advance checks bookings even during offline simulation. Serve posts each lot separately and records the combined basket once in CRM.

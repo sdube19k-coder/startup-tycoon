@@ -18,3 +18,7 @@ The city baseline is tagged world-baseline-5d9a217. New rooms, shift schedules, 
 ## Workplace layouts and routines
 
 From eeebb0f, Windows and Android packages rebuilt. See [workplace evidence](Reports/InteriorsQA.md). Reference approval and phone testing remain open.
+
+## Stock planning and client calls
+
+Five previously missing audit entries now have partial implementations. Both target editor suites exercised the new fixtures. See [planner coverage](Reports/PlanningQA.md).

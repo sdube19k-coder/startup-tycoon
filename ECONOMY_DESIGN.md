@@ -14,3 +14,7 @@ The four accounts share liquidity through capital transfers. Each posting must s
 
 Each new site appends an account. HQ remittances post paired capital entries. Franchise royalties are operating costs. Site closures recover half of remaining stock and fixed asset book value and record the write-down. Industry supplies are immediately expensed. Orders, deliveries, collections and project billing use a single clock. The secured line charges interest every seven days with $25 instalments. Monthly personal taxes apply above the configured $500 allowance. The property levy is $3 per owned apartment per month.
 A guest decision now uses contact preferences, price premium, loyalty and active referrals. Repeat visits build staff rapport at most once per game day per location. An accepted supplier negotiation lowers delayed purchase cost by $1 per unit for three game days.
+
+## Stock planning and client calls
+
+Eligible customers take an affordable in-stock companion item at a $2 reduction if its discounted price does not exceed the indexed standard. Every third qualifying purchase unlocks a discount on the next order. Redemption cannot lower the primary price below $1. The planner estimates costs without placing orders.

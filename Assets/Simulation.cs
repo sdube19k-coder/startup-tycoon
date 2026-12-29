@@ -12,6 +12,7 @@ using System.Collections.Generic;
  public string memo;
 }
 [Serializable] public class ContactCard {
+ public int meeting,missedCalls,stamps,goalsMet;
  public int id,income,likes,sensitivity,loyalty,patience,interval,satisfaction=55,visits,complaints,called,origin;
  public string name;
 }

@@ -12,6 +12,22 @@ public static class SimulationTests {
  }
  public static void Run(){
   RunState.LoadRules();
+  {
+   var t=New(11,800);t.Schedule(0,9);t.Schedule(1,9);
+   Check(t.sim.people[1].meeting==0,"overlap");
+   t.Schedule(1,10);t.Advance(120);t.CallClient(0,false);
+   Check(t.follow[0]>t.day&&t.sim.people[0].meeting==0,"follow-up");
+   t.Advance(90,true);Check(t.sim.people[1].missedCalls==1,"offline missed call");
+   var r=New(11,800);r.Apply(5);r.Apply(6);r.Apply(10);r.FillAll();r.Apply(2);
+   for(int i=0;i<5;i++)r.tags[i]=6;
+   r.rewards=r.pairs=true;int client=r.Shopper(0);r.sim.people[client].stamps=3;
+   int before=r.cash,items=r.stock;
+   Check(r.AddOn(0)>=0&&r.Reason(0)=="Ready","bundle eligible");
+   r.Checkout();
+   Check(r.cash==before+7&&r.stock==items-2&&r.orders[client]==1&&r.sim.people[client].stamps==0,"basket settlement");
+   Audit(r);r.Apply(7);r.Rest();Check(r.demandDays==1&&r.ForecastUnits(0)+r.ForecastUnits(1)+r.ForecastUnits(2)+r.ForecastUnits(3)+r.ForecastUnits(4)>0,"demand history");
+   Audit(r);Debug.Log("Planning checks passed");
+  }
   var a=New();Shift(a);a.Apply(4);Check(a.day==1&&a.cash==150&&a.Hour==11,"A wage");
   Shift(a);a.Apply(5);Check(a.leased&&a.cash==0&&a.sim.skill[6]==2,"A lease");Audit(a);
   var b=New(11,700);b.Apply(5);b.Apply(6);b.Apply(10);b.Apply(2);
@@ -139,6 +155,18 @@ public static class SimulationTests {
   group.CRM(8,0);group.CRM(8,3);Check(group.reminders[8]==0&&group.follow[8]>=group.day,"trade follow");
   var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".json");RunState.testPath=path;
   try{
+   var planner=New(435,750);
+   planner.Apply(5);planner.Rest();planner.Schedule(3,12);planner.pairs=planner.rewards=true;
+   planner.sim.people[3].stamps=2;planner.Save();
+   var restored=RunState.Load();
+   Check(restored.sim.people[3].stamps==2&&restored.pairs&&restored.rewards&&restored.demandDays==1&&restored.sim.people[3].meeting==planner.day*1440+720,"restore planner");
+   restored.CallClient(3,true);restored.Advance(400);
+   Check(restored.sim.people[3].missedCalls==0&&restored.sim.people[3].meeting==0,"cancel planner");
+   var empty=New(11,800);empty.Apply(5);empty.Apply(6);empty.Apply(10);empty.FillAll();empty.Apply(2);
+   empty.rewards=empty.pairs=true;
+   int first=empty.Shopper(0);empty.sim.people[first].stamps=3;empty.tags[empty.Wants(0)]=100;
+   empty.Checkout();Check(empty.stock==10&&empty.sim.people[first].stamps==3&&empty.orders[first]==0,"reward preserved after refusal");Audit(empty);
+   Debug.Log("Planner restoration and refusal checks passed");
    office.Save();var resumed=RunState.Load();Check(resumed.currentVenue==11&&resumed.venueItem==2&&resumed.hostTrust[11]==8,"venue restoration");
    mixed.Save();var allReload=RunState.Load();Check(allReload.outlets.Count==11&&allReload.cash==mixed.cash&&allReload.sim.journal.Count==mixed.sim.journal.Count,"year save");Audit(allReload);
    group.Save();var loaded=RunState.Load();Check(loaded.outlets.Count==3&&loaded.history.Count==group.history.Count,"branch restore");Audit(loaded);

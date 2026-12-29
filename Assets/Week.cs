@@ -37,6 +37,7 @@ public partial class RunState {
  public string Goal=>week?(won?"Week won • grow the shop":recovered?"Recovered • grow the shop":"Recover • 10 points and $40 profit"):"Week 1   /   10 points and $40 business profit";
  public int staffAtClose;
  public void Init(){
+  if(demandHistory==null||demandHistory.Length!=35){demandHistory=new int[35];demandDays=0;}
   InitFirms();if(catalog>0){Bootstrap();return;}
 
   reserve=new int[5];rack=new int[5];tags=(int[])Standard.Clone();sold=new int[5];income=new int[5];
@@ -85,10 +86,10 @@ public partial class RunState {
   int i=Wants(k);var p=sim.people[Shopper(k)];
   if(day%p.interval!=0&&p.satisfaction<25&&Roll(k+519,3)==0)return "Skipped";
   if(rack[i]==0)return "Empty";
-  if(Ask(i)>Limit(k))return "Too high";
+  if(QuoteRetail(k)>Limit(k))return "Too high";
   if(k*3>p.patience+staff*10+(Worker(0)?.communication??0)+sim.skill[0]/4)return "Left";
   var r=sim.rival;
-  int edge=(Ask(i)-Bid(i))*p.sensitivity+r.reputation+Roll(350+k,6)+r.ad/2-rep-level*2-p.loyalty-p.satisfaction/12-sim.skill[6]/12;
+  int edge=(QuoteRetail(k)-Bid(i))*p.sensitivity+r.reputation+Roll(350+k,6)+r.ad/2-rep-level*2-p.loyalty-p.satisfaction/12-sim.skill[6]/12;
   return r.stock>0&&Bid(i)<=Limit(k)&&edge>10?"Rival":"Ready";
  }
  string Serve(){
@@ -98,15 +99,27 @@ public partial class RunState {
    if(reason!="Skipped")RivalSale(k);
    return Products[i]+" / "+reason;
   }
-  int amount=Ask(i);var b=sim.lots.Find(a=>a.sku==i&&a.arrival==0);
+  int amount=QuoteRetail(k),extra=AddOn(k),discount=Reward(k);
+  var goal=Intention(id);
+  if(discount>0)p.stamps-=3;
+  else if(rewards)p.stamps=Math.Min(3,p.stamps+1);
+  if(discount>0||goal=="Buy "+Products[i]||goal=="Find savings"&&amount<Index(Standard[i]))p.goalsMet++;
+  SellItem(id,i,amount,true);
+  string basket=Products[i];
+  if(extra>=0){int add=Ask(extra)-2;SellItem(id,extra,add,false);amount+=add;basket+=" + "+Products[extra];}
+  Contact(id,amount,1,basket+(discount>0?" • reward":""));sim.customerSales++;
+  p.satisfaction=Math.Min(100,p.satisfaction+4);p.loyalty=Math.Min(12,p.loyalty+1);
+  return basket+"  +$"+amount;
+ }
+ void SellItem(int id,int i,int amount,bool primary){
+  var p=sim.people[id];
+  var b=sim.lots.Find(a=>a.sku==i&&a.arrival==0);
   if(b==null)throw new InvalidOperationException("Missing inventory");
   if(--b.count==0)sim.lots.Remove(b);
   Post(1,"Sale "+p.name+" • "+Products[i],amount,goods:-b.price,earn:amount,cost:b.price);
-  p.satisfaction=Math.Min(100,p.satisfaction+4);p.loyalty=Math.Min(12,p.loyalty+1);
-  if(sim.marketingUntil>=day&&p.called>=day-2&&p.origin>0){sim.marketingHits++;sim.marketingGross+=amount-b.price;}
-  Contact(id,amount,1,Products[i]);rack[i]--;stock--;sold[i]++;sales++;units++;sim.customerSales++;
+  if(sim.marketingUntil>=day&&p.called>=day-2&&p.origin>0){if(primary)sim.marketingHits++;sim.marketingGross+=amount-b.price;}
+  rack[i]--;stock--;sold[i]++;sales++;units++;
   sim.stockSpent[i]+=b.price;income[i]+=amount;gross+=amount;cogs+=b.price;profit=gross-cogs-Overhead;
-  return Products[i]+"  +$"+amount;
  }
  public string Checkout(){
   if(phase!=6||Forecast<=0||!OpenNow)return "Queue finished";

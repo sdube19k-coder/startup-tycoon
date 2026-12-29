@@ -38,3 +38,7 @@ See [interior QA](Reports/InteriorsQA.md) for the funded café player run, the f
 ## Workplace layouts and routines
 
 SimulationTests checks all 75 approaches and 375 ordered station pairs. VenueTests checks a seated customer and sale. See [capture instructions](Reports/InteriorsQA.md).
+
+## Stock planning and client calls
+
+SimulationTests covers planner restoration, checkout and refusal, appointment collisions, a missed call during offline progression, cancellation and demand history. [Test details](Reports/PlanningQA.md).

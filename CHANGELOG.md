@@ -11,3 +11,7 @@ Added 15 workplace scenes, Places and Enter controls, station-based business com
 ## Workplace layouts and routines
 
 Added 15 floor plans, station routing, themed equipment, guest browsing, staff tasks, sidewalk pauses, animated work actions and seated guest checks.
+
+## Stock planning and client calls
+
+Added the retail stock planner, optional paired sales, reward stamps, timed client calls and customer needs. Open Phone → Operations → Marketing.

@@ -73,13 +73,15 @@ public partial class Town{
   Row(-1,219,67,"Wants","Budget","Price","Status");
   for(int i=0;i<5;i++){
    int k=s.served+i;if(k>=s.Visitors)break;
-   int id=s.Wants(k);Row(i,287+i*67,67,Products[id],Money(s.Limit(k)),Money(s.Ask(id)),s.Reason(k));
+   int id=s.Wants(k);Row(i,287+i*67,67,Products[id],Money(s.Limit(k)),Money(s.QuoteRetail(k)),s.Reason(k));
   }
   Row(-1,642,62,"Sold","Revenue","Costs","Profit");
   Row(1,704,65,""+s.units,Money(s.gross),Money(s.cogs+s.Costs),Money(s.gross-s.cogs-s.Costs));
   Txt(note==""?"Projected result after daily overhead.":note,50,775,620,65,23,"FFDA53");
   if(s.Forecast>0){
-   if(Button("Serve next   /   "+Products[s.Wants(s.served)],850)){note=s.Checkout();s.Save();Chime(true);return;}
+   int k=s.served,extra=s.AddOn(k);
+   string offer=Products[s.Wants(k)]+(extra>=0?" + "+Products[extra]:"")+"   "+Money(s.QuoteRetail(k)+(extra>=0?s.Ask(extra)-2:0));
+   if(Button("Serve   /   "+offer,850)){note=s.Checkout();s.Save();Chime(true);return;}
    if(Button("Serve remaining queue",952,false)){while(s.Forecast>0)s.Checkout();note="Queue finished";s.Save();return;}
   }
   if(Button(s.Forecast>0?"Close early   /   lose waiting sales":"Close shop",1062,s.Forecast==0)){note="";Act(7);}

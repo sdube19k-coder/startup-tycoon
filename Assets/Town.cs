@@ -263,7 +263,8 @@ public partial class Town:MonoBehaviour {
   if(!s.Balanced()||s.served==0)throw new System.Exception("Profit mismatch");
   Open(10);yield return new WaitForEndOfFrame();Capture("Phone");
   s=new RunState{cash=5000,seed=309};s.Init();s.Apply(5);s.Venture(1);s.Venture(0);s.Expand(0,false);s.Direct(0,0);s.Direct(0,1);s.Launch(1);s.Rest();s.Advance(300);
-  foreach(int screen in new[]{50,52,54,56,57,58,59,60,61,62,63,64,65,66,67,68,69}){
+  s.Schedule(0,14);s.Schedule(2,16);s.rewards=true;s.sim.people[1].stamps=3;
+  foreach(int screen in new[]{50,52,53,71,72,54,56,57,58,59,60,61,62,63,64,65,66,67,68,69}){
    Visit(screen);yield return new WaitForSeconds(.25f);yield return new WaitForEndOfFrame();Capture("Operations"+screen);
   }
   Debug.Log("Owned shop test passed");

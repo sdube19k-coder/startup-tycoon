@@ -7,3 +7,7 @@
 5. After ADB detects an authorized Galaxy S25 Ultra, install the separate test package and complete scenario J. Capture memory, frame times, battery and thermal behavior during at least 30 minutes.
 
 See REQUIREMENTS_TRACEABILITY.md for the full scope and Reports/ExpansionQA.md for the tested subset. Earlier backlog is retained in Git at 6c24565.
+
+## Stock planning and client calls
+
+Backtest demand estimates against seasonal traffic, extend offers to branch inventories, add rescheduling and multi-day calendars, and connect client goals to independent daily itineraries.

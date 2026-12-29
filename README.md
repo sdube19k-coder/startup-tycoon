@@ -6,6 +6,18 @@ Start with $100 in Market Quarter. Earn a wage at SuperMart, then decide how muc
 |---|---|---|
 | ![Market Quarter](docs/simulation/Plaza.png) | ![Accounts](docs/simulation/Operations52.png) | ![Journal](docs/simulation/Operations57.png) |
 
+## Plan sales and book clients
+
+Open **Phone → Operations → Marketing** and choose **Stock planner** or **Calendar**.
+
+| Plan tomorrow’s stock | Manage client calls |
+|---|---|
+| ![Retail stock and purchase estimate](docs/simulation/Operations71.png) | ![Client bookings and rewards](docs/simulation/Operations72.png) |
+
+The stock planner estimates the cost of filling tomorrow’s shortages. Toggle bundles to offer a second shelf item at a $2 discount. Enable rewards to give customers up to $3 off after three qualifying orders. Both discounts can apply to one basket, so check the margin before turning them on.
+
+Use the arrows to select a client, choose an hour and book a call. Return during the selected hour to talk. Calls take 30 game minutes. A missed call reduces satisfaction. See the [planner test report](Reports/PlanningQA.md) for tested cases and limitations.
+
 ## Walk into a workplace
 
 Tap **Places** at the lower left and choose a destination. Sushil walks there and enters. **Enter** also appears near a workplace on the street. Tap a station to walk up to it and confirm the action. Keyboard players can move with WASD, select a nearby station with E and leave with Escape.

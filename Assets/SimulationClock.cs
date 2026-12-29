@@ -16,7 +16,7 @@ public partial class RunState {
   while(minutes>0){
    int dt=Math.Min(minutes,Math.Min(60-sim.minute%60,rules.dayEnd-sim.minute));
    if(dt<=0)throw new InvalidOperationException("Invalid clock");
-   sim.minute+=dt;minutes-=dt;Deliver();
+   sim.minute+=dt;minutes-=dt;Deliver();CheckMeetings();
    if(sim.minute%60==0){
     sim.hunger=Math.Min(100,sim.hunger+5);
     sim.energy=Math.Max(0,sim.energy-4);
@@ -86,7 +86,7 @@ public partial class RunState {
   if(debt>0&&day>=due&&late<3){late++;debt+=5;m.interest+=5;Post(0,"Overdue interest",0,owed:5,cost:5);}
   int personal=HomeCost;Post(0,"Food and housing",-personal,cost:personal);
   m.health=Math.Clamp(m.health+(m.hunger>85?-3:1),1,100);m.stress=Math.Max(0,m.stress-18-(furnished?8:0));m.energy=Math.Min(100,52+m.health/2+fitness/3+(furnished?10:0));m.hunger=12;
-  Competition();LogDay();closing=cash;day++;
+  RecordDemand();Competition();LogDay();closing=cash;day++;
   if(day>7&&!week){week=true;won=Effort>=10&&VentureProfit>=40;}
   if(week&&!won&&Effort>=10&&VentureProfit>=40)recovered=true;
   m.minute=rules.dayStart;Deliver();Economy(true);

@@ -20,3 +20,7 @@ Workplaces extend phase 5. Preserve room commands as adapters to RunState. Real-
 ## Workplace layouts and routines
 
 Fifteen station layouts and guest routes are live. Remaining city work includes multi-person queues, individual schedules across locations, distinct buildings, animation review and on-device performance tests.
+
+## Stock planning and client calls
+
+The original shop now has pricing incentives and demand estimates. Extend the forecast to branches, add capacity limits to recommendations, calibrate opt-in rates and validate calendar use on hardware.
