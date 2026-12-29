@@ -72,9 +72,10 @@ public partial class RunState {
    e.present=Roll(500+k,100)<Math.Min(99,65+e.morale/3+e.stamina/7);
    if(!e.present)e.absences++;e.owed=e.present?e.wage:0;e.leave=false;e.output=0;
   }
-  ExpireDeals();NetworkClose();
+  ExpireDeals();NetworkClose();CloseMarket();
   if(day%30==0){
    for(int u=1;u<sim.funds.Length;u++){
+    RetailTax(u);
     int dep=Math.Min(m.plant[u],Math.Max(1,m.plant[u]/12));
     if(dep>0)Post(u,"Depreciation",0,plant:-dep,cost:dep);
     var a=Summary(30,u);int tax=Math.Max(0,a[0]-a[1])*rules.taxPct/100;

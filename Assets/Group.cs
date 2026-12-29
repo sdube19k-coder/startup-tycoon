@@ -6,22 +6,22 @@ public partial class RunState{
  public string Group(int cmd,int idx){
   if(Inside)return "Leave work first";
   if(cmd==0){
-   if(HQ>=0||cash<650||late>0||protection>=day||outlets.FindAll(o=>!o.closed).Count<2)return "Need two operating sites and $650";
+   if(HQ>=0||FreeCapital<650||late>0||protection>=day||outlets.FindAll(o=>!o.closed).Count<2)return "Need two operating sites and $650";
    return Incorporate(1,false,500,11);
   }
   if(HQ<0)return "Create a holding company first";
   int parent=outlets[HQ].id;
   if(cmd==1){
-   if(lastAcquisition>day||protection>=day||late>0||cash<TakeoverPrice+150||outlets.FindAll(o=>o.kind==0&&!o.closed).Count>=9)return "Check capital, credit or next listing";
+   if(lastAcquisition>day||protection>=day||late>0||FreeCapital<TakeoverPrice+150||outlets.FindAll(o=>o.kind==0&&!o.closed).Count>=9)return "Check capital, credit or next listing";
    int r=Roll(820,3),price=TakeoverPrice;
    lastAcquisition=day+14;
    Incorporate(r,false,price,0);
-   var target=outlets[outlets.Count-1];target.parent=parent;target.manager=5;target.reputation=62;target.auto=true;
+   var target=outlets[outlets.Count-1];Control(target,parent,"Acquired");target.manager=5;target.reputation=62;target.auto=true;
    Replenish(target);return "Acquired "+AccountName(target.id);
   }
   if(idx<0||idx>=outlets.Count||idx==HQ||outlets[idx].closed)return "Choose an active subsidiary";
   var site=outlets[idx];int u=site.id;
-  if(cmd==2){site.parent=site.parent==0?parent:0;return site.parent==0?"Independent":"Added to group";}
+  if(cmd==2){Control(site,site.parent==0?parent:0,site.parent==0?"Joined":"Released");return site.parent==0?"Independent":"Added to group";}
   if(site.parent!=parent)return "Add this company to the group";
   int source=cmd==3?u:parent,destination=cmd==3?parent:u;
   if(sim.funds[source]<50)return "Source needs $50";
@@ -30,8 +30,10 @@ public partial class RunState{
  public int[] GroupResult(int days){
   int[] result=new int[4];if(HQ<0)return result;
   int u=outlets[HQ].id;
-  foreach(var site in outlets)if(site.parent==u||site.id==u){
-   int[] r=Summary(days,site.id);for(int i=0;i<4;i++)result[i]+=r[i];
+  for(int i=sim.journal.Count-1;i>=0;i--){
+   var e=sim.journal[i];if(e.day<=day-days)break;
+   if(e.owner!=u)continue;
+   result[0]+=e.earn;result[1]+=e.cost;result[2]+=e.cash;result[3]+=e.capital;
   }
   return result;
  }
@@ -58,7 +60,8 @@ public partial class Town {
    Txt(s.lastAcquisition>s.day?"New listing day "+s.lastAcquisition:RunState.Regions[s.Roll(820,3)]+" • managed retail   /   $150 reserve",58,672,604,93,24);
    if(Button("Buy operation   "+Money(s.TakeoverPrice),780))Managed(s.Group(1,groupSite));
   }
-  Txt(info,60,911,604,119,24,"FFDC61");
+  if(s.outlets.Count>0&&Button("Site accounts",877,false))Visit(73);
+  Txt(info,60,968,604,88,22,"FFDC61");
   if(Button("Back",1066,false))Visit(67);
  }
 }

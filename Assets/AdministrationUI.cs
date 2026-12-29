@@ -38,7 +38,8 @@ public partial class Town{
    if(Tap("Repay $25",365,461,298))Managed(s.FinanceAction(1));
    Row(-1,563,52,"Tax due","By","Last filed","Late");
    Row(0,618,63,Money(s.levy),s.levy>0?"D"+s.filingDue:"—","D"+s.lastFiled,""+s.delinquent);
-   if(Button("File and pay personal tax",700,false))Managed(s.FinanceAction(2));
+   if(Tap("File personal tax",55,700,298))Managed(s.FinanceAction(2));
+   if(Tap("Securities",365,700,298))Visit(75);
    if(Button(filing?"Confirm protection":"Insolvency protection",807,false)){
     if(filing)Managed(s.FinanceAction(3));else info="Debt remains. Pause credit for 14 days and stop automatic ordering. Credit score drops 10.";
     filing=!filing;

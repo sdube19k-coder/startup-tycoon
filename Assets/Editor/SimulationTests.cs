@@ -126,6 +126,52 @@ public static class SimulationTests {
   var holding=New(104,8000);holding.Launch(2);holding.Launch(9);holding.Group(0,0);holding.Group(2,0);
   var worth=holding.NetWorth;var beforeGroup=holding.GroupResult(30);int beforeHQ=holding.sim.funds[6];holding.Group(3,0);var afterGroup=holding.GroupResult(30);Check(holding.sim.funds[6]==beforeHQ+50&&holding.NetWorth==worth&&afterGroup[2]==beforeGroup[2]&&beforeGroup[0]==afterGroup[0]&&beforeGroup[1]==afterGroup[1]&&beforeGroup[3]==afterGroup[3],"intercompany elimination");
   holding.Group(1,0);holding.Group(1,0);Check(holding.outlets.Count==4&&holding.outlets[3].parent==6,"acquisition");Audit(holding);
+  {
+   var books=New(310,6000);books.Apply(5);books.Expand(0,false);books.Launch(1);books.Group(0,0);
+   books.Rest();books.Group(2,0);int joined=books.GroupResult(30)[1];
+   books.Rest();int during=books.GroupResult(30)[1];
+   books.Group(2,0);Check(books.GroupResult(30)[1]==during&&during-joined==18,"historic ownership");
+   books.Rest();Check(books.GroupResult(30)[1]==during+12,"released accounts");
+   int netBefore=books.NetWorth;
+   books.SiteBank(0,0);Check(books.sim.owed[4]==25&&books.NetWorth==netBefore,"local debt");
+   books.WindDown(0);Check(!books.outlets[0].closed,"unsettled credit");
+   books.SiteBank(0,1);Check(books.sim.owed[4]==0&&books.NetWorth==netBefore,"repayment");
+   books.SiteBank(0,2);int local=books.sim.funds[4];
+   books.Venture(1);books.Venture(4,0);books.Advance(180);
+   int cashBefore=books.cash,bookBefore=books.sim.book[3];
+   books.SiteBank(0,5);Check(books.outlets[0].shelf[4]==1&&books.sim.book[4]==bookBefore&&books.sim.book[3]==0&&books.cash==cashBefore&&books.sim.funds[4]==local-bookBefore,"coffee transfer");
+   books.SiteBank(0,0);for(int j=0;j<8;j++)books.Rest();
+   Check(books.sim.owed[4]==0,"credit maturity");Audit(books);
+   Debug.Log("Ownership, principal, maturity and inventory checks passed");
+  }
+  for(int sector=1;sector<=10;sector++){
+   var firm=New(77+sector,4000);firm.Launch(sector);
+   if(sector==3){firm.Operate(3,0);firm.SiteBank(0,3);firm.SiteBank(0,3);}
+   firm.Staffing(0,0);var site=firm.outlets[0];int start=firm.Now;
+   firm.Advance(360,true);
+   Check(firm.Now==start+360&&site.output>0,"productive shift "+sector);
+   int count=site.output;firm.Staffing(0,1);firm.Advance(120);
+   Check(site.output==count,"leave "+sector);firm.Rest();
+   Check(firm.sim.journal.Exists(e=>e.unit==4&&e.memo.StartsWith("Wages ")&&e.cost==site.wage),"industry payroll");
+   Audit(firm);
+  }
+  Debug.Log("Ten industry shifts passed");
+  {
+   var portfolioTest=New(121,2500);int openingWorth=portfolioTest.NetWorth;
+   portfolioTest.Security(0);portfolioTest.Security(2);Check(portfolioTest.NetWorth==openingWorth&&portfolioTest.bondFace==100&&portfolioTest.shares==1,"security purchases");
+   int quote=portfolioTest.BondBid;portfolioTest.sim.rate+=2;Check(portfolioTest.BondBid<quote,"rate exposure");
+   portfolioTest.Rest();portfolioTest.Security(1);Check(portfolioTest.shareBasis==0&&portfolioTest.shares==0,"share settlement");
+   for(int j=0;j<RunState.rules.bondDays;j++){portfolioTest.Rest();Audit(portfolioTest);}
+   Check(portfolioTest.bondFace==0&&portfolioTest.sim.journal.Exists(e=>e.memo=="Bond maturity"&&e.earn==RunState.rules.bondCoupon),"bond maturity");
+   portfolioTest.Launch(1);var cafeSite=portfolioTest.outlets[0];cafeSite.permitUntil=portfolioTest.day-1;
+   portfolioTest.Operate(1,0);Check(cafeSite.resource==0,"expired license");portfolioTest.Renew(0);portfolioTest.Operate(1,0);
+   Check(cafeSite.resource==4,"renewed license");Audit(portfolioTest);
+   var taxShop=New(811,5000);taxShop.Apply(5);taxShop.Apply(11);taxShop.Apply(6);
+   for(int i=0;i<5;i++)taxShop.tags[i]=7;
+   for(int j=0;j<30;j++){if(taxShop.stock<5)taxShop.Apply(6);taxShop.Rest();}
+   Check(taxShop.salesTaxPaid>0,"retail tax paid");Audit(taxShop);
+   Debug.Log("Markets, licenses and sales tax passed");
+  }
   var credit=New(310,2500);credit.Apply(5);credit.FinanceAction(0);Check(credit.line==25,"secured advance");
   credit.Personal(2);credit.Recruit(0,0,0);credit.Recruit(0,1,1);credit.wageOffer=30;credit.Recruit(0,4,1);
   Check(credit.staff==1&&credit.Worker(0).name!=null,"interview hire");
@@ -167,6 +213,8 @@ public static class SimulationTests {
    int first=empty.Shopper(0);empty.sim.people[first].stamps=3;empty.tags[empty.Wants(0)]=100;
    empty.Checkout();Check(empty.stock==10&&empty.sim.people[first].stamps==3&&empty.orders[first]==0,"reward preserved after refusal");Audit(empty);
    Debug.Log("Planner restoration and refusal checks passed");
+   holding.Save();var company=RunState.Load();
+   Check(company.register.Count>=2&&company.GroupResult(30)[1]==holding.GroupResult(30)[1],"control save");
    office.Save();var resumed=RunState.Load();Check(resumed.currentVenue==11&&resumed.venueItem==2&&resumed.hostTrust[11]==8,"venue restoration");
    mixed.Save();var allReload=RunState.Load();Check(allReload.outlets.Count==11&&allReload.cash==mixed.cash&&allReload.sim.journal.Count==mixed.sim.journal.Count,"year save");Audit(allReload);
    group.Save();var loaded=RunState.Load();Check(loaded.outlets.Count==3&&loaded.history.Count==group.history.Count,"branch restore");Audit(loaded);

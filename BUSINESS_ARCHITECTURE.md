@@ -31,3 +31,7 @@ FloorPlan owns station positions, directions and walking clearance. Workplace cr
 ## Stock planning and client calls
 
 Planning stores a rolling 35-value array on RunState. ContactCard stores an absolute meeting minute, misses, stamps and goals met. Advance checks bookings even during offline simulation. Serve posts each lot separately and records the combined basket once in CRM.
+
+## Company operations and markets
+
+Record stores the controlling account on each journal entry. GroupResult filters posted ownership. Specialist work calls ProcessSite through the hourly clock without recursively advancing time. Customer demand and resource checks still apply.

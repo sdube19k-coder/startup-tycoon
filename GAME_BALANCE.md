@@ -20,3 +20,7 @@ The updated 365-day mixed fixture finished at $7,028 with 18,221 entries. The 14
 ## Stock planning and client calls
 
 A combined reward and bundle can cut basket revenue by $5. Review contribution margin per pair before activation. The default state keeps both promotions disabled. A missed appointment costs four satisfaction points.
+
+## Company operations and markets
+
+At day 365 retail profit under price matching ranged from −$3,782 to $55 across four seeds. Indexed pricing returned $4,447 to $9,636. Three matching runs lost money. These scripted policies differ in volume and do not establish general balance.

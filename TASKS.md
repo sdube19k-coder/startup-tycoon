@@ -11,3 +11,7 @@ See REQUIREMENTS_TRACEABILITY.md for the full scope and Reports/ExpansionQA.md f
 ## Stock planning and client calls
 
 Backtest demand estimates against seasonal traffic, extend offers to branch inventories, add rescheduling and multi-day calendars, and connect client goals to independent daily itineraries.
+
+## Company operations and markets
+
+Test ownership migration against archived saves. Expand specialist staffing into teams. Add distinct employee rigs and workplace routes. Extend permits to all company types. Calibrate retail margins with multiple rivals.

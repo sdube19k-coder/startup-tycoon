@@ -6,6 +6,16 @@ Start with $100 in Market Quarter. Earn a wage at SuperMart, then decide how muc
 |---|---|---|
 | ![Market Quarter](docs/simulation/Plaza.png) | ![Accounts](docs/simulation/Operations52.png) | ![Journal](docs/simulation/Operations57.png) |
 
+## Hire a specialist and finance a site
+
+Open **Business → Other industries**, choose an operating company and select **Site staff**. A café cook uses operating funds to buy ingredients and prepare meals. The cook can attempt sales during service hours, and payroll continues on quiet days. Use **Accounts** to add capital, review debt or renew a license.
+
+| Café specialist | Branch finance | Investments |
+|---|---|---|
+| ![Staff shift](docs/simulation/Operations74.png) | ![Site accounts](docs/simulation/Operations73.png) | ![Securities](docs/simulation/Operations75.png) |
+
+**Operations → Credit & tax → Securities** opens the fictional share and bond market. **Group office → Site accounts** shows credit, transfers and the latest ownership change. See [company test results](Reports/CompanyQA.md).
+
 ## Plan sales and book clients
 
 Open **Phone → Operations → Marketing** and choose **Stock planner** or **Calendar**.

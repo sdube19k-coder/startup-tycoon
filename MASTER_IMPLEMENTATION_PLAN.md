@@ -24,3 +24,7 @@ Fifteen station layouts and guest routes are live. Remaining city work includes 
 ## Stock planning and client calls
 
 The original shop now has pricing incentives and demand estimates. Extend the forecast to branches, add capacity limits to recommendations, calibrate opt-in rates and validate calendar use on hardware.
+
+## Company operations and markets
+
+The corporate checkpoint covers transaction ownership, local borrowing and one specialist per additional industry. Remaining work includes standalone company insolvency, hiring pools, physical staff schedules and licensed multi-site expansion.

@@ -1,11 +1,17 @@
 using System;
 using System.Collections.Generic;
 [Serializable] public class Outlet {
+ public int permitUntil;
+ public int wage,shiftStart,nextTask,skill,output;
+ public string lastTask;
+ public bool paused;
+ public bool isolated;
+ public int arrears,dueDay;
  public int parent,kind,resource,work,clients,wear,contract,until,quality=80,price,used,last,cycle;
  public int id,region,reputation=40,markup=7,manager,visits,sold,missed,opened,lastOrder,stockCost;
  public bool closed,franchise,auto;
  public int[] shelf=new int[5],cost=new int[5],expires=new int[5];
- public int Fixed=>closed?0:kind>0?RunState.Running[kind]:6+region*3+(manager>0?14:0);
+ public int Fixed=>closed?0:kind>0?RunState.Running[kind]+wage:6+region*3+(manager>0?14:0);
 }
 [Serializable] public class Interaction {
  public int day,customer,unit,amount;
@@ -47,19 +53,19 @@ public partial class RunState {
  public string Expand(int region,bool franchise){
   if(Inside||!leased||region<0||region>2||outlets.FindAll(x=>x.kind==0&&!x.closed).Count>=9)return "Lease a shop first • max 9 branches";
   int price=ExpansionCost(region,franchise);
-  if(cash<price+150||late>0)return "Need fitout plus $150 reserve and current debt";
+  if(FreeCapital<price+150||late>0)return "Need fitout plus $150 reserve and current debt";
   return Incorporate(region,franchise,price,0);
  }
  string Incorporate(int region,bool franchise,int price,int kind){
   int id=sim.funds.Length;
   Array.Resize(ref sim.funds,id+1);Array.Resize(ref sim.ar,id+1);Array.Resize(ref sim.net,id+1);
   Array.Resize(ref sim.owed,id+1);Array.Resize(ref sim.equity,id+1);Array.Resize(ref sim.plant,id+1);Array.Resize(ref sim.book,id+1);
-  outlets.Add(new Outlet{id=id,kind=kind,price=QuotesLocal[kind],region=region,opened=day,franchise=franchise,reputation=franchise?65:40});
+  outlets.Add(new Outlet{permitUntil=day+rules.permitDays-1,id=id,kind=kind,price=QuotesLocal[kind],region=region,opened=day,franchise=franchise,reputation=franchise?65:40});
   Post(id,"Branch fitout",-price,plant:price);
   Fund(id,150);Advance(120);return "Opened "+AccountName(id);
  }
  void Fund(int id,int n){
-  for(int i=0;i<sim.funds.Length&&n>0;i++)if(i!=id&&sim.funds[i]>0){int a=Math.Min(n,sim.funds[i]);Transfer(i,id,a);n-=a;}
+  for(int i=0;i<sim.funds.Length&&n>0;i++)if(i!=id&&sim.funds[i]>0&&(i<4||!outlets[i-4].isolated)){int a=Math.Min(n,sim.funds[i]);Transfer(i,id,a);n-=a;}
  }
  public int NetworkCosts(){int n=0;foreach(var o in outlets)n+=o.Fixed;return n;}
  public string Direct(int idx,int cmd){
@@ -115,6 +121,7 @@ public partial class RunState {
   Contact(id,price,u,Products[i]);
  }
  void NetworkHour(){
+  foreach(var o in outlets)RunShift(o);
   foreach(var o in outlets)if(!o.closed&&o.kind==0&&o.manager>0&&Hour>=9&&Hour<17&&sim.funds[o.id]>=o.Fixed&&o.lastOrder<Now){
    if(o.auto)Replenish(o);Service(o);
   }
@@ -122,6 +129,7 @@ public partial class RunState {
  void NetworkClose(){
   foreach(var o in outlets){
    if(o.closed)continue;
+   ServiceDebt(o);
    if(o.kind>0){CloseIndustry(o);continue;}
    for(int i=0;i<5;i++)if(o.shelf[i]>0&&day>=o.expires[i]){
     int v=o.shelf[i]*o.cost[i];o.shelf[i]=0;Post(o.id,"Expired "+Products[i],0,goods:-v,cost:v);

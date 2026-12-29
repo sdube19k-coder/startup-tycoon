@@ -7,7 +7,7 @@ public partial class RunState {
  public int Site(int kind)=>outlets.FindIndex(o=>o.kind==kind&&!o.closed);
  public string Launch(int kind){
   if(Inside||kind<1||kind>10||Site(kind)>=0)return "Already trading";
-  if(cash<Setup[kind]+150||late>0||protection>=day)return "Need setup plus $150 reserve and current credit";
+  if(FreeCapital<Setup[kind]+150||late>0||protection>=day)return "Need setup plus $150 reserve and current credit";
   return Incorporate(kind%3,false,Setup[kind],kind);
  }
  public int[] MeasuresAt(Outlet o){
@@ -19,23 +19,27 @@ public partial class RunState {
   4=>sim.trend*2,5=>sim.employment-90,6=>day%7>=5?10:-3,7=>sim.health/10-5,8=>sim.population/150-6,
   9=>sim.trend+o.clients/3,10=>day%7>=5?14:-6,_=>0};
  public int Chance(Outlet o)=>Math.Clamp(42+SectorDemand(o)+o.quality/4+o.reputation/4+sim.mood/2+(Index(QuotesLocal[o.kind])-o.price)*3,3,96);
- public string Operate(int kind,int cmd){
-  int idx=Site(kind);if(idx<0||Inside||cmd<0||cmd>4)return "Open company first";
+ public string Operate(int kind,int cmd)=>ProcessSite(kind,cmd,false);
+ string ProcessSite(int kind,int cmd,bool worker){
+  int idx=Site(kind);if(idx<0||(!worker&&Inside)||cmd<0||cmd>4)return "Open company first";
   var o=outlets[idx];int u=o.id;
+  if(o.permitUntil<day)return "License expired • renew in Accounts";
   if(cmd==4){o.price=o.price>=Index(QuotesLocal[kind])*3/2?Index(QuotesLocal[kind])/2:o.price+1;return "Quote updated";}
   bool Pay(int n,string title){
-   if(cash<n)return false;Post(u,title,-n,cost:n);return true;
+   if((worker||o.isolated?sim.funds[u]:FreeCapital)<n)return false;Post(u,title,-n,cost:n);return true;
   }
-  string End(string msg,int minutes=60){o.quality=Math.Clamp(o.quality,0,100);Advance(minutes);return msg;}
+  string End(string msg,int minutes=60){o.quality=Math.Clamp(o.quality,0,100);if(worker){
+    o.nextTask=Now+Math.Max(60,minutes-(o.skill-1)*30);o.output++;
+   }else Advance(minutes);return msg;}
   bool Buyer(){
-   o.visits++;int id=visitingCustomer>=0?visitingCustomer:GuestFor(kind,o.visits);
+   o.visits++;int id=!worker&&visitingCustomer>=0?visitingCustomer:GuestFor(kind,o.visits);
    var p=sim.people[id];int premium=Math.Max(0,o.price-Index(QuotesLocal[kind]));
    return Roll(3000+u*117+o.kind*8191+o.visits*o.visits*107+day*day*37,100)<Math.Clamp(Chance(o)+guestLoyalty[id]+(follow[id]>=day?5:0)-premium*p.sensitivity/2,2,98);
   }
   string Lost(){o.missed++;return End("No conversion • review price and quality",45);}
   void Sale(int amount,string label){
    Post(u,label,amount,earn:amount);o.sold++;o.reputation=Math.Min(100,o.reputation+1);
-   int id=visitingCustomer>=0?visitingCustomer:GuestFor(kind,o.visits);
+   int id=!worker&&visitingCustomer>=0?visitingCustomer:GuestFor(kind,o.visits);
    if(lastGuestDay[id]!=day){lastGuestDay[id]=day;guestLoyalty[id]=Math.Min(6,guestLoyalty[id]+1);}
    Contact(id,amount,u,label);
   }
@@ -51,7 +55,7 @@ public partial class RunState {
     if(cmd==2&&o.work>0&&o.resource>=o.contract&&o.quality>=20){int duration=30*o.contract;o.resource-=o.contract;o.quality-=14;Sale((Now+duration>o.until?o.clients/2:o.clients)+o.work*3,"Route");o.work=o.contract=0;return End("Delivered",duration);}
     if(cmd==3&&Pay(14,"Vehicle service")){o.quality=100;return End("Van ready",120);}break;
    case 3:
-    if(cmd==0&&cash>=240&&o.resource<4){Post(u,"Unit purchase",-240,plant:240);o.resource++;return End("Unit available",120);}
+    if(cmd==0&&(o.isolated?sim.funds[u]:FreeCapital)>=240&&o.resource<4){Post(u,"Unit purchase",-240,plant:240);o.resource++;return End("Unit available",120);}
     if(cmd==1&&o.work==0&&o.resource>0&&Pay(5,"Listings")){if(!Buyer())return Lost();o.work=1+Roll(u+43,o.resource);o.contract=o.price;o.until=day+7;return End("Seven day lease signed");}
     if(cmd==2&&o.work>0&&o.last!=day){o.last=day;o.quality-=3;if(o.quality<25)return End("Repairs required • payment withheld");Sale(o.work*o.contract,"Rental");return End("Collected today",30);}
     if(cmd==3&&Pay(18,"Renovation")){o.quality=100;return End("Restored",180);}break;
@@ -96,7 +100,8 @@ public partial class RunState {
   return "Check resources, opening hours and previous steps";
  }
  void CloseIndustry(Outlet o){
-  Post(o.id,"Daily operations",-o.Fixed,cost:o.Fixed);
+  Post(o.id,"Daily operations",-Running[o.kind],cost:Running[o.kind]);
+  if(o.wage>0)Post(o.id,"Wages "+TeamNames[o.kind],-o.wage,cost:o.wage);
   switch(o.kind){
    case 1:o.resource=o.work=o.used=0;o.quality=Math.Max(0,o.quality-5);break;
    case 3:if(day>=o.until)o.work=0;break;

@@ -22,3 +22,7 @@ From eeebb0f, Windows and Android packages rebuilt. See [workplace evidence](Rep
 ## Stock planning and client calls
 
 Five previously missing audit entries now have partial implementations. Both target editor suites exercised the new fixtures. See [planner coverage](Reports/PlanningQA.md).
+
+## Company operations and markets
+
+The ten industry shift fixtures passed. The Windows walkthrough exercised the shop, crossed the square and captured the staffing, account and securities screens. See [company QA](Reports/CompanyQA.md).

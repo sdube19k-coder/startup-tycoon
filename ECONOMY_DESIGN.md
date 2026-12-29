@@ -18,3 +18,7 @@ A guest decision now uses contact preferences, price premium, loyalty and active
 ## Stock planning and client calls
 
 Eligible customers take an affordable in-stock companion item at a $2 reduction if its discounted price does not exceed the indexed standard. Every third qualifying purchase unlocks a discount on the next order. Redemption cannot lower the primary price below $1. The planner estimates costs without placing orders.
+
+## Company operations and markets
+
+Site principal is due after seven days. Reputation sets daily interest at 1% or 2%, rounded up. Monthly retail tax takes 5/105 of qualifying gross sales before profit tax. Sector permits last 90 days and cost $12 to renew. The city bond pays $5 at 30 days on $100 face value. Economy.json holds the configurable terms.

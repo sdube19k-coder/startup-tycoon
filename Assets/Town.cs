@@ -264,9 +264,11 @@ public partial class Town:MonoBehaviour {
   Open(10);yield return new WaitForEndOfFrame();Capture("Phone");
   s=new RunState{cash=5000,seed=309};s.Init();s.Apply(5);s.Venture(1);s.Venture(0);s.Expand(0,false);s.Direct(0,0);s.Direct(0,1);s.Launch(1);s.Rest();s.Advance(300);
   s.Schedule(0,14);s.Schedule(2,16);s.rewards=true;s.sim.people[1].stamps=3;
-  foreach(int screen in new[]{50,52,53,71,72,54,56,57,58,59,60,61,62,63,64,65,66,67,68,69}){
+  foreach(int screen in new[]{50,52,53,71,72,54,56,57,58,59,60,61,62,63,64,65,66,75,67,68,69,73}){
    Visit(screen);yield return new WaitForSeconds(.25f);yield return new WaitForEndOfFrame();Capture("Operations"+screen);
   }
+  groupSite=s.Site(1);s.Staffing(groupSite,0);s.Advance(120);Visit(74);
+  yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Operations74");
   Debug.Log("Owned shop test passed");
   s=original;Snap();Application.Quit();
  }

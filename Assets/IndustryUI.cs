@@ -9,7 +9,7 @@ public partial class Town {
    Row(-1,208,54,"Sector","Setup","Daily","Net");
    for(int i=1;i<=10;i++){
     int index=s.Site(i),y=264+72*(i-1);
-    Row(i,y,72,Industries[i],index<0?Money(Setup[i]):"Open",Money(Running[i]),index<0?"—":Money(s.sim.net[s.outlets[index].id]));
+    Row(i,y,72,Industries[i],index<0?Money(Setup[i]):"Open",Money(index<0?Running[i]:s.outlets[index].Fixed),index<0?"—":Money(s.sim.net[s.outlets[index].id]));
     if(GUI.Button(new Rect(50,y,620,70),"",GUIStyle.none)){sector=i;confirmClosure=false;Visit(68);return;}
    }
    if(Tap("Group office",55,1060,298))Visit(69);
@@ -31,12 +31,14 @@ public partial class Town {
    for(int j=0;j<4;j++)if(Tap(labels[j],55+310*(j%2),605+100*(j/2),297))Managed(s.Operate(k,j));
    if(Tap("Raise quote",55,805,297))Managed(s.Operate(k,4));
    if(Tap("Rest to morning",365,805,297))Managed(s.Operation(1));
+   if(Tap("Site staff",55,898,297)){groupSite=ix;Visit(74);}
+   if(Tap("Accounts",365,898,297)){groupSite=ix;Visit(73);}
    if(Tap(confirmClosure?"Confirm closure":"Close company",365,1062,297)){
     if(confirmClosure){Managed(s.WindDown(ix));confirmClosure=false;}
     else{confirmClosure=true;info="Permanent. Recover half book value. Unfinished work and orders are lost.";}
    }
   }
-  Txt(info,60,914,600,120,23,"FFDC61");
+  Txt(info,60,983,600,77,21,"FFDC61");
   if(Tap("Back",55,1062,297))Visit(67);
  }
 }

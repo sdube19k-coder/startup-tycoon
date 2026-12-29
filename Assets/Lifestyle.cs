@@ -32,10 +32,13 @@ public partial class RunState {
   if(Inside||i>=outlets.Count||i<0)return "Choose a location";
   var o=outlets[i];int id=o.id;
   if(o.closed)return "Already closed";
+  if(sim.owed[id]>0||sim.funds[id]+Recovery(o)<0)return "Settle debt and any cash deficit first";
   int goods=sim.book[id],plant=sim.plant[id],recovery=(goods+plant)/2;
   Post(id,"Liquidation",recovery,goods:-goods,plant:-plant,cost:goods+plant-recovery);
   Array.Clear(o.shelf,0,5);o.manager=0;o.closed=true;
   if(sim.funds[id]>0)Transfer(id,0,sim.funds[id]);
+  if(o.kind==11)foreach(var sub in outlets)if(sub.parent==id)Control(sub,0,"HQ closed");
+  Control(o,0,"Closed");
   return "Closed • recovered $"+recovery;
  }
 }

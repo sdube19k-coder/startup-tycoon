@@ -488,43 +488,43 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 14.1 | Expand the banking system. | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.2 | Include: | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.3 | Personal bank accounts | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.4 | Business bank accounts | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.5 | Savings | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.6 | Fixed deposits | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.7 | Business loans | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.8 | Personal loans | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.9 | Credit facilities | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.10 | Loan interest | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.11 | Repayment schedules | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.12 | Creditworthiness | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.13 | Collateral | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.14 | Late-payment consequences | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.15 | Debt restructuring | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.16 | Loan eligibility should depend on income, existing debt, repayment history and business financial health. | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.17 | Replace guaranteed unrealistic investment returns with a configurable financial market simulation. | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.18 | Support appropriate investment categories such as deposits, bonds, shares and funds. | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.19 | Riskier investments may gain or lose value. Deposits and contractual instruments should follow their defined simulated terms. | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
-| 14.20 | All financial mechanics use fictional in-game currency, not real-money financial services. | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.1 | Expand the banking system. | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.2 | Include: | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.3 | Personal bank accounts | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.4 | Business bank accounts | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.5 | Savings | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.6 | Fixed deposits | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.7 | Business loans | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.8 | Personal loans | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.9 | Credit facilities | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.10 | Loan interest | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.11 | Repayment schedules | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.12 | Creditworthiness | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.13 | Collateral | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.14 | Late-payment consequences | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.15 | Debt restructuring | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.16 | Loan eligibility should depend on income, existing debt, repayment history and business financial health. | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.17 | Replace guaranteed unrealistic investment returns with a configurable financial market simulation. | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.18 | Support appropriate investment categories such as deposits, bonds, shares and funds. | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.19 | Riskier investments may gain or lose value. Deposits and contractual instruments should follow their defined simulated terms. | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.20 | All financial mechanics use fictional in-game currency, not real-money financial services. | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
 
 ## 15. Taxation and business administration
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 15.1 | Implement a fictional, configurable taxation system. | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
-| 15.2 | Include: | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
-| 15.3 | Business registration | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
-| 15.4 | Business licenses | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
-| 15.5 | Sales taxes where applicable | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
-| 15.6 | Corporate income tax | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
-| 15.7 | Personal income tax | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
-| 15.8 | Property taxes | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
-| 15.9 | Filing deadlines | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
-| 15.10 | Late-payment penalties | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
-| 15.11 | Tax calculations must use appropriate accounting data. | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
-| 15.12 | Avoid implementing an unnecessarily complicated real-world legal system. Preserve realism without making gameplay frustrating. | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
+| 15.1 | Implement a fictional, configurable taxation system. | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.2 | Include: | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.3 | Business registration | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.4 | Business licenses | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.5 | Sales taxes where applicable | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.6 | Corporate income tax | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.7 | Personal income tax | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.8 | Property taxes | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.9 | Filing deadlines | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.10 | Late-payment penalties | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.11 | Tax calculations must use appropriate accounting data. | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.12 | Avoid implementing an unnecessarily complicated real-world legal system. Preserve realism without making gameplay frustrating. | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
 
 ## 16. Business failure and recovery
 
@@ -552,52 +552,52 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 17.1 | Allow players to own multiple businesses simultaneously. | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.2 | Every business must have independent: | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.3 | Financial accounts | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.4 | Employees | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.5 | Inventory or project resources | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.6 | Customers | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.7 | Operating expenses | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.8 | Management | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.9 | Reputation | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.10 | Location | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.11 | Performance reports | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.12 | Support progression through: | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.13 | Single shop | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.14 | Multiple branches | Partially implemented | Implemented and verified | Group + Network | Group / Branch | Limited to site accounts |
-| 17.15 | Independent companies | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.16 | Regional expansion | Partially implemented | Implemented and verified | Group + Network | Group / Branch | Limited to site accounts |
-| 17.17 | Franchise operations | Missing | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.18 | Company acquisitions | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.19 | Subsidiaries | Missing | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.20 | Holding company | Missing | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.21 | Corporate headquarters | Missing | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.22 | Implement consolidated financial reporting without double-counting intercompany transfers. | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.23 | Allow businesses to trade with one another. | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.24 | For example, the player's software company may develop an inventory management system for the player's retail chain, while the trading company supplies inventory. | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
-| 17.25 | Internal transactions should use consistent accounting and must not create unlimited money. | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.1 | Allow players to own multiple businesses simultaneously. | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.2 | Every business must have independent: | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.3 | Financial accounts | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.4 | Employees | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.5 | Inventory or project resources | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.6 | Customers | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.7 | Operating expenses | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.8 | Management | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.9 | Reputation | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.10 | Location | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.11 | Performance reports | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.12 | Support progression through: | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.13 | Single shop | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.14 | Multiple branches | Partially implemented | Implemented and verified | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.15 | Independent companies | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.16 | Regional expansion | Partially implemented | Implemented and verified | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.17 | Franchise operations | Missing | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.18 | Company acquisitions | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.19 | Subsidiaries | Missing | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.20 | Holding company | Missing | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.21 | Corporate headquarters | Missing | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.22 | Implement consolidated financial reporting without double-counting intercompany transfers. | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.23 | Allow businesses to trade with one another. | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.24 | For example, the player's software company may develop an inventory management system for the player's retail chain, while the trading company supplies inventory. | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.25 | Internal transactions should use consistent accounting and must not create unlimited money. | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
 
 ## 18. Additional industries
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 18.1 | Design the architecture to support additional industries without rewriting the entire economic engine. | Missing | Partially implemented | Industries + IndustryUI | Industry | Manual operation per sector |
-| 18.2 | Introduce additional industries in controlled phases: | Missing | Partially implemented | Industries + IndustryUI | Industry | Manual operation per sector |
-| 18.3 | Restaurants and cafés | Missing | Partially implemented | Industries + IndustryUI | Industry 1 | Manual operation per sector |
-| 18.4 | Logistics and transportation | Missing | Partially implemented | Industries + IndustryUI | Industry 2 | Manual operation per sector |
-| 18.5 | Real estate | Missing | Partially implemented | Industries + IndustryUI | Industry 3 | Manual operation per sector |
-| 18.6 | Manufacturing | Missing | Partially implemented | Industries + IndustryUI | Industry 4 | Manual operation per sector |
-| 18.7 | Construction | Missing | Partially implemented | Industries + IndustryUI | Industry 5 | Manual operation per sector |
-| 18.8 | Fashion retail | Missing | Partially implemented | Industries + IndustryUI | Industry 6 | Manual operation per sector |
-| 18.9 | Fitness centers | Missing | Partially implemented | Industries + IndustryUI | Industry 7 | Manual operation per sector |
-| 18.10 | Automobile services | Missing | Partially implemented | Industries + IndustryUI | Industry 8 | Manual operation per sector |
-| 18.11 | Technology products | Missing | Partially implemented | Industries + IndustryUI | Industry 9 | Manual operation per sector |
-| 18.12 | Hospitality | Missing | Partially implemented | Industries + IndustryUI | Industry 10 | Manual operation per sector |
-| 18.13 | Each industry must have distinct operating mechanics. | Missing | Partially implemented | Industries + IndustryUI | Industry | Manual operation per sector |
-| 18.14 | A restaurant should manage ingredients, food preparation, tables and hygiene. A logistics company should manage vehicles, routes, deliveries and fuel. | Missing | Partially implemented | Industries + IndustryUI | Industry | Manual operation per sector |
-| 18.15 | Do not create ten superficial businesses that behave identically. | Missing | Partially implemented | Industries + IndustryUI | Industry | Manual operation per sector |
-| 18.16 | Complete retail, software and trading as deep, fully interconnected systems before expanding the remaining industries. | Missing | Partially implemented | Industries + IndustryUI | Industry | Expanded before all core depth was complete |
+| 18.1 | Design the architecture to support additional industries without rewriting the entire economic engine. | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry | One optional specialist per sector |
+| 18.2 | Introduce additional industries in controlled phases: | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry | One optional specialist per sector |
+| 18.3 | Restaurants and cafés | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 1 | One optional specialist per sector |
+| 18.4 | Logistics and transportation | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 2 | One optional specialist per sector |
+| 18.5 | Real estate | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 3 | One optional specialist per sector |
+| 18.6 | Manufacturing | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 4 | One optional specialist per sector |
+| 18.7 | Construction | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 5 | One optional specialist per sector |
+| 18.8 | Fashion retail | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 6 | One optional specialist per sector |
+| 18.9 | Fitness centers | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 7 | One optional specialist per sector |
+| 18.10 | Automobile services | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 8 | One optional specialist per sector |
+| 18.11 | Technology products | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 9 | One optional specialist per sector |
+| 18.12 | Hospitality | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 10 | One optional specialist per sector |
+| 18.13 | Each industry must have distinct operating mechanics. | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry | One optional specialist per sector |
+| 18.14 | A restaurant should manage ingredients, food preparation, tables and hygiene. A logistics company should manage vehicles, routes, deliveries and fuel. | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry | One optional specialist per sector |
+| 18.15 | Do not create ten superficial businesses that behave identically. | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry | One optional specialist per sector |
+| 18.16 | Complete retail, software and trading as deep, fully interconnected systems before expanding the remaining industries. | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry | Expanded before all core depth was complete |
 
 ## 19. Employment and career progression
 

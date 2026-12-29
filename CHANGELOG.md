@@ -15,3 +15,7 @@ Added 15 floor plans, station routing, themed equipment, guest browsing, staff t
 ## Stock planning and client calls
 
 Added the retail stock planner, optional paired sales, reward stamps, timed client calls and customer needs. Open Phone → Operations → Marketing.
+
+## Company operations and markets
+
+Added control dates, site credit and transfers, specialist shifts, license renewals, retail sales tax, fictional Harbor shares and city bonds.

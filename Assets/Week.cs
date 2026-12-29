@@ -38,11 +38,12 @@ public partial class RunState {
  public int staffAtClose;
  public void Init(){
   if(demandHistory==null||demandHistory.Length!=35){demandHistory=new int[35];demandDays=0;}
-  InitFirms();if(catalog>0){Bootstrap();return;}
+  foreach(var site in outlets)if(site.permitUntil==0)site.permitUntil=day+rules.permitDays-1;
+  InitFirms();if(catalog>0){Bootstrap();UpgradeBooks();return;}
 
   reserve=new int[5];rack=new int[5];tags=(int[])Standard.Clone();sold=new int[5];income=new int[5];
   for(int i=0;i<stock;i++)reserve[i%5]++;
-  catalog=1;reportDay=0;Bootstrap();if(phase==6){FillAll();StartLedger();}
+  catalog=1;reportDay=0;Bootstrap();UpgradeBooks();if(phase==6){FillAll();StartLedger();}
  }
 
  public int UnitCost(int i,bool delayed=false)=>Math.Max(2,Index(Cost[i])+(sim.supply<80?2:0)-(delayed?(SupplierTerms?2:1):0)-(sim.skill[1]>=8?1:0));

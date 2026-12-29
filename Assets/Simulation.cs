@@ -2,13 +2,14 @@ using System;
 using System.Collections.Generic;
 
 [Serializable] public class Rules {
+ public int bondDays=30,bondCoupon=5,shareSwing=7,salesRate=5,permitDays=90,permitFee=12;
  public int allowance=500,personalTax=5,propertyTax=3;
  public int dayStart=420,dayEnd=1320,shopStart=540,shopEnd=1200,offlineHours=8,realMinutesPerHour=60;
  public int living=3,taxPct=10,capacity=60,marketingCost=12,loan=100,lease=200;
  public int[] shelfLife={3,4,7,90,180};
 }
 [Serializable] public class Entry {
- public int id,day,minute,unit,cash,goods,plant,ar,liability,earn,cost,capital;
+ public int owner,id,day,minute,unit,cash,goods,plant,ar,liability,earn,cost,capital;
  public string memo;
 }
 [Serializable] public class ContactCard {
@@ -78,7 +79,7 @@ public partial class RunState{
  void Record(int u,string title,int money,int goods=0,int plant=0,int ar=0,int owed=0,int earn=0,int cost=0,int capital=0){
   if(money+goods+plant+ar!=owed+earn-cost+capital)throw new InvalidOperationException("Unbalanced "+title);
   var m=sim;
-  m.journal.Add(new Entry{id=m.journal.Count+1,day=day,minute=m.minute,unit=u,memo=title,cash=money,goods=goods,plant=plant,ar=ar,liability=owed,earn=earn,cost=cost,capital=capital});
+  m.journal.Add(new Entry{owner=u<4?0:outlets[u-4].kind==11?u:outlets[u-4].parent,id=m.journal.Count+1,day=day,minute=m.minute,unit=u,memo=title,cash=money,goods=goods,plant=plant,ar=ar,liability=owed,earn=earn,cost=cost,capital=capital});
   cash+=money;m.funds[u]+=money;m.book[u]+=goods;m.plant[u]+=plant;m.ar[u]+=ar;m.owed[u]+=owed;
   m.net[u]+=earn-cost;m.equity[u]+=capital+earn-cost;
  }
@@ -87,8 +88,8 @@ public partial class RunState{
   Record(from,"Transfer to "+to,-amount,capital:-amount);Record(to,"Transfer from "+from,amount,capital:amount);
  }
  void Post(int u,string title,int money,int goods=0,int plant=0,int ar=0,int owed=0,int earn=0,int cost=0){
-  int needed=-money-sim.funds[u];
-  for(int i=0;i<sim.funds.Length&&needed>0;i++)if(i!=u&&sim.funds[i]>0){
+  int needed=u>=4&&outlets[u-4].isolated?0:-money-sim.funds[u];
+  for(int i=0;i<sim.funds.Length&&needed>0;i++)if(i!=u&&sim.funds[i]>0&&(i<4||!outlets[i-4].isolated)){
    int move=Math.Min(needed,sim.funds[i]);Transfer(i,u,move);needed-=move;
   }
   Record(u,title,money,goods,plant,ar,owed,earn,cost);
@@ -112,7 +113,7 @@ public partial class RunState{
   for(int i=0;i<sim.funds.Length;i++)if(sim.funds[i]+sim.book[i]+sim.plant[i]+sim.ar[i]!=sim.owed[i]+sim.equity[i]||sim.book[i]<0||sim.ar[i]<0)return false;
   int value=0;int[] q=new int[5];foreach(var b in sim.lots){value+=b.count*b.price;if(b.arrival==0)q[b.sku]+=b.count;}
   for(int i=0;i<5;i++)if(reserve[i]<0||rack[i]<0||q[i]!=reserve[i]+rack[i])return false;
-  return value==sim.book[1]&&Sum(basis)==sim.book[3]&&sim.book[0]==invested+sim.marketFund;
+  return value==sim.book[1]&&Sum(basis)==sim.book[3]&&sim.book[0]==invested+sim.marketFund+bondFace+shareBasis;
  }
  void Economy(bool advance){
   var m=sim;

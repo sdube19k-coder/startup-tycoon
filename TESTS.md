@@ -42,3 +42,7 @@ SimulationTests checks all 75 approaches and 375 ordered station pairs. VenueTes
 ## Stock planning and client calls
 
 SimulationTests covers planner restoration, checkout and refusal, appointment collisions, a missed call during offline progression, cancellation and demand history. [Test details](Reports/PlanningQA.md).
+
+## Company operations and markets
+
+Company fixtures check ownership changes, transfers, principal, maturity, site closure guards, payroll, leave, inventory cost basis, license renewal, tax and securities. See [results](Reports/CompanyQA.md).
