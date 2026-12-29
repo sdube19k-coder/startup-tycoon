@@ -15,3 +15,4 @@ The shop sells more units with matching in every run and loses money every year.
 
 Economy.json sets a 60-unit warehouse, shelf lives of 3, 4, 7, 90 and 180 days, $3 base living costs, 10% profit tax and $12 base campaign cost. These are fictional gameplay assumptions.
 
+The updated 365-day mixed fixture finished at $7,028 with 18,221 entries. The 14-visit café fixture returned 13 sales to one repeat customer after regular cleaning. This is a functional fixture, not a population conversion estimate.

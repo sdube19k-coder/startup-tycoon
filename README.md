@@ -6,6 +6,18 @@ Start with $100 in Market Quarter. Earn a wage at SuperMart, then decide how muc
 |---|---|---|
 | ![Market Quarter](docs/simulation/Plaza.png) | ![Accounts](docs/simulation/Operations52.png) | ![Journal](docs/simulation/Operations57.png) |
 
+## Walk into a workplace
+
+Tap **Places** at the lower left and choose a destination. Sushil walks there and enters. **Enter** also appears near a workplace on the street. Tap a station to walk up to it and confirm the action. Keyboard players can move with WASD, select a nearby station with E and leave with Escape.
+
+| Café service | Meet Meera | Repair shop |
+|---|---|---|
+| ![Customer at a table](docs/venues/Dining.png) | ![Counter interaction](docs/venues/Station4.png) | ![Garage](docs/venues/Venue8.png) |
+
+Try the café after 09:00. Meet Meera to open the business if needed. Buy four portions, cook a pair and wait for the guest to reach reception. Tap **Seat a guest**. A successful sale consumes one meal. Clean regularly and plan around the closing time. Food expires at night.
+
+There are 15 new workplaces, including a [studio](docs/venues/Host11.png), [fitness centre](docs/venues/Host7.png), [depot](docs/venues/Venue12.png) and [bank](docs/venues/Venue13.png). At the depot use **Next item** to switch commodities. At a branch use **Next site**. See [workplace test coverage and visual review](Reports/InteriorsQA.md) for limits. The 30-second local recording is Build/Sim/Interiors.mp4.
+
 ## Expansion build
 
 | Branch management | Wholesale offers | Café operations |
@@ -118,5 +130,3 @@ Use the actual Unity executable path on your machine. Android uses `com.townstud
 | Artwork | [Source boards](SourceArt), [asset notes](ASSETS.md), [Blender V3 models and scripts](P0/V3) |
 
 The Blender models are review assets. The Unity game still uses the runtime character rigs. Blender scripts contain local E-drive paths that need changing on another machine. [Design brief](GDD.md), [earlier audit](Market-Quarter-Audit.html), TASKS.md and TESTS.md describe design goals and earlier milestones, not current acceptance results.
-
-

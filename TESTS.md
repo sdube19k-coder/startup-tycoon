@@ -33,3 +33,4 @@ The Windows standalone test checked bind pose counts, bone indices and normalize
 Build/Quarter/FirstShift.mp4 decoded to 380 frames at 24 fps. The Windows archive contains 142 files matching the source folder count. The automated walkthrough bypasses save writes and invokes dialogue actions directly. Manual controls, unusual route choices, every outfit pose, sustained frame rate and Android hardware remain unverified.
 
 Current expansion coverage and limits are in [Expansion QA](Reports/ExpansionQA.md). Hardware remains untested.
+See [interior QA](Reports/InteriorsQA.md) for the funded café player run, the fourteen-day customer fixture and the new office, depot, banking and save checks. The original Windows shift, square crossing and owned shop regressions passed again.

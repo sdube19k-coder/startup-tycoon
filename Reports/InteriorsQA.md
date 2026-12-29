@@ -1,0 +1,30 @@
+# Physical workplace checkpoint
+
+## What was exercised
+
+| Test | Evidence | Scope |
+|---|---|---|
+| Venue walkthrough | City path into the café, ingredients, prep, customer, host and exit passed. The player loaded the remaining 14 rooms and wrote screenshots. | A funded test fixture selects destinations and confirms actions programmatically. Additional rooms were entered directly. This does not exercise every touch hitbox. |
+| Guest checkout | Seed 309, day 3. Starting balance $19,391. Four portions cost $20. Cooking used two. The guest paid $16. One prepared meal and two ingredients remained at $19,387. | A $4 cash decrease before overhead. Remaining food is consumed or discarded by close. |
+| Customer decisions | In an independent 14-day fixture, low hygiene prevented preparation. Cleaning restored service. 13 purchases and one refusal. The suite checks guest balances on payment and no revenue on rejection. | One repeat buyer and one price. No claim of general balance. |
+| Desk operations | Registered a studio, hired its developer, prevented a duplicate daily supplier negotiation, borrowed at the bank. | Simulation handlers. No device UI automation. |
+| Venue save | Reloaded venue 11, selected item 2 and rapport 8 from a generated envelope. Existing v1, portfolio and offline fixtures retained. | Room positions, active visitors and unfinished gestures restart on load. |
+| Performance | After visiting all locations the Windows player reported 8,667,136 managed bytes and 175,178,495 Unity allocated bytes. Process working set sampled at 620,347,392 bytes during capture. | Different memory measures. The recording uses a 24 fps capture clock. No measured sustained fps or Android performance result. |
+
+The simulation tests live in Assets/Editor/SimulationTests.cs. BuildTown.Windows and BuildTown.Android run them before packaging. For the player walkthrough prepare Build/Sim/VenueFrames and run the Windows executable with -townTest -venueTest -townClip -screen-fullscreen 0 -screen-width 504 -screen-height 896. Test mode suppresses user saves. Build/Sim/Interiors.mp4 encodes the first 720 captured frames. The graphics backend logged D3D12 timing and diagnostics warnings.
+
+## Visual review
+
+[Dining](../docs/venues/Dining.png) and [Meera](../docs/venues/Station4.png) show the table and counter sequence. The earlier overhead sign overlapped the HUD, the round table had an open top and a marker covered the guest. The revised captures show the raised header clearance, capped table and repositioned prompt. Ambient shading, accent lights, room trim and the separate counter camera make the stations easier to distinguish.
+
+[Studio](../docs/venues/Venue11.png), [depot](../docs/venues/Venue12.png), [bank](../docs/venues/Venue13.png), [fitness](../docs/venues/Host7.png) and [garage](../docs/venues/Host8.png) use the same shell with room-specific fittings. The figures use procedural rigs and the supplied board artwork. Close-ups still show simplified facial geometry, smooth rigid hair masses, repeated gestures and limited cloth response. The V4 approval gate remains open.
+
+## Implementation boundaries
+
+- The directory navigates to defined street points. The Enter shortcut appears within walking range. Some points share an existing block. There is no seamless door animation or distinct street facade for every tenant.
+- Staff availability follows business hours. Guests enter, approach, wait, leave or dine. One guest is active in a room. These actors do not maintain independent city-wide households, commutes or long-term goals. Adjacent characters may overlap in tight turns.
+- The movement lane bounds keep the player away from perimeter furniture. No full navigation mesh, dynamic crowd solver or seated animation for every role.
+- The café, office, bank and depot have direct economic tests. Other businesses share the sector-specific simulation commands. Full recruiting, advanced contract and investment controls remain in the phone. Price and purchase decisions remain actionable through dashboards.
+- Physical Android scenario J is still blocked until an authorized device appears in ADB.
+
+The final Windows and Android Unity batch runs both exited with code 0. The editor produced matching non-timing values for all 32 seeded checkpoints. The original Windows shift, crossing and retail checkout passed again. The Windows archive contains the player, UnityPlayer.dll and Assembly-CSharp.dll. Android build tools verified APK v2 signing and identified the arm64-v8a package com.townstudio.startuptycoon.simulationtest. ADB listed no phones. The application has not been installed during this checkpoint.

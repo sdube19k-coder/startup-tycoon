@@ -19,3 +19,7 @@ An action can cross multiple hour boundaries. One clock drives foreground and aw
 Network and NetworkUI own branch stock, service and CRM interactions. Group owns HQ transfers and acquisition limits. Industries and IndustryUI handle sector-specific actions and closing. Pipeline holds concurrent agreements and collections. Wholesale and TradeUI handle tender terms and seven-day quotes. Lifestyle and CareerUI drive personal and employment actions. Recruitment and Administration share the Office controls in AdministrationUI. All are part of the existing RunState or Town.
 
 The shared clock calls settlement and operating routines. Resources/Economy.json defines tax and market defaults. Industry and role constants remain in code. The production transition to prefab workflows, animator graphs, navigation, asynchronous persistence and measured mobile memory limits is unfinished.
+
+## Workplace execution
+
+Town routes street navigation through VenueWalk. Placement is independent of player save coordinates. Entering stores the venue ID and the selection. A fresh visit restores the room at its entrance. Two inactive room models can remain cached. Workplace and Furnishings batch static objects. VenueScene reuses actors, applies distance-driven gait, hand and sitting poses, and transitions to the counter camera. VenueEconomy calls the same business commands as the management panels. A temporary customer override is cleared after each operation. It is never serialized.

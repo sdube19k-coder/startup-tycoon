@@ -2,7 +2,7 @@
 
 1. Qualify the new v2 fields against archived v1 and v2 saves. Exercise active projects, corrupted recovery, offline boundary cases, history compaction and abrupt process shutdown. Add continuous player tests for every touch action.
 2. Add a dated ownership register, per-firm credit controls and asset valuations. Extend order, inventory and staffing models across new sectors. Test acquisitions, insolvency and creditor recovery in mixed stressed portfolios. Add missing tax and investment instruments.
-3. Expand project types, lead sources, CRM forecasts, supplier relationships, interviews and career assignments. Add scheduled NPC movement and physical access to managed locations. Connect life, social and employment choices to relationships.
+3. Expand project types, lead sources, CRM forecasts, supplier relationships, interviews and career assignments. Extend workplace queues and shift schedules to city commutes and individual goals. Add distinct storefronts, layouts and crowd navigation. Connect life, social and employment choices to relationships.
 4. Review the V4 models beside the original boards. Refine geometry, deformation and motion. Keep production replacement gated on approval. Profile LODs, lighting, real-time animation, input and dashboards on the target device.
 5. After ADB detects an authorized Galaxy S25 Ultra, install the separate test package and complete scenario J. Capture memory, frame times, battery and thermal behavior during at least 30 minutes.
 

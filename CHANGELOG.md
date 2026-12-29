@@ -6,3 +6,4 @@
 - Fixed minimal v1 initialization, late delivery processing and ambiguous transfer labels. Added deterministic pre-build tests and a Windows player walkthrough.
 - See [open issues](KNOWN_ISSUES.md) and [evidence](Reports/SimulationQA.md).
 Expansion adds concurrent briefs, branches, franchises, group transfers, acquisitions, ten industry dashboards, hiring, career assignments, tax filing, supplier choice, buyer contracts, personal assets and V4 comparison renders.
+Added 15 workplace scenes, Places and Enter controls, station-based business commands, staff availability, guest visits, seating, negotiated supply costs, saved venue identity and procedural animation adjustments.

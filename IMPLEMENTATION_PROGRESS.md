@@ -10,3 +10,7 @@
 ## Expansion checkpoint after 6c24565
 
 The repository started clean. Baseline tag simulation-core-6c24565. Editor scenarios cover concurrent studio projects, retail locations, wholesale, HR, finance, ten industry paths, holding transfers, acquisition limits and a year with 15 accounts. See Reports/ExpansionQA.md. Windows and Android builds exited successfully, Windows shift, crossing and ownership passed. ADB listed no devices. P0/V4 was rendered separately and is awaiting visual review. Resume with TASKS.md. Do not infer release sign-off from test scope.
+
+## Workplace checkpoint
+
+The city baseline is tagged world-baseline-5d9a217. New rooms, shift schedules, contact history, gestures and transactions are wired into the existing player. Original gameplay regression and the 15-room capture passed. Windows and Android pre-build tests produced identical economic outputs over 32 checkpoints excluding execution time. Latest details are in Reports/InteriorsQA.md. Hardware scenario J and Blender approval remain open. Additional release work is tracked in TASKS.md.
