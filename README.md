@@ -20,6 +20,35 @@ Try the café after 09:00. Meet Meera to open the business if needed. Buy four p
 
 There are 15 new workplaces, including a [studio](docs/venues/Host11.png), [fitness centre](docs/venues/Host7.png), [depot](docs/venues/Venue12.png) and [bank](docs/venues/Venue13.png). At the depot use **Next item** to switch commodities. At a branch use **Next site**. See [workplace test coverage and visual review](Reports/InteriorsQA.md) for limits. The local café recording is Build/Sim/Interiors.mp4.
 
+## Explore all 15 workplaces
+
+These screenshots come from the Windows player in portrait mode. Open any image for the full view. The [walkthrough report](Reports/InteriorsQA.md) covers the café sale, navigation checks and outstanding device tests.
+
+<details>
+<summary>View the workplace gallery</summary>
+
+| Café | Logistics | Property |
+|---|---|---|
+| ![Café](docs/venues/Venue1.png) | ![Logistics](docs/venues/Venue2.png) | ![Property](docs/venues/Venue3.png) |
+
+| Factory | Construction | Fashion |
+|---|---|---|
+| ![Factory](docs/venues/Venue4.png) | ![Construction](docs/venues/Venue5.png) | ![Fashion](docs/venues/Venue6.png) |
+
+| Fitness | Garage | Technology |
+|---|---|---|
+| ![Fitness](docs/venues/Venue7.png) | ![Garage](docs/venues/Venue8.png) | ![Technology](docs/venues/Venue9.png) |
+
+| Hotel | Software studio | Trading depot |
+|---|---|---|
+| ![Hotel](docs/venues/Venue10.png) | ![Software studio](docs/venues/Venue11.png) | ![Trading depot](docs/venues/Venue12.png) |
+
+| Bank | Retail branch | Head office |
+|---|---|---|
+| ![Bank](docs/venues/Venue13.png) | ![Retail branch](docs/venues/Venue14.png) | ![Head office](docs/venues/Venue15.png) |
+
+</details>
+
 ## Expansion build
 
 | Branch management | Wholesale offers | Café operations |
