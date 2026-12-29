@@ -7,8 +7,8 @@ public partial class RunState {
  public bool Home=>phase==7;
  public int seed=Guid.NewGuid().GetHashCode() & 65535;
  public int Event=>new Random(seed+day).Next(4);
- public string News=>Event==0?"Market fair +2":Event==1?"Tour group +1":Event==2?"Quiet street":"Lunchtime rush +3";
- public int Rival=>day%3==0?15:day%2==0?19:21;
+ public string News=>sim.news==""?"Market open":sim.news;
+ public int Rival=>Index(10)+sim.rival.markup;
  public static readonly string[] Products={"Bread","Milk","Apples","Cereal","Coffee"};
  public static readonly int[] Cost={6,8,10,12,14}, Standard={11,14,18,21,26};
  public int[] reserve=new int[5],rack=new int[5],tags={11,14,18,21,26},sold=new int[5],income=new int[5];
@@ -16,27 +16,57 @@ public partial class RunState {
  public string lastActivity="";
  public int Capacity=>5+level+staff*3;
  public int Slots=>4+level;
- public int Costs=>6+staff*12+(mode==2?4:0);
- public int Visitors=>Math.Min(Capacity,5+Event+rep/3+(day%7==0?3:0)+(mode==1?2:mode==2?-1:0));
- public int Forecast=>Math.Max(0,Visitors-served);
- public int Value{get{int v=0;for(int i=0;i<5;i++)v+=(reserve[i]+rack[i])*Cost[i];return v;}}
- public int ShelfCount=>rack[0]+rack[1]+rack[2]+rack[3]+rack[4];
- public int Bid(int i)=>Standard[i]+Rival-18;
- public int Ask(int i)=>match?Math.Min(tags[i],Bid(i)):tags[i];
- public int Wants(int k)=>((seed%5+day%5+k*3)%5);
- public int Limit(int k)=>(follow[Wants(k)]>=day?4:0)+Bid(Wants(k))+3+((seed%7+k*7+day*3)%4)+rep/4;
+ public int Costs=>Overhead;
+ public int Visitors=>Math.Clamp(4+Event+rep/4+sim.mood/12+(sim.population-1000)/200+(day%7<2?2:0)+(day/30%4==3?2:0)+(sim.marketingUntil>=day?sim.adLeads:0)+(mode==1?2:mode==2?-1:0),1,Capacity);
+ public int Forecast=>phase==6&&!OpenNow?0:Math.Max(0,Visitors-served);
+ public int Value=>sim.book[1];
+ public int ShelfCount=>Sum(rack);
+ public int Bid(int i)=>Math.Max(1,Index(Cost[i])+sim.rival.markup-(sim.rival.ad>0?2:0));
+ public int Ask(int i)=>Math.Max(1,(match?Math.Min(Index(tags[i]),Bid(i)):tags[i])-(sim.discount?2:0));
+ public int Shopper(int k)=>(Roll(31,5)+k*3)%5;
+ public int Wants(int k){
+  var p=sim.people[Shopper(k)];return Roll(45+k,100)<40?p.likes:(Roll(19,5)+k*3)%5;
+ }
+ public int Limit(int k){
+  int id=Shopper(k);var p=sim.people[id];
+  return Math.Min(Index(p.income),Math.Max(1,Index(Standard[Wants(k)])+2+(p.income-25)/6+sim.mood/9-p.sensitivity+(follow[id]>=day?3:0)+p.loyalty/4));
+ }
  public string Goal=>week?(won?"Week won • grow the shop":recovered?"Recovered • grow the shop":"Recover • 10 points and $40 profit"):"Week 1   /   10 points and $40 business profit";
  public int staffAtClose;
  public void Init(){
-  InitFirms();
-  if(catalog!=0)return;
+  InitFirms();if(catalog>0){Bootstrap();return;}
+
   reserve=new int[5];rack=new int[5];tags=(int[])Standard.Clone();sold=new int[5];income=new int[5];
   for(int i=0;i<stock;i++)reserve[i%5]++;
-  catalog=1;reportDay=0;if(phase==6){FillAll();StartLedger();}
+  catalog=1;reportDay=0;Bootstrap();if(phase==6){FillAll();StartLedger();}
+ }
+
+ public int UnitCost(int i,bool delayed=false)=>Math.Max(2,Index(Cost[i])+(sim.supply<80?2:0)-(delayed?1:0)-(sim.skill[1]>=8?1:0));
+ public int CasePrice(int n,bool delayed=false){int v=0;for(int i=0;i<5;i++)v+=UnitCost(i,delayed)*n;return v;}
+ public int Held{get{int n=0;foreach(var b in sim.lots)n+=b.count;return n;}}
+ bool Acquire(int i,int n,bool delayed){
+  int unit=UnitCost(i,delayed);
+  if(!leased||n<1||cash<unit*n||Held+n>rules.capacity||sim.available[i]<n)return false;
+  Post(1,"Buy "+Products[i],-unit*n,goods:unit*n);sim.available[i]-=n;
+  sim.lots.Add(new BatchLot{count=n,price=unit,sku=i,expires=day+rules.shelfLife[i],arrival=delayed?Now+180:0});
+  if(!delayed){reserve[i]+=n;stock+=n;}return true;
  }
  public bool Buy(int i,int count){
-  Init();if(!leased||Inside||count<1||count>10||stock+count>10000||cash<count*Cost[i])return false;
-  cash-=count*Cost[i];reserve[i]+=count;stock+=count;return true;
+  Init();if(Inside||i<0||i>4||count>10)return false;
+  if(!Acquire(i,count,false))return false;Advance(10);return true;
+ }
+ public bool OrderCase(int n,bool delayed){
+  if(!leased||n<1||n>2||Held+5*n>rules.capacity||cash<CasePrice(n,delayed))return false;
+  for(int i=0;i<5;i++)if(sim.available[i]<n)return false;
+  for(int i=0;i<5;i++)Acquire(i,n,delayed);return true;
+ }
+ void ExpireStock(){
+  for(int j=sim.lots.Count-1;j>=0;j--){
+   var b=sim.lots[j];if(b.expires>day+1)continue;
+   int v=b.count*b.price;sim.stockLoss+=v;Post(1,"Spoilage "+Products[b.sku],0,goods:-v,cost:v);
+   if(b.arrival==0){int i=b.sku;stock-=b.count;int from=Math.Min(reserve[i],b.count);reserve[i]-=from;rack[i]-=b.count-from;}
+   sim.lots.RemoveAt(j);
+  }
  }
  public int Fill(int i){
   int count=Math.Min(reserve[i],Slots-rack[i]);rack[i]+=count;reserve[i]-=count;return count;
@@ -44,72 +74,75 @@ public partial class RunState {
  public void FillAll(){for(int i=0;i<5;i++)Fill(i);}
  void StartLedger(){
   if(openedDay==day)return;
-  openedDay=day;extraRevenue=extraCost=extraCash=redemption=0;division="";opening=cash;served=missed=units=gross=cogs=0;
+  openedDay=day;activityPay=0;sim.stockSpent=new int[5];extraRevenue=extraCost=extraCash=redemption=0;division="";opening=cash;served=missed=units=gross=cogs=0;
   Array.Clear(sold,0,5);Array.Clear(income,0,5);reportDay=0;
  }
+
  public string Reason(int k){
-  int i=Wants(k);return rack[i]==0?"Empty":Ask(i)>Limit(k)?"Too high":"Ready";
+  int i=Wants(k);var p=sim.people[Shopper(k)];
+  if(day%p.interval!=0&&p.satisfaction<25&&Roll(k+519,3)==0)return "Skipped";
+  if(rack[i]==0)return "Empty";
+  if(Ask(i)>Limit(k))return "Too high";
+  if(k*3>p.patience+staff*10+sim.skill[0]/4)return "Left";
+  var r=sim.rival;
+  int edge=(Ask(i)-Bid(i))*p.sensitivity+r.reputation+Roll(350+k,6)+r.ad/2-rep-level*2-p.loyalty-p.satisfaction/12-sim.skill[6]/12;
+  return r.stock>0&&Bid(i)<=Limit(k)&&edge>10?"Rival":"Ready";
  }
- public string Checkout(){
-  if(phase!=6||Forecast<=0)return "Queue finished";
-  int k=served++,i=Wants(k);string reason=Reason(k);
-  if(reason!="Ready"){missed++;return Products[i]+"  /  "+reason;}
-  int amount=Ask(i);Contact(i,amount);rack[i]--;stock--;sold[i]++;sales++;units++;
-  income[i]+=amount;gross+=amount;cash+=amount;cogs+=Cost[i];
+ string Serve(){
+  int k=served++,i=Wants(k),id=Shopper(k);var p=sim.people[id];string reason=Reason(k);p.visits++;
+  if(reason!="Ready"){
+   missed++;p.satisfaction=Math.Max(0,p.satisfaction-5);p.complaints++;
+   var r=sim.rival;
+   if(r.stock>0&&Bid(i)<=Limit(k)){r.stock--;r.sales++;r.cash+=Bid(i);r.revenue+=Bid(i);r.cost+=Index(10);}
+   return Products[i]+" / "+reason;
+  }
+  int amount=Ask(i);var b=sim.lots.Find(a=>a.sku==i&&a.arrival==0);
+  if(b==null)throw new InvalidOperationException("Missing inventory");
+  if(--b.count==0)sim.lots.Remove(b);
+  Post(1,"Sale "+p.name+" • "+Products[i],amount,goods:-b.price,earn:amount,cost:b.price);
+  p.satisfaction=Math.Min(100,p.satisfaction+4);p.loyalty=Math.Min(12,p.loyalty+1);
+  if(sim.marketingUntil>=day&&k>=3){sim.marketingHits++;sim.marketingGross+=amount-b.price;}
+  Contact(id,amount);rack[i]--;stock--;sold[i]++;sales++;units++;sim.customerSales++;
+  sim.stockSpent[i]+=b.price;income[i]+=amount;gross+=amount;cogs+=b.price;profit=gross-cogs-Overhead;
   return Products[i]+"  +$"+amount;
  }
- void CloseDay(){
-  day++;if(debt>0&&day>due&&late<3){late++;debt+=5;}
-  if(day>7&&!week){week=true;won=Effort>=10&&VentureProfit>=40;}
-  if(week&&!won&&Effort>=10&&VentureProfit>=40)recovered=true;
- }
- string SettleDay(string title,int pay){
-  StartLedger();lastActivity=title;activityPay=pay;
-  reportDay=day;staffAtClose=leased?staff:0;fees=leased?Costs:0;
-  profit=gross-cogs-fees;total+=profit;cash+=pay-fees;LogDay();closing=cash;
-  if(leased)rep=Math.Max(0,Math.Min(12,rep+(units>=5?1:0)-(missed>=2?1:0)));
-  if(Own){phase=0;x=698;y=670;}
-  CloseDay();return title;
- }
- public string Offline(long now){
-  Init();long hours=lastUtc<=0?0:Math.Min(8,Math.Max(0,(now-lastUtc)/TimeSpan.TicksPerHour));
-  lastUtc=Math.Max(now,lastUtc);
-  if(!leased||staff==0||Inside||hours==0)return "";
-  FillAll();phase=6;StartLedger();
-  for(int i=0;i<hours&&Forecast>0;i++)Checkout();
-  return SettleDay("Staff • "+hours+"h offline",0);
+ public string Checkout(){
+  if(phase!=6||Forecast<=0||!OpenNow)return "Queue finished";
+  string msg=Serve();Advance(10);return msg;
  }
  public string Apply(int a){
   Init();
   if(a==20&&!Inside){phase=7;x=350;y=690;return "Home";}
   if(Home&&a==21){phase=0;x=512;y=675;intro=true;return "Welcome to Market Street";}
   if(Home)return "";
-  if(Own&&a==22){if(served>0){missed+=Forecast;return SettleDay("Closed early",0);}phase=0;x=698;y=670;return "Left shop";}
-  if(phase==5&&a==2){phase=6;StartLedger();return "Shop open";}
-  if(phase==6&&a==7){missed+=Forecast;return SettleDay("Retail sales",0);}
+  if(Own&&(a==22||a==7)){
+   if(phase==6){missed+=Forecast;served=Visitors;rep=Math.Clamp(rep+(units>=4?1:missed>=3?-1:0),0,12);}
+   phase=0;x=698;y=670;profit=gross-cogs-Overhead;return "Shop closed";
+  }
+  if(phase==5&&a==2){if(sim.minute>=ShopHour)return "Closed • return tomorrow";if(!OpenNow)Advance(rules.shopStart-sim.minute);phase=6;StartLedger();return "Shop open";}
   if(Inside&&(Own||a!=phase))return "";
-  if(a==4&&phase==4){phase=0;shifts++;x=340;y=570;return SettleDay("SuperMart shift",50);}
-  if(a>=0&&a<=5)return Legacy(a);
-  if(a==6||a==16){
-   int count=a==6?2:1;if(!leased||cash<50*count||stock+5*count>10000)return "Check lease and cash";
-   for(int i=0;i<5;i++)Buy(i,count);return "Mixed order delivered";
+  if(a==4&&phase==4){phase=0;shifts++;x=340;y=570;return Finish("SuperMart shift",50,240,6);}
+  if(a>=0&&a<=3)return Legacy(a);
+  if(a==5&&!leased&&cash>=rules.lease){leased=true;Post(1,"Shop fitout",-rules.lease,plant:rules.lease);Advance(30);return "Stall leased";}
+  if(a==6||a==16){if(!OrderCase(a==6?2:1,false))return "Check supply, capacity and cash";Advance(20);return "Mixed order delivered";}
+  int priceUp=80*(level+1);
+  if(a==8&&leased&&level<3&&cash>=priceUp){level++;Post(1,"Display bays",-priceUp,plant:priceUp);Advance(60);return "Display upgraded";}
+  if(a==9){
+   if(debt>0){if(cash<debt)return "Need $"+debt;Post(0,"Loan repaid",-debt,owed:-debt);debt=due=late=sim.principal=sim.interest=0;sim.skill[2]++;return "Loan closed";}
+   if(Credit<20)return "Low credit • work to recover";
+   sim.principal=rules.loan;sim.interest=sim.rate;debt=sim.principal+sim.interest;due=day+7;
+   Post(0,"Credit draw",sim.principal,owed:debt,cost:sim.interest);return "Loan approved";
   }
-  if(a==8||a==9){
-   if(a==9&&debt>0){if(cash<debt)return "Need $"+debt;cash-=debt;debt=due=late=0;return "Loan closed";}
-   return Legacy(a);
-  }
-  if(a==10&&leased){phase=5;x=360;y=905;return "Arrange your display";}
-  if(a==11&&leased&&staff==0&&cash>=35){cash-=35;staff=1;return "Assistant hired";}
+  if(a==10&&leased){if(sim.minute>=ShopHour||Forecast==0)return "Closed today • rest at home";phase=5;x=360;y=905;return "Arrange your display";}
+  if(a==11)return Employ(0);
   if(a==13){match=!match;return "Offer updated";}
-  if(a==14&&route){route=false;deliveries++;return SettleDay("Courier run",40+Math.Min(15,deliveries*5));}
-  if(a==15&&staff>0&&leased){phase=6;FillAll();StartLedger();while(Forecast>0)Checkout();return SettleDay("Staff shift",0);}
-  if(a==17&&staff==1){staff=0;return "Returned to manual service";}
+  if(a==14&&route){route=false;deliveries++;return Finish("Courier run",40+Math.Min(15,deliveries*5),180,1);}
+  if(a==15&&staff>0&&leased){Advance(180);return "Three hours delegated";}
+  if(a==17&&staff==1){var e=Worker(0);Post(1,"Final wages",-e.owed,cost:e.owed);sim.team.Remove(e);staff=0;return "Returned to manual service";}
   if(a>=30&&a<=32&&activity==a&&jobCount==3){
    int pay=new[]{60,65,75}[a-30]-Math.Min(30,jobErrors*5);
-   activity=jobCount=jobErrors=0;return SettleDay(new[]{"Barista","Bank audit","Property agent"}[a-30],pay);
+   activity=jobCount=jobErrors=0;return Finish(new[]{"Barista","Bank audit","Property agent"}[a-30],pay,240,new[]{8,2,0}[a-30]);
   }
   return "Check funds and stock";
  }
 }
-
-

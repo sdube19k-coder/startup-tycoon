@@ -1,0 +1,75 @@
+using System;
+using System.IO;
+using UnityEngine;
+using UnityEditor;
+public static class SimulationTests {
+ static void Check(bool condition,string key){if(!condition)throw new Exception("Simulation failure • "+key);}
+ static RunState New(int seed=17,int cash=100){var s=new RunState{seed=seed,cash=cash};s.Init();return s;}
+ static void Shift(RunState s){for(int i=0;i<=4;i++)s.Apply(i);}
+ static void Audit(RunState s){
+  Check(s.Balanced(),"equity or inventory");
+  Check(s.stock>=0&&s.ShelfCount>=0&&s.sim.rival.cash>=0&&s.sim.rival.stock>=0,"quantities");
+ }
+ public static void Run(){
+  var a=New();Shift(a);a.Apply(4);Check(a.day==1&&a.cash==150&&a.Hour==11,"A wage");
+  Shift(a);a.Apply(5);Check(a.leased&&a.cash==0&&a.sim.skill[6]==2,"A lease");Audit(a);
+  var b=New(11,700);b.Apply(5);b.Apply(6);b.Apply(10);b.Apply(2);
+  while(b.Forecast>0)b.Checkout();b.Apply(7);b.Rest();Check(b.sim.net[1]<0&&b.stock==10,"B unshelved");
+  for(int i=0;i<5;i++)b.tags[i]=100;
+  b.Apply(10);b.FillAll();b.Apply(2);while(b.Forecast>0)b.Checkout();b.Apply(7);
+  Check(b.stock==10&&b.sim.rival.sales>0,"B lost sales");b.Rest();
+  for(int i=0;i<5;i++)b.tags[i]=5;
+  b.Apply(11);b.Apply(15);Check(b.stock<10&&b.sim.net[1]<0,"B automation");Audit(b);
+  var c=New(88,1500);c.Venture(0);c.Employ(1);c.Venture(2,1);c.Venture(3);
+  c.sim.priceOffer=c.sim.clientBudget+5;c.Venture(3);Check(c.sim.buildStage==3,"C counter");c.Venture(3);
+  for(int i=0;i<14&&c.sim.buildStage<7;i++)c.Venture(3);
+  Check(c.sim.ar[2]>0&&c.delivered==1,"C invoice");
+  for(int i=0;i<5&&c.sim.nextPayment!=0;i++)c.Rest();
+  Check(c.sim.ar[2]==0&&c.sim.buildStage==8,"C collection");c.Venture(3);Check(c.sim.maintenance==1,"C service");Audit(c);
+  bool win=false,loss=false;
+  for(int seed=1;seed<=60;seed++){
+   var t=New(seed,600);t.Venture(1);t.Venture(4);Check(t.sim.transit[0]==1&&t.lots[0]==0,"D transport");
+   t.Rest();t.Advance(180);t.Venture(5);win|=t.tradeNet>0;loss|=t.tradeNet<0;Audit(t);
+  }
+  Check(win&&loss,"D two outcomes");
+  c.Apply(5);c.Apply(6);c.Apply(11);c.Venture(1);c.Venture(4);c.Rest();c.Advance(240);
+  Check(c.leased&&c.desk&&c.studio&&c.sim.team.Count==2,"E portfolio");Audit(c);
+  var f=New();f.Apply(9);f.Apply(5);f.Rest();Check(f.cash<0&&f.debt>0,"F distress");Shift(f);Check(f.cash>0,"F recovery");Audit(f);
+  int changed=0;
+  for(int i=0;i<40;i++){
+   var g=New(i,400);g.Apply(5);g.Apply(6);g.FillAll();g.sim.rival.markup=1;var r=g.Reason(0);
+   g.sim.rival.markup=20;if(g.Reason(0)!=r)changed++;
+  }
+  Check(changed>0,"G price choice");Debug.Log("Scenarios A-G passed; changed buyer choices "+changed);
+  var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".json");RunState.testPath=path;
+  try{
+   var s=New(43,500);s.Apply(5);s.Apply(6);s.Apply(11);s.lastUtc=DateTime.UtcNow.Ticks;s.Save();
+   long now=s.lastUtc+TimeSpan.FromHours(5).Ticks;s.Offline(now);s.Save();
+   var reload=RunState.Load();int count=reload.sim.journal.Count;
+   Check(count==s.sim.journal.Count&&reload.Offline(now)==""&&reload.Offline(now-1)==""&&reload.sim.journal.Count==count,"H duplicate");Audit(reload);
+   File.Copy(path,path+".tmp");File.WriteAllText(path,"broken");
+   Check(RunState.Load().sim.journal.Count==count,"H temporary file");File.Delete(path+".tmp");
+   Check(RunState.Load().cash==165,"H backup");
+   string json="{\"version\":1,\"day\":4,\"cash\":137,\"stock\":8,\"leased\":true}";
+   File.WriteAllText(path,JsonUtility.ToJson(new Fixture{data=json,check=Hash128.Compute(json).ToString()}));
+   var legacy=RunState.Load();Check(legacy.version==2&&legacy.cash==137&&legacy.stock==8&&legacy.leased,"H v1");Audit(legacy);
+  }finally{RunState.testPath=null;foreach(var suffix in new[]{"",".tmp",".bak"})File.Delete(path+suffix);}
+  Debug.Log("Scenario H migration, interrupted save and offline checks passed");
+  Directory.CreateDirectory("Reports");
+  using(var file=new StreamWriter("Reports/economy.csv")){
+   file.WriteLine("seed,days,cash,net_worth,retail_profit,units,rival_sales,price_index,spoilage,entries");
+   foreach(int seed in new[]{7,73,741,1019}){
+    var t=New(seed,900);t.Apply(5);t.Apply(11);t.sim.autoBuy=true;t.match=true;
+    for(int day=1;day<=365;day++){
+     if(t.cash<120)Shift(t);
+     if(t.staff==0&&t.cash>150)t.Apply(11);
+     if(t.stock<3&&t.cash>100)t.Apply(16);
+     t.Rest();Audit(t);Check(t.day==day+1,"I clock");
+     if(day==7||day==30||day==90||day==365)file.WriteLine(string.Join(",",seed,day,t.cash,t.NetWorth,t.total,t.sales,t.sim.rival.sales,t.sim.priceIndex,t.sim.stockLoss,t.sim.journal.Count));
+    }
+   }
+  }
+  Debug.Log("Scenario I accounting and quantity invariants passed");
+ }
+ [Serializable]class Fixture{public string data,check;}
+}

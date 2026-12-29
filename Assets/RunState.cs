@@ -8,7 +8,7 @@ public partial class RunState {
  public bool leased;
  public float x=512,y=675;
  public bool Inside=>phase>=1&&phase<=7;
- public string Legacy(int action){
+ string Legacy(int action){
   switch(action){
    case 0:
     if(Inside)return "";
@@ -16,36 +16,33 @@ public partial class RunState {
    case 1:case 2:case 3:
     if(phase!=action)return "";
     phase++;break;
-   case 4:
-    if(phase!=4)return "";
-    phase=0;cash+=50;shifts++;day++;x=340;y=570;return "+50   •   Shift complete";
-   case 5:
-    if(leased||cash<200)return "Save 200 to rent your stall";
-    leased=true;cash-=200;return "Stall leased!";
-   case 8:
-    if(!leased||level>=3||cash<80*(level+1))return "Upgrade unavailable";
-    cash-=80*(++level);return "Stall upgraded!";
-   case 9:
-    if(debt==0){cash+=100;debt=110;due=day+3;return "Loan received   +100";}
-    if(cash<debt)return "You need 110 to repay";
-    cash-=debt;debt=due=0;return "Loan repaid";
   }
   return "";
  }
  public static string testPath;
- public static string PathName=>testPath??Path.Combine(Application.persistentDataPath,"town-v1.json");
+ public static string PathName=>testPath??Path.Combine(Application.persistentDataPath,"town-v2.json");
  [Serializable] class Envelope {public string data,check;}
  static RunState Read(string path){
   try{
    var e=JsonUtility.FromJson<Envelope>(File.ReadAllText(path));
    if(Hash128.Compute(e.data).ToString()!=e.check)return null;
-   var s=JsonUtility.FromJson<RunState>(e.data);
-   if(s.version==1&&s.stock<=10000&&s.day>=1&&s.level>=0&&s.level<=3&&s.debt>=0&&s.stock>=0&&s.phase>=0&&s.phase<=7){s.Init();return s;}
+   var s=new RunState();JsonUtility.FromJsonOverwrite(e.data,s);
+   if(s.version==1)s.sim=null;
+   if((s.version==1||s.version==2)&&s.stock<=10000&&s.day>=1&&s.level>=0&&s.level<=3&&s.debt>=0&&s.stock>=0&&s.phase>=0&&s.phase<=7){if(s.version==2&&s.sim==null)return null;s.Init();if(s.Balanced()&&s.sim.minute>=rules.dayStart&&s.sim.minute<rules.dayEnd)return s;}
   }catch(Exception){}
   return null;
  }
- public static RunState Load()=>Read(PathName)??Read(PathName+".tmp")??Read(PathName+".bak")??new RunState();
+ public static RunState Load(){
+  var p=PathName;
+  var state=Read(p+".tmp")??Read(p)??Read(p+".bak");
+  if(state==null&&testPath==null){
+   string legacy=Path.Combine(Application.persistentDataPath,"town-v1.json");
+   state=Read(legacy)??Read(legacy+".bak");
+  }
+  state??=new RunState();state.Init();return state;
+ }
  public void Save(){ if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-townTest")>=0)return;
+  Init();if(!Balanced())throw new IOException("Account imbalance");
   if(testPath==null)lastUtc=Math.Max(lastUtc,DateTime.UtcNow.Ticks);
   string p=PathName,d=JsonUtility.ToJson(this);
   File.WriteAllText(p+".tmp",JsonUtility.ToJson(new Envelope{data=d,check=Hash128.Compute(d).ToString()}));
@@ -56,9 +53,3 @@ public partial class RunState {
   }else File.Move(p+".tmp",p);
  }
 }
-
-
-
-
-
-

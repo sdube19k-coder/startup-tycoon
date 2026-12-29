@@ -16,65 +16,113 @@ public partial class RunState{
   dates=new int[7];revenues=new int[7];profits=new int[7];clients=new int[7];
  }
  public int CustomerCount{get{int c=0;foreach(int n in orders)if(n>0)c++;return c;}}
- public int Rate(int i,int when)=>new[]{25,44,68}[i]+new Random(seed+i*317+when*113).Next(-10,12);
- public int ExitPrice(int i)=>Rate(i,day)-2;
- public int TimeNeeded(int i)=>Math.Max(1,i+1-(tools?1:0));
- public int Offer(int i)=>Quotes[i]+(follow[i+5]>=day?15:0)+Math.Min(20,orders[5+i]*4);
- public int DevCost=>tools?13:18;
+ public int Rate(int i,int when)=>sim.market[i]+(Working(2)?1:3);
+ public int ExitPrice(int i)=>sim.market[i]-1;
+ public int TimeNeeded(int i)=>project==i?sim.estimate:Math.Max(1,i+2+Roll(200+i,3)-(tools?1:0)-sim.skill[5]/10);
+ public int Offer(int i)=>Index(Quotes[i])+sim.mood+orders[5+i]*3+(follow[i+5]>=day?5:0);
+ public int DevCost=>(tools?10:14)+OutputPenalty*2;
  public int VentureProfit=>total+softwareNet+tradeNet;
- public int Effort=>sales+delivered*5+trades*2;
+ public int Effort=>sales+delivered*5+Math.Min(6,trades*2)+Math.Min(5,(sim.skill[0]+sim.skill[5]+sim.skill[6])/3);
  public int Exposure{get{int n=0;for(int i=0;i<3;i++)n+=lots[i]*ExitPrice(i);return n;}}
  public void Contact(int i,int amount){
   if(lastSeen[i]!=day)clientDay++;
   lastSeen[i]=day;orders[i]++;spent[i]+=amount;
  }
  void LogDay(){
-  redemption=0;
-  if(invested>0&&day>=matures){redemption=invested+8;cash+=redemption;returns+=8;invested=matures=0;}
   for(int i=6;i>0;i--){dates[i]=dates[i-1];revenues[i]=revenues[i-1];profits[i]=profits[i-1];clients[i]=clients[i-1];}
-  dates[0]=day;revenues[0]=gross+extraRevenue;profits[0]=profit+extraRevenue-extraCost;clients[0]=clientDay;
+  var summary=Summary(1);dates[0]=day;revenues[0]=summary[0];profits[0]=summary[0]-summary[1];clients[0]=clientDay;
   historyCount=Math.Min(7,historyCount+1);clientDay=0;
  }
+
+ public string Stage=>new[]{"Browse leads","Discovery","Proposal","Counteroffer","Development","Review & QA","Deploy","Await payment","Support"}[sim.buildStage];
  public string Venture(int action,int i=0){
   Init();if(Inside)return "Finish your shift first";
   if(i<0||i>=10)return "Invalid selection";
+  var m=sim;
   switch(action){
    case 0:
     if(studio||cash<80)break;
-    cash-=80;studio=true;return "Software studio launched";
+    Post(2,"Studio equipment",-80,plant:80);studio=true;Advance(60);return "Studio launched";
    case 1:
     if(desk||cash<50)break;
-    cash-=50;desk=true;return "Trading desk opened";
+    Post(3,"Trading licence",-50,plant:50);desk=true;Advance(60);return "Desk opened";
    case 2:
-    if(!studio||project>=0||i>2)break;
-    project=i;progress=0;projectFee=Offer(i);return "Contract signed";
-   case 3:
-    if(!studio||project<0||cash<DevCost)break;
-    StartLedger();division="Software";extraCost=DevCost;extraCash=-DevCost;
-    if(++progress>=TimeNeeded(project)){
-     extraRevenue=projectFee;extraCash+=projectFee;Contact(5+project,projectFee);
-     follow[project+5]=0;delivered++;project=-1;progress=0;
-    }
-    softwareNet+=extraCash;cash+=extraCash;return SettleDay(project<0?"App delivered":"Development",0);
+    if(!studio||project>=0||i>2||m.nextPayment!=0||m.buildStage!=0)break;
+    m.lead=i;m.buildStage=1;Advance(30);return "Client qualified";
+   case 3:return Develop();
    case 4:
-    if(!desk||i>2||cash<Rate(i,day))break;
-    int buy=Rate(i,day);cash-=buy;basis[i]+=buy;lots[i]++;return AssetsList[i]+" purchased";
+    if(!desk||i>2||m.transit[i]!=0||lots[i]>=12||m.available[i]<=0)break;
+    int buy=Rate(i,day)+(Working(2)?1:3);if(cash<buy)break;
+    Post(3,"Freight and "+AssetsList[i],-buy,goods:buy);
+    m.available[i]--;basis[i]+=buy;m.transit[i]=1;m.dueAt[i]=Now+120;Advance(30);return "Shipment due in about 2h";
    case 5:
-    if(!desk||i>2||lots[i]==0)break;
+    if(!desk||i>2||lots[i]==0||m.transit[i]!=0)break;
     StartLedger();division="Trading";
-    extraCost=basis[i]/lots[i];basis[i]-=extraCost;lots[i]--;
-    extraRevenue=ExitPrice(i);extraCash=extraRevenue;cash+=extraCash;tradeNet+=extraRevenue-extraCost;
-    Contact(8+i%2,extraRevenue);trades++;return SettleDay(AssetsList[i]+" sold",0);
+    int cost=basis[i]/lots[i],sale=ExitPrice(i);basis[i]-=cost;lots[i]--;
+    Post(3,"Wholesale "+AssetsList[i],sale,goods:-cost,earn:sale,cost:cost);
+    Contact(8+i%2,sale);trades++;m.skill[7]++;Advance(60);return "Net "+(sale-cost)+" before storage";
    case 6:
-    if(!desk)break;return SettleDay("Market close",0);
+    if(!desk)break;Rest();return "Next session";
    case 7:
-    if(cash<100||invested>0)break;cash-=100;invested=100;matures=day+2;return "$108 paid at close of day "+matures;
+    if(cash<100||invested>0)break;
+    Post(0,"Term deposit",-100,goods:100);invested=100;matures=day+29;m.depositRate=Math.Max(1,m.rate/3);return "Matures day "+matures;
    case 8:
-    if(!studio||tools||cash<90)break;cash-=90;tools=true;return "Build tools installed";
+    if(!studio||tools||cash<90||project>=0)break;
+    Post(2,"Build tools",-90,plant:90);tools=true;Advance(60);return "Tools installed";
    case 9:
     if(i>=8||cash<5||follow[i]>=day||(i>=5&&project==i-5))break;
-    cash-=5;follow[i]=day+2;return "Follow-up active through day "+follow[i];
+    Post(i<5?1:2,"Follow up "+Accounts[i],-5,cost:5);m.people[i].called=day;
+    m.skill[8]++;Advance(30);
+    if(Roll(145+i,100)>m.people[i].satisfaction+m.skill[8]/2){follow[i]=day;return "No reply • try another day";}
+    follow[i]=day+2;return "Warm lead through day "+follow[i];
+   case 10:if(m.buildStage==2){m.priceOffer+=5;if(m.priceOffer>m.clientBudget+35)m.priceOffer=Math.Max(10,m.clientBudget-30);return "Quote adjusted";}break;
+   case 11:
+    if(m.buildStage==7)break;
+    project=-1;m.buildStage=0;progress=0;Advance(30);return "Contract closed";
+   case 12:
+    if(cash<m.fundPrice)break;Post(0,"Fund purchase",-m.fundPrice,goods:m.fundPrice);m.marketFund+=m.fundPrice;m.fundUnits++;return "Unit purchased";
+   case 13:
+    if(m.fundUnits==0)break;int b=m.marketFund/m.fundUnits;m.marketFund-=b;m.fundUnits--;
+    int delta=m.fundPrice-b;Post(0,"Fund redemption",m.fundPrice,goods:-b,earn:Math.Max(0,delta),cost:Math.Max(0,-delta));return "Realised "+delta;
   }
-  return "Check cash, stock or eligibility";
+  return "Check eligibility, supply and cash";
+ }
+ string Develop(){
+  var m=sim;int i=m.lead;if(!studio)return "Open a studio";
+  switch(m.buildStage){
+   case 1:
+    m.clientBudget=Math.Max(25,Offer(i)+Roll(i+500,35)-15);
+    m.priceOffer=Math.Max(20,Offer(i));m.estimate=TimeNeeded(i);m.deadline=day+2+m.estimate/2;
+    m.buildStage=2;Advance(60);return "Budget and scope discovered";
+   case 2:
+    if(m.priceOffer>m.clientBudget+15){m.buildStage=0;Advance(90);return "Bid rejected • qualify another lead";}
+    if(m.priceOffer>m.clientBudget){m.buildStage=3;m.priceOffer=m.clientBudget;Advance(45);return "Client countered";}
+    goto case 3;
+   case 3:
+    project=i;projectFee=m.priceOffer;progress=0;m.quality=0;m.buildStage=4;Advance(30);return "Agreement signed";
+   case 4:
+    if(cash<DevCost)return "Need funds to build";
+    Post(2,"Development",-DevCost,cost:DevCost);
+    var dev=Worker(1);progress++;
+    if(Working(1)){progress+=dev.skill/4;dev.output++;m.quality+=dev.skill;}
+    m.skill[5]++;m.quality+=10+Math.Min(5,m.skill[5])-OutputPenalty;
+    if(progress>=m.estimate)m.buildStage=5;
+    Advance(180);return "Development block logged";
+   case 5:
+    if(cash<5)return "Need $5 for QA";
+    Post(2,"QA",-5,cost:5);m.quality+=10;
+    if(m.quality<m.estimate*8+Roll(650,15)){Advance(90);return "Regression found • retest";}
+    m.buildStage=6;Advance(60);return "QA passed";
+   case 6:
+    int fee=Math.Max(0,projectFee-10*Math.Max(0,day-m.deadline));delivered++;m.buildStage=7;
+    m.invoiceClient=i+5;m.nextPayment=day+1+Roll(409,3);Post(2,"Invoice",0,ar:fee,earn:fee);
+    project=-1;progress=0;Advance(30);return "Invoiced $"+fee;
+   case 7:return "Collection due day "+m.nextPayment;
+   case 8:
+    if(cash<5)return "Support needs $5";
+    Post(2,"Support labour",-5,cost:5);int value=m.quality>=15?21:0;
+    Post(2,"Support fee",value,earn:value);m.buildStage=0;m.maintenance++;Advance(90);return "Support complete";
+  }
+  return "Select a client";
  }
 }
