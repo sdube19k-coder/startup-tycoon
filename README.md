@@ -1,19 +1,87 @@
-# Startup Tycoon • 3D neighborhood
+# Startup Tycoon
 
-Open Assets/Neighborhood.unity in Unity 6000.3.31f1 and press Play. Town constructs the neighborhood and articulated characters at runtime. Use the Town menu to build for the selected platform. Builds go into Build/Quarter. Earlier builds in Build/Studio, Build/3D, Build/Windows and Build/StartupTycoon.apk share the same save format and application identifier.
+Run a grocery shop, build software for local clients or trade wholesale goods in a small 3D city. Start with $100, pick up work around Market Quarter and decide where to invest your first profits. The game runs locally in portrait orientation. All money, quotes and returns are fictional.
 
-## Play
+| Market Quarter | Working a café shift | Serving customers |
+| --- | --- | --- |
+| ![Market Quarter from above](docs/screenshots/RetailStart.png) | ![Making a long black](docs/screenshots/Cafe.png) | ![Inside the player shop](docs/screenshots/Store.png) |
 
-Tap a character, use Go to task or use the joystick. WASD moves on desktop. E interacts or walks toward the task. Esc opens the pause and save menu. Follow Shyamlal through delivery pickup, stocking, checkout and payday. Four shifts cover a $200 stall and $100 in starter supplies. Lease from Panditji, buy stock from Arjun and return to the stall to trade.
+These screenshots are actual Samsung Galaxy S25 Ultra captures from the retail build. The current source adds software, wholesale trading, CRM and investments. Those screens have not yet been verified on the phone.
 
-## Where to edit
+## Play the first week
 
-District.cs constructs the street, shops, stall and market. Model.cs builds geometry and texture coordinates. Citizen.cs defines the joint hierarchy and gait. Portrait.cs deforms the face mesh. Atelier.cs creates hair and garment details. TownWorld.cs handles projection, actors, camera and conversations. Town.cs handles UI and task progression. RunState.cs handles balances, inventory and saves.
+1. Leave home. Tap **Phone → Startups & CRM** to choose a business or **Phone → Find work** for paid jobs.
+2. Tap the gold objective to walk automatically. You can also tap a destination or steer with the joystick. On desktop, use WASD, Shift to run, E or Space to interact and Escape to open or close the menu.
+3. Earn 10 business points and $40 combined operating profit by the end of day seven. Each retail item earns one point, a completed project earns five and a sold trade lot earns two. Jobs fund the business but do not count as operating profit.
+4. Check the daily report. If you miss the target, you can keep operating to recover.
 
-The test mode -townTest runs a scripted first shift in a normal Windows game window, bypasses saves, writes images under Build/Quarter and exits. Keep the executable beside its data folders.
+| Business | Launch cost | What you manage |
+| --- | ---: | --- |
+| Grocery shop | $200 | Buy five types of stock from Arjun, place goods on shelves, set prices, hire staff and serve customers. |
+| Software studio | $80 | Sign a web, booking or CRM project. Pay development costs each workday and collect the fee on delivery. |
+| Trading desk | $50 | Buy tea, cotton and copper lots at simulated daily prices. Sell for the bid price or hold stock for a later day. |
 
-Outside, open the menu and choose Visit Fountain Square to cross the road. Track current task takes you back to the mission. Hold left Shift while using WASD to move faster.
+The three businesses can run in the same save. Software and trading are managed through the phone. The shop has a walkable interior. When a shop is leased, its overhead continues on days spent doing other work.
 
-Rig.cs creates the weighted skeleton and joint bending. Hair.cs builds curved locks. Avenue.cs creates the fountain, planting, promenade, vehicles and furniture. Promenade.cs handles the street crossing.
+## Jobs
 
-The silent FirstShift.mp4 preview shows the Windows player running a scripted shift. To record again, create a clean Frames directory under Build/Quarter and run the player with -townTest -townClip. The capture uses 24 fps simulation time. It does not measure device performance.
+| Job | Task | Gross pay |
+| --- | --- | ---: |
+| Shop assistant | Receive stock, fill a shelf, check out a customer | $50 |
+| Courier | Deliver a parcel from Meera to Arjun | $45–55 |
+| Barista | Follow three drink recipes | $60 |
+| Bank auditor | Reconcile opening balances, deposits and withdrawals | $65 |
+| Property agent | Match listings to area and budget requirements | $75 |
+
+Mistakes in the last three jobs cost $5 each, capped at $30 per contract.
+
+| Jobs board | Bank reconciliation | Property listings |
+| --- | --- | --- |
+| ![Five available roles](docs/screenshots/Jobs.png) | ![Balance check](docs/screenshots/Bank.png) | ![Property choices](docs/screenshots/Property.png) |
+
+## Why a shop can lose money
+
+Buying inventory reduces cash. Unsold products stay on the shelf or in storage. Each customer asks for one product and has a spending limit. An empty bay or excessive price loses the sale. The cost of a unit enters the income statement only when that unit sells.
+
+**Operating profit = revenue − cost of goods sold − rent − utilities − wages**
+
+In the phone test the owner bought ten items for $100. All six customers left on day 13 because nothing was displayed. After stocking the shelves, the owner sold six products on day 14. The $104 revenue covered $58 of goods and $6 overhead, leaving $40 profit and four units in inventory.
+
+| Shelf plan | Day 13 · $6 loss | Day 14 · $40 profit |
+| --- | --- | --- |
+| ![Shelf inventory](docs/screenshots/Filled.png) | ![No sales](docs/screenshots/Loss.png) | ![Six successful sales](docs/screenshots/Profit.png) |
+
+See the [retail guide](docs/Retail.md) and [device captures](docs/screenshots).
+
+## CRM, growth and investments
+
+- **Customers** tracks orders, spend and last purchase for ten accounts. A $5 follow-up raises a retail customer's budget by $4 or a studio lead's unsigned project fee by $15 for three days.
+- **Growth** shows seven closing days of buyer counts, revenue and operating profit. After six days it compares the latest three days with the previous three. History starts with the first close on the new build.
+- **Investments** offers a three-day $100 deposit returning $108, $90 studio tools that reduce development time and costs, and trading inventory subject to price changes. Setup costs and principal transfers affect cash separately from operating results.
+
+## Build and run
+
+Install Unity **6000.3.31f1** with Windows Build Support and Android Build Support including SDK, NDK and OpenJDK. Open the repository root in Unity Hub. Open `Assets/Neighborhood.unity` and press Play. The scene is assembled at runtime.
+
+Use **Town → Windows** or **Town → Android**. The editor script recreates the scene and runs simulation tests before packaging. Build outputs are in `Build/StudioWeek/`. For a command-line build, run from the repository root with the editor closed.
+
+```powershell
+$unity = 'C:\Program Files\Unity\Hub\Editor\6000.3.31f1\Editor\Unity.exe'
+& $unity -batchmode -quit -projectPath "$PWD" -buildTarget Android -executeMethod BuildTown.Android -logFile "$PWD/android.log"
+& $unity -batchmode -quit -projectPath "$PWD" -buildTarget Win64 -executeMethod BuildTown.Windows -logFile "$PWD/windows.log"
+```
+
+Use the actual Unity executable path on your machine. Android uses `com.townstudio.startuptycoon.weektest`. Update with the same signing key and `adb install -r Build/StudioWeek/StartupTycoon.apk` to retain local saves. Saves use Unity's persistent data folder with a checksum and backup. There is no cloud sync.
+
+## Source map
+
+| Area | Files |
+| --- | --- |
+| Economy and persistence | [RunState](Assets/RunState.cs), [Week](Assets/Week.cs), [Ventures](Assets/Ventures.cs) |
+| Jobs, reports and CRM | [Contracts](Assets/Contracts.cs), [LedgerUI](Assets/LedgerUI.cs), [Portfolio](Assets/Portfolio.cs), [Phone](Assets/Phone.cs) |
+| City and controls | [Town](Assets/Town.cs), [TownWorld](Assets/TownWorld.cs), [District](Assets/District.cs), [Stockroom](Assets/Stockroom.cs) |
+| Build tests | [BuildTown](Assets/Editor/BuildTown.cs) |
+| Artwork | [Source boards](SourceArt), [asset notes](ASSETS.md), [Blender V3 models and scripts](P0/V3) |
+
+The Blender models are review assets. The Unity game still uses the runtime character rigs. Blender scripts contain local E-drive paths that need changing on another machine. [Design brief](GDD.md), [earlier audit](Market-Quarter-Audit.html), TASKS.md and TESTS.md describe design goals and earlier milestones, not current acceptance results.
+

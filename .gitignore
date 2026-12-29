@@ -10,3 +10,14 @@ UserSettings/
 *.sln
 .gradle/
 .utmp/
+# Character render outputs and temporary exports
+P0/**/*.png
+P0/**/*.zip
+P0/**/*.mp4
+P0/**/*.err
+*.blend1
+*.apk
+*.aab
+*.keystore
+*.jks
+.env

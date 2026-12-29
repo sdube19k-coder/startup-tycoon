@@ -63,7 +63,7 @@ public partial class Town {
  }
 
  void LateUpdate(){
-  city.Show(s);
+  city.Show(s);sun.transform.rotation=Quaternion.Euler(54-(s.day%3)*7,48+s.day%7*4,0);
   sun.shadowStrength=Talking?.28f:s.Inside?.36f:.72f;
   Shader.SetGlobalFloat("_CloseUp",Talking?1:0);
   Shader.SetGlobalVector("_Hero",World(Pos));
@@ -77,7 +77,7 @@ public partial class Town {
   hero.position=pos;
   hero.rotation=Quaternion.RotateTowards(hero.rotation,Quaternion.Euler(0,yaw,0),Time.deltaTime*840);
   player.Expression(dialog?clock-opened+1.4f:clock,false);
-  player.Pose(travel.magnitude/70,s.phase==2||handling==1,false,clock);
+  player.Pose(travel.magnitude/70,s.phase==2||s.phase==5||handling==1,false,clock);
   if(handling!=0){
    float t=Mathf.Clamp01((clock-started)/.72f);
    yaw=90;
@@ -94,11 +94,11 @@ public partial class Town {
   }
   for(int i=0;i<10;i++){
    var c=locals[i];if(c==null)continue;
-   bool show=dialog?i==panel:Visible(i)||(i==4&&s.Inside);
+   bool show=dialog?i==panel:Visible(i)||(i==4&&s.Inside&&!s.Own&&!s.Home);
    c.root.gameObject.SetActive(show);if(!show)continue;
    c.root.position=World(stops[i]);c.root.rotation=Quaternion.Euler(0,Mathf.Clamp((c.root.position.x-pos.x)*10,-28,28),0);
    if(dialog){
-    float t=Mathf.Clamp01((clock-opened)*4);
+    float t=s.reduce?1:Mathf.Clamp01((clock-opened)*4);
     c.root.position=focus+new Vector3(.407f+.25f*(1-t),-.779f+.082f*Mathf.Sin(t*Mathf.PI),0);
     c.root.rotation=Quaternion.Euler(0,45,0);
 
@@ -107,9 +107,12 @@ public partial class Town {
    c.Pose(0,false,dialog,clock+i);
    if(dialog)c.head.localRotation*=Quaternion.Euler(0,-14,0);
   }
-  float zoom=dialog?1.48f:s.Inside?6.42f:7.22f;
+  Customers();float zoom=dialog?1.48f:s.Inside?6.42f:7.22f;
   eye.orthographicSize=zoom*ratio;
   eye.transform.rotation=Quaternion.Euler(dialog?8:42,dialog?0:s.Inside?-18:13,0);
   eye.transform.position=focus-eye.transform.forward*(dialog?2.91f:23);
  }
 }
+
+
+

@@ -133,7 +133,7 @@ public sealed partial class District {
    B(stall,-.99f+i*.22f,.651f,-.461f,.19f,.679f,.06f,"CD6D28");
    O(stall,-.99f+i*.22f,2.064f,-.607f,.23f,.248f,.143f,i%2==0?"D82827":"FFF3DB");
   }
-  Avenue();Batch(town);
+  Avenue();Batch(town);Furnish();FitShop();
   p=market;
   B(p,5,-.111f,-8,30,.21f,40,"FCE3BC");
   for(int i=0;i<18;i++){B(p,i,0,-8,.017f,.008f,18,"DEBA94");B(p,5,0,-i,17,.008f,.017f,"DEBA94");}
@@ -155,7 +155,11 @@ public sealed partial class District {
  public void Show(RunState s){
   water.gameObject.SetActive(!s.Inside);
   water.localScale=new(1,1+.047f*Sin(Time.time*3.6f),1);
-  town.gameObject.SetActive(!s.Inside);market.gameObject.SetActive(s.Inside);goods.gameObject.SetActive(s.Inside&&s.phase>=3);
+  town.gameObject.SetActive(!s.Inside);SyncShelves(s);market.gameObject.SetActive(s.Inside&&!s.Home&&!s.Own);flat.gameObject.SetActive(s.Home);ownerSign.gameObject.SetActive(s.Own);goods.gameObject.SetActive(s.Inside&&(s.phase==3||s.phase==4));
   for(int i=0;i<3;i++)upgrades[i].gameObject.SetActive(!s.Inside&&s.level>i);
  }
 }
+
+
+
+

@@ -14,45 +14,52 @@ public partial class Town:MonoBehaviour {
  readonly string[] names={"Shyamlal","Delivery","Shelves","Customer","Shyamlal","Panditji","Arjun","Bank clerk","Kavya","Meera"};
  readonly string[] tasks={"Meet Shyamlal at SuperMart","Pick up the delivery","Fill the empty shelf","Serve the customer","Collect your wages","Lease the market stall","Buy stock from Arjun","Open your stall for sales"};
  Dictionary<string,Texture2D> images=new();
- float Scale=>Mathf.Min(Screen.width/720f,Screen.height/1280f);
- Vector2 Offset=>new Vector2(Screen.width-720*Scale,Screen.height-1280*Scale)/2;
+ float Scale=>Mathf.Min(Screen.safeArea.width/720f,Screen.safeArea.height/1280f);
+ Vector2 Offset=>new Vector2(Screen.safeArea.center.x-360*Scale,Screen.height-Screen.safeArea.center.y-640*Scale);
  Vector2 Pos=>new(s.x,s.y);
- int Objective=>s.Inside?s.phase:!s.leased?(s.cash>=200?5:0):s.stock==0?(s.cash>=100?6:0):5;
- int Task=>s.leased&&s.stock>0?7:Objective;
- bool Visible(int i)=>s.Inside?i==s.phase:i==0||i>=5;
+ int Objective=>s.route&&!s.Inside?6:s.Home?0:s.Own?s.phase==5?2:3:s.Inside?s.phase:!s.leased?(s.cash>=200?5:0):s.stock==0?(s.cash>=6?6:0):5;
+ int Task=>s.Inside?Objective:s.leased&&s.stock>0?7:Objective;
+ bool Visible(int i)=>s.Home?false:s.Own?i==Objective:s.Inside?i==s.phase:i==0||i>=5;
  int Near(){
   int best=-1;float dist=105;
   for(int i=0;i<10;i++)if(Visible(i)&&Vector2.Distance(Pos,stops[i])<dist){best=i;dist=Vector2.Distance(Pos,stops[i]);}
   return best;
  }
  void Start(){
-  Application.runInBackground=true;Application.targetFrameRate=60;
-  CreateWorld();s=RunState.Load();Snap();
+  Application.runInBackground=testing;Application.targetFrameRate=60;
+  CreateWorld();s=RunState.Load();SetupWeek();Snap();
   if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-townTest")>=0)StartCoroutine(Verify());
  }
  void Snap(){goal=Pos;walk=-1;yaw=180;manual=false;}
- void OnApplicationPause(bool pause){if(pause&&s!=null)s.Save();}
+ void OnApplicationPause(bool pause){if(s==null||testing)return;if(pause)s.Save();else Settle();}
  void OnApplicationQuit(){if(s!=null)s.Save();}
  void Open(int i){pace=0;goal=Pos;walk=-1;drag=false;stick=Vector2.zero;panel=i;opened=clock;manual=false;}
  void Go(int i){Open(-1);walk=i;goal=stops[i];}
  void Act(int a){
   bool inside=s.Inside;
+  int day=s.day;
   toast=s.Apply(a);until=clock+2;Open(-1);
   if(inside!=s.Inside)Snap();
+  if(s.day!=day){report=toast;Open(16);}
+  Chime(s.day!=day);
   s.Save();
  }
  void Talk(int i){
+  note="";if(s.Own){Open(s.phase==5?22:25);return;}
+  if(i==6&&s.leased&&!s.route){Open(21);return;}
   if(i==1||i==2){if(Vector2.Distance(Pos,stops[i])>22){Go(i);return;}Open(-1);handling=i;started=clock;return;}
   Open(i);
  }
  void Update(){
   travel=Vector2.zero;clock+=Time.deltaTime;
   if(handling!=0){if(clock-started>.72f){int done=handling;handling=0;Act(done);}return;}
+  if(s.Home)return;
   if(Input.GetKeyDown(KeyCode.Escape)){Open(panel<0?10:-1);return;}
-  if(panel>=0)return;
+  if(panel>=0||s.Home)return;
   Vector2 p=(new Vector2(Input.mousePosition.x,Screen.height-Input.mousePosition.y)-Offset)/Scale;
   var center=new Vector2(127,1100);
   if(Input.GetMouseButtonDown(0)&&p.x>=0&&p.x<=720&&p.y>=0&&p.y<=1280){
+   if(p.y>1184){Open(10);return;}
    if(p.y<112){Open(10);return;}
    if(p.y<218){Go(Objective);return;}
    if(p.y>989&&p.x<250)drag=true;
@@ -95,12 +102,12 @@ public partial class Town:MonoBehaviour {
  GUIStyle font;
  void Txt(string t,float x,float y,float w,float h,int size=26,string color="FFFFFF"){
   font??=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontStyle=FontStyle.Bold,wordWrap=true};
-  font.fontSize=size;var r=new Rect(x,y+2,w,h);
+  font.fontSize=s.large&&size<=28?size+3:size;var r=new Rect(x,y+2,w,h);
   font.normal.textColor=C("07142CAA");GUI.Label(r,t,font);r.y-=2;
   font.normal.textColor=C(color);GUI.Label(r,t,font);
  }
  void Marker(float x,float y,string label,bool active){
-  if(active)y+=5*Mathf.Sin(clock*4);
+  if(active&&!s.reduce)y+=5*Mathf.Sin(clock*4);
   float w=label.Length*13+34;
   Box(x-w/2,y,w,42,active?"FFCA19":"0C1835E8",18);
   Txt(label,x-w/2,y,w,42,21,active?"10203B":"FFFFFF");
@@ -108,6 +115,7 @@ public partial class Town:MonoBehaviour {
  void OnGUI(){
   GUI.matrix=Matrix4x4.TRS(Offset,Quaternion.identity,Vector3.one*Scale);
   GUI.BeginGroup(new Rect(0,0,720,1280));
+  if(s.Home){HomeScreen();GUI.EndGroup();return;}
   if(!Talking)Labels();
   if(!Talking){
   Card(18,22,684,83);
@@ -116,7 +124,7 @@ public partial class Town:MonoBehaviour {
   Box(361,36,228,54,"09162E");Txt("$  "+s.cash,361,36,228,54,32,"FFDA45");
   for(int k=0;k<3;k++)Box(623,47+k*12,40,5,"FFFFFF",2);
   Card(22,124,676,78);
-  Txt(tasks[Task],30,125,531,76,27,"FFDC54");
+  Txt(s.route&&!s.Inside?"Deliver to Arjun":s.Own?(s.phase==5?"Plan your shelves":"Checkout • "+s.Forecast+" waiting"):tasks[Task],30,125,531,76,27,"FFDC54");
   var diff=stops[Objective]-Pos;
   Txt(diff.magnitude<105?"Here":(diff.x<0?"<  ":"")+Mathf.CeilToInt(diff.magnitude/70)+" m"+(diff.x>=0?"  >":""),550,125,137,76,23);
   Box(31,1004,192,192,"0D1D3A91",96);Box(45,1018,164,164,"ACCCF846",82);
@@ -124,6 +132,7 @@ public partial class Town:MonoBehaviour {
   Card(447,1048,245,105,true);
   Txt(handling!=0?"Working...":Near()<0?"Go to task":Near()==1?"Pick up":Near()==2?"Stock":"Talk",447,1048,245,105,32,"101A32");
   if(until>clock&&toast!=""){Box(60,876,600,70,"0F213DF0");Txt(toast,60,876,600,70);}
+  Card(172,1196,376,68);Txt(L("Phone   /   Map","Móvil   /   Mapa"),172,1196,376,68,25);
   } if(panel>=0)Popup();
   GUI.EndGroup();
  }
@@ -134,25 +143,22 @@ public partial class Town:MonoBehaviour {
  }
  void Popup(){
   if(!Talking)Box(0,0,720,1280,"050C21CA",0);
-  if(panel==10){
-   Card(44,155,632,985);
-   Txt("Startup Tycoon",50,181,620,88,48,"FFD42C");
-   Txt("Day "+s.day+"   /   "+s.shifts+" shifts   /   "+s.sales+" sales\nStock  "+s.stock+"      Loan  "+s.debt+(s.debt>0?" due day "+s.due:""),65,282,590,104);
-   if(Button("Return to town",412))Open(-1);
-   if(Button("Track current task",520,false))Go(Objective);
-   if(Button("Visit SuperMart",628,false))Go(s.Inside?s.phase:0);
-   if(Button("Save game",736,false)){s.Save();Open(-1);toast="Saved";until=clock+2;}
-   if(Button("Start over",844,false))Open(11);
-   if(!s.Inside&&Button("Visit Fountain Square",957,false))VisitSquare();
-   if(s.Inside)Txt("Tap to walk   •   WASD to move\nE to interact   •   Esc to pause",55,961,610,108,23);
-   return;
-  }
+  if(panel>=40){Portfolio();return;}
+  if(panel==16){if(!string.IsNullOrEmpty(s.division)||s.redemption>0)CompanyReport();else Receipt();return;}
+  if(panel==17||panel==21||panel==22||panel==23){Goods(panel);return;}
+  if(panel==24){Jobs();return;}if(panel==25){Counter();return;}if(panel>=30){Work();return;}
+  if(panel>=10&&panel!=11){Phone();return;}
   if(panel==11){
    Card(45,420,630,412);Txt("Replace this save?",60,454,600,80,34);
-   if(Button("Restart",570)){s=new RunState();Snap();s.Save();Open(-1);}
+   if(Button("Restart",570)){s=new RunState();SetupWeek();Snap();s.Save();Open(-1);}
    if(Button("Cancel",690,false))Open(10);
    return;
   }
+  if(panel==7||panel==8||panel==9){
+   int id=panel==7?31:panel==8?32:30;
+   if(Button((s.activity==id?"Resume ":"Start ")+roles[id-28]+"   /   "+rates[id-28],520)){Contract(id);return;}
+  }
+  if(panel==5&&s.leased){Shop();return;}
   Card(35,733,650,panel==5&&s.leased&&s.level<3?499:427);
   Txt(names[panel],50,753,620,60,36,"FFDC44");
   string line="",choice="Continue";int action=panel;
@@ -160,26 +166,33 @@ public partial class Town:MonoBehaviour {
    case 0:line="Can you help with a delivery? Stock the shelf and ring up a customer for $50.";choice="Accept shift";break;
    case 3:line="I’ll take a box of cereal, please. Can I pay here?";choice="Check out";break;
    case 4:line="Everything’s in order. Here’s your pay for today!";choice="Collect $50";break;
-   case 5:
-    if(!s.leased){line="This corner gets the morning crowd. Rent the stall for $200. Stock costs another $100.";choice="Lease for $200";}
-    else{
-     line=s.stock+" items left. Sell for $"+(18+s.level*2)+" each."+(s.day%3==0?" A rival is discounting today.":"");
-     action=7;choice="Trade for one day";
-     if(s.level<3&&Button("Upgrade   $"+80*(s.level+1),1024,false)){Act(8);return;}
-    }break;
-   case 6:line="I can bring you ten items for $100. You’ll need your own stall first.";choice="Buy 10 items   $100";break;
-   case 7:action=9;line=s.debt==0?"Borrow $100 today. Repay $110 on day "+(s.day+3)+". The $10 fee is fixed.":"Your $110 repayment is due on day "+s.due+".";choice=s.debt==0?"Confirm loan":"Repay $110";break;
+   case 5:line="Lease $200   /   Rent $4 per day\nStock from $6 per unit. No sales means a loss.";choice="Lease for $200";break;
+   case 6:if(s.route){line="Thanks for bringing Meera’s parcel. Here is your courier fee.";choice="Collect courier fee";action=14;break;}if(s.leased&&Button("Small order   5 for $50",640,false)){Act(16);return;}line="I can bring you ten items for $100. You’ll need your own stall first.";choice="Buy 10 items   $100";break;
+   case 7:action=9;line=s.debt==0?"Borrow $100 today. Repay $110 day "+(s.day+3)+". Late fee $5/day up to $15.":"Your $"+s.debt+" repayment is due on day "+s.due+".";choice=s.debt==0?"Confirm loan":"Repay $"+s.debt;break;
    case 8:line="Panditji has a stall beside the cart. Let me show you the way.";choice="Find the stall";action=15;break;
-   case 9:line="Shyamlal pays $50 a shift. Four shifts will cover your lease and first stock.";choice="Find SuperMart";action=16;break;
+   case 9:if(Button("Take a courier job",640,false)){s.route=true;s.Save();Go(6);return;}line="Shyamlal pays $50 a shift. Four shifts will cover your lease and first stock.";choice="Find SuperMart";action=16;break;
   }
-  Txt(line,77,809,566,110,25);
+  if(panel==0||panel==4||panel==5||panel==6||panel==7||panel==9){
+   if(panel==0||panel==4){
+    Row(-1,810,50,"Work","Duration","Wage");Row(0,862,52,"Restock & sell","1 day","$50");
+   }else if(panel==5){
+    Row(-1,810,50,"Lease","Rent / day","Utilities / day");Row(0,862,52,"$200","$4",Money(s.Costs-4));
+   }else if(panel==7){
+    Row(-1,810,50,"Loan","Due","Pay back");Row(0,862,52,"$100","Day "+(s.debt>0?s.due:s.day+3),Money(s.debt>0?s.debt:110));
+    Box(68,641,584,67,"0C1E3B");Txt("Late fee $5 per day, capped at $15",72,641,576,67,23);
+   }else if(panel==6&&!s.route){
+    Row(-1,810,50,"First step","Location","Lease");Row(0,862,52,"Rent stall","Panditji","$200");choice="Find Panditji";action=15;
+   }else{
+    Row(-1,810,50,"Delivery","Duration","Pay");Row(0,862,52,"Café to Arjun","1 day",Money(40+Mathf.Min(15,(s.deliveries+1)*5)));
+   }
+  }else Txt(line,77,809,566,110,25);
   if(Button(choice,927)){if(action>=15)Go(action==15?5:0);else Act(action);return;}
   if(Button("Back",panel==5&&s.leased&&s.level<3?1120:1040,false))Open(-1);
  }
  void Capture(string file){
   var frame=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
   frame.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0);frame.Apply();
-  File.WriteAllBytes(Path.Combine(Application.dataPath,"..","..",file+".png"),frame.EncodeToPNG());Destroy(frame);
+  File.WriteAllBytes(Application.isMobilePlatform?Path.Combine(Application.persistentDataPath,file+".png"):Path.Combine(Application.dataPath,"..","..",file+".png"),frame.EncodeToPNG());Destroy(frame);
  }
  bool filming;
  System.Collections.IEnumerator Record(){
@@ -195,7 +208,7 @@ public partial class Town:MonoBehaviour {
   var original=s;
   bool record=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-townClip")>=0;
   if(record){filming=true;Time.captureFramerate=24;StartCoroutine(Record());}
-  s=new RunState();Snap();
+  s=new RunState(){intro=true};Snap();
   yield return new WaitForSeconds(.5f);
   yield return new WaitForEndOfFrame();Capture("Plaza");
   for(int step=0;step<=4;step++){
@@ -225,6 +238,27 @@ public partial class Town:MonoBehaviour {
   if(panel!=7)throw new System.Exception("Bank return failed");
   Debug.Log("Square round trip passed");
   Time.timeScale=1;
+  s=new RunState();Act(20);yield return new WaitForEndOfFrame();Capture("Home");Act(21);
+  for(int j=0;j<4;j++){s.route=true;Act(14);}
+  Act(5);Act(6);Act(10);Go(2);deadline=clock+14;
+  while((walk>=0||handling!=0)&&clock<deadline)yield return null;
+  if(panel!=22)throw new System.Exception("Missing shelf panel");s.FillAll();Act(2);
+  if(s.phase!=6)throw new System.Exception("Own shelves");
+  yield return new WaitForEndOfFrame();Capture("Queue");
+  Go(3);deadline=clock+14;while(walk>=0&&clock<deadline)yield return null;
+  if(panel!=25)throw new System.Exception("Queue unreachable");
+  while(s.Forecast>0)s.Checkout();Act(7);yield return new WaitForEndOfFrame();Capture("Report");
+  if(s.total!=34||s.sales!=5)throw new System.Exception("Profit mismatch");
+  Open(10);yield return new WaitForEndOfFrame();Capture("Phone");
+  Debug.Log("Owned shop test passed");
   s=original;Snap();Application.Quit();
  }
 }
+
+
+
+
+
+
+
+
