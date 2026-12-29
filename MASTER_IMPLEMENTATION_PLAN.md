@@ -1,0 +1,15 @@
+# Startup Tycoon • implementation plan
+
+Baseline tag `simulation-baseline-72281f7` preserves the 6000.3.31f1 project. The detailed scope is in [the matrix](REQUIREMENTS_TRACEABILITY.md). Do not treat a build as acceptance.
+
+| Phase | Dependency and exit check |
+|---|---|
+| 0 Recovery | Rebuild the existing scene, run isolated Windows walkthrough and previous test suite. Retain original Android and Blender evidence. |
+| 1 Core | Clock, conserved postings, persistent IDs, event-driven markets, migrations and replay protection. Test multi-action days and snapshot reload. |
+| 2 Industries | Costed stock and customer choices, software pipeline to collection, trading logistics. Test positive and negative outcomes. |
+| 3 Ecosystem | Funded competitor, workforce, marketing, banking, suppliers, failure and recovery. Compare simultaneous businesses. |
+| 4 Progression | Skills, life and corporate capabilities. Validate scarcity and distinct industries before further expansion. |
+| 5 World | Physical access, NPC schedules, interface, visuals and sound. Character changes require a comparison and approval. |
+| 6 QA | Reproducible seeds over 7, 30, 90, 365 days. Test saves, builds and devices separately. |
+
+Track partial work at each gate. Keep the existing cast and retain historical tests as evidence of the behavior they originally covered.
