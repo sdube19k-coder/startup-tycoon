@@ -1,7 +1,7 @@
 using UnityEngine;
 using static RunState;
 public partial class Town {
- int teamRole,period,skillPick,account;
+ int teamRole,period,skillPick,account=-1,journalPage;
  readonly string[] skills={"Sales","Negotiation","Finance","Marketing","Leadership","Development","Operations","Investing","Communication","Strategy"};
  readonly string[] firms={"Personal","Retail","Software","Trading"};
  readonly int[] periods={1,7,30,365};
@@ -46,12 +46,14 @@ public partial class Town {
    Row(-1,213,54,"Account","Cash","Assets¹","Due","Equity");
    for(int i=0;i<4;i++)Row(i,268+i*61,61,firms[i],Money(m.funds[i]),Money(m.plant[i]+m.book[i]+m.ar[i]),Money(m.owed[i]),Money(m.equity[i]));
    Txt("¹ Noncash assets include "+Money(m.ar[2])+" receivable. Tax paid "+Money(m.tax),56,518,608,60,21);
-   int span=periods[period];var z=s.Summary(span);
+   int span=periods[period];var z=s.Summary(span,account);
    Row(-1,588,54,"Revenue","Costs","Profit","Cash flow");
    Row(0,643,65,Money(z[0]),Money(z[1]),Money(z[0]-z[1]),Money(z[2]));
-   if(Tap(span+" days   /   Change",56,729,290))period=(period+1)%4;
-   if(Tap("Journal",365,729,290))Visit(57);
-   if(s.late>0&&Button("Extend loan 5 days   /   $8 fee",831,false))Command(14);
+   if(Tap(span+(span==1?" day":" days")+"   /   Change",56,729,290))period=(period+1)%4;
+   if(Tap("Journal",365,729,290)){journalPage=0;Visit(57);}
+   if(Tap(account<0?"All firms":firms[account],56,832,290))account=account==3?-1:account+1;
+   Txt("Capital "+Money(z[3]),360,834,300,70,22);
+   if(s.late>0&&Tap("Extend loan 5d • $8",365,920,290))Command(14);
   }else if(panel==53){
    Sheet("Local outreach",cash+"    /    Three-day campaigns");
    Row(-1,216,64,"Leads","Orders","Margin","Spend");
@@ -86,14 +88,21 @@ public partial class Town {
    if(Button("Build retail POS   $18",681,false))Command(15);
    if(Button("Use coffee lot for two retail packs",785,false))Command(16);
   }else if(panel==57){
-   Sheet("Journal","Posted transactions    /    "+m.journal.Count);
-   Row(-1,214,61,"Day","Activity","Cash","Net");
-   for(int i=0;i<Mathf.Min(9,m.journal.Count);i++){
-    var e=m.journal[m.journal.Count-1-i];Row(i,277+i*69,69,""+e.day,e.memo,Money(e.cash),Money(e.earn-e.cost));
+   int pages=Mathf.Max(1,(m.journal.Count+7)/8);
+   journalPage=Mathf.Clamp(journalPage,0,pages-1);
+   Sheet("Journal","All accounts    /    Page "+(journalPage+1)+" of "+pages);
+   Row(-1,208,56,"Day","Account","Activity","Cash","Net");
+   for(int i=0;i<8;i++){
+    int idx=m.journal.Count-1-journalPage*8-i;if(idx<0)break;
+    var e=m.journal[idx];string label=e.memo.Replace("Transfer from ","From ").Replace("Transfer to ","To ");
+    for(int j=0;j<4;j++)label=label.Replace("From "+j,"From "+firms[j]).Replace("To "+j,"To "+firms[j]);
+    Row(i,265+i*69,69,""+e.day,firms[e.unit],label,Money(e.cash),Money(e.earn-e.cost));
    }
+   if(journalPage>0&&Tap("Newer",56,826,290))journalPage--;
+   if(journalPage+1<pages&&Tap("Older",365,826,290))journalPage++;
    if(Button("Liquidate oldest lot at half cost",930,false))Command(17);
   }
-  if(panel!=57)Txt(info!=""?info:m.alert!=""?m.alert:"Daily overhead "+Money(s.DailyCost)+"    •    "+s.News,60,909,600,112,23,"FFDC61");
+  if(panel!=57&&!(panel==52&&s.late>0))Txt(info!=""?info:m.alert!=""?m.alert:"Daily overhead "+Money(s.DailyCost)+"    •    "+s.News,60,909,600,112,23,"FFDC61");
   if(Button("Back",1070,false))Visit(panel==50?10:panel==57?52:50);
  }
 }

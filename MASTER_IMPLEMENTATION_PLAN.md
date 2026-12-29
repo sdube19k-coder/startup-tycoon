@@ -13,3 +13,4 @@ Baseline tag `simulation-baseline-72281f7` preserves the 6000.3.31f1 project. Th
 | 6 QA | Reproducible seeds over 7, 30, 90, 365 days. Test saves, builds and devices separately. |
 
 Track partial work at each gate. Keep the existing cast and retain historical tests as evidence of the behavior they originally covered.
+Current checkpoint covers the core clock, records, markets and selected industry paths through Windows QA. See IMPLEMENTATION_PROGRESS.md for build evidence and TASKS.md for the remaining gates.

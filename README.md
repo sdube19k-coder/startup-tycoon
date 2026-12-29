@@ -1,5 +1,25 @@
 # Startup Tycoon
 
+Start with $100 in Market Quarter. Earn a wage at SuperMart, then decide how much cash to keep for stock, payroll and living costs. You can run a shop, take software projects and trade wholesale goods at the same time.
+
+| City | Finance | Transactions |
+|---|---|---|
+| ![Market Quarter](docs/simulation/Plaza.png) | ![Accounts](docs/simulation/Operations52.png) | ![Journal](docs/simulation/Operations57.png) |
+
+## Play the simulation build
+
+Extract Build/Sim/StartupTycoon-Windows.zip and run Startup Tycoon.exe beside its data folder. Build/Sim/StartupTycoon.apk is the separate Android test package. Binaries and the Walkthrough.mp4 capture are local build outputs.
+
+Use Go to task for the opening shift. Open Phone → Operations to inspect finances, hire staff, order stock and see competitor pricing. Phone → Startups opens the venture options. On the shop price screen try adjusting with inflation and matching the rival. Review costs after 22:00. An invoice can raise profit before it raises cash.
+
+Use Unity 6000.3.31f1 and the Town menu for Windows or Android. BuildTown.Test runs the isolated editor checks. See [architecture](BUSINESS_ARCHITECTURE.md), [accounting](ECONOMY_DESIGN.md), [balance results](GAME_BALANCE.md), [test scope](Reports/SimulationQA.md) and [limitations](KNOWN_ISSUES.md).
+
+## Historical first-week build
+
+The following guide and screenshots describe the previous version. Its prices, paths, controls and timing may differ.
+
+
+
 Run a grocery shop, build software for local clients or trade wholesale goods in a small 3D city. Start with $100, pick up work around Market Quarter and decide where to invest your first profits. The game runs locally in portrait orientation. All money, quotes and returns are fictional.
 
 | Market Quarter | Working a café shift | Serving customers |
@@ -84,3 +104,4 @@ Use the actual Unity executable path on your machine. Android uses `com.townstud
 | Artwork | [Source boards](SourceArt), [asset notes](ASSETS.md), [Blender V3 models and scripts](P0/V3) |
 
 The Blender models are review assets. The Unity game still uses the runtime character rigs. Blender scripts contain local E-drive paths that need changing on another machine. [Design brief](GDD.md), [earlier audit](Market-Quarter-Audit.html), TASKS.md and TESTS.md describe design goals and earlier milestones, not current acceptance results.
+

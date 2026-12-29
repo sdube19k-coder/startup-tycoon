@@ -1,3 +1,9 @@
+# Simulation build tests
+
+See [test assertions, migration, profiling and visual review](Reports/SimulationQA.md). All 32 non-timing rows agreed between Windows and Android editor runs. Local logs are in Build/Sim. The device gate is blocked. Run BuildTown.Test, then each build separately and use -townTest -townClip with the Windows player and an existing Build/Sim/Frames directory.
+
+## Previous build records
+
 # Verification
 
 Unity 6000.3.31f1 on Windows. The project began in an empty directory.
@@ -25,3 +31,4 @@ The silent Street.mp4 clip was encoded from 120 consecutive Unity frames and dec
 The Windows standalone test checked bind pose counts, bone indices and normalized weights for the founder and all seven active NPC designs. Each instance passed with 19 to 28 skinned sections and at least 3,239 blended vertices. The first shift ended on day 2 with 150 cash and phase 0. Automatic routing reached Fountain Square and returned to the bank. A second capture confirmed the foreground tree and bollard no longer obstruct the plaza and fountain.
 
 Build/Quarter/FirstShift.mp4 decoded to 380 frames at 24 fps. The Windows archive contains 142 files matching the source folder count. The automated walkthrough bypasses save writes and invokes dialogue actions directly. Manual controls, unusual route choices, every outfit pose, sustained frame rate and Android hardware remain unverified.
+

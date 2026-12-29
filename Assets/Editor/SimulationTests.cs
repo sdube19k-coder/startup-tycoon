@@ -47,15 +47,24 @@ public static class SimulationTests {
   Check(inv.stock==5,"supplier arrival");inv.Operation(17);Check(inv.stock==4,"liquidation");Audit(inv);
   inv.Operation(12,1);int wallet=inv.cash;inv.Operation(12,1);Check(inv.cash==wallet&&inv.sim.marketingSpend==24,"campaign duplicate");
   inv.Operation(6);inv.Operation(10);inv.Advance(130);Check(!inv.Working(0),"leave");inv.Operation(11);Check(inv.staff==0,"dismissal");Audit(inv);
+  var bank=New(91,1000);bank.Venture(7);bank.Venture(7);Check(bank.cash==900&&bank.invested==100,"single term");
+  bank.Venture(12);int afterBuy=bank.cash;bank.Venture(13);bank.Venture(13);
+  Check(bank.cash==900&&afterBuy<900&&bank.sim.fundUnits==0,"fund settlement");
+  for(int i=0;i<29;i++)bank.Rest();
+  Check(bank.invested==100,"early redemption");bank.Rest();
+  Check(bank.invested==0&&bank.returns==bank.sim.depositRate,"term settlement");Audit(bank);
   var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".json");RunState.testPath=path;
   try{
    var s=New(43,500);s.Apply(5);s.Apply(6);s.Apply(11);s.lastUtc=DateTime.UtcNow.Ticks;s.Save();
    long now=s.lastUtc+TimeSpan.FromHours(5).Ticks;s.Offline(now);s.Save();
    var reload=RunState.Load();int count=reload.sim.journal.Count;
    Check(count==s.sim.journal.Count&&reload.Offline(now)==""&&reload.Offline(now-1)==""&&reload.sim.journal.Count==count,"H duplicate");Audit(reload);
+   c.Save();var portfolio=RunState.Load();Audit(portfolio);
+   Check(portfolio.studio&&portfolio.desk&&portfolio.leased&&portfolio.cash==c.cash&&portfolio.sim.team.Count==2&&portfolio.sim.journal.Count==c.sim.journal.Count,"portfolio restore");
+   s.Save();s.Save();
    File.Copy(path,path+".tmp");File.WriteAllText(path,"broken");
    Check(RunState.Load().sim.journal.Count==count,"H temporary file");File.Delete(path+".tmp");
-   Check(RunState.Load().cash==165,"H backup");
+   Check(RunState.Load().cash==s.cash,"H backup");
    string json="{\"version\":1,\"day\":4,\"cash\":137,\"stock\":8,\"leased\":true}";
    File.WriteAllText(path,JsonUtility.ToJson(new Fixture{data=json,check=Hash128.Compute(json).ToString()}));
    var legacy=RunState.Load();Check(legacy.version==2&&legacy.cash==137&&legacy.stock==8&&legacy.leased,"H v1");Audit(legacy);
