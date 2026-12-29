@@ -9,7 +9,8 @@ public partial class Town {
   info=s.Operation(a,i);s.Save();Chime(false);
  }
  void Operations(){
-  var m=s.sim;
+  if(panel>=58){NetworkPanel();return;}
+  var m=s.sim;if(account>=m.funds.Length)account=-1;
   string cash=Money(s.cash);
   if(panel==50){
    Sheet("Day "+s.day+"   /   "+s.TimeLabel,s.Calendar+"    •    "+cash);
@@ -22,7 +23,8 @@ public partial class Town {
    if(Tap("Supply",367,568,298))Visit(56);
    if(Tap("Eat   "+Money(s.Index(3)),55,670,298))Command(2);
    if(Tap("Wait 1h",367,670,298))Command(0);
-   if(Button("Rest until morning",788)){Command(1);info="Day "+s.day+" • "+s.News;}
+   if(Tap("Branches",55,771,298))Visit(58);
+   if(Tap("Rest",367,771,298)){Command(1);info="Day "+s.day+" • "+s.News;}
   }else if(panel==51){
    Sheet("Workforce",s.TimeLabel+"    /    "+cash+"    •    Choose a role");
    Row(-1,220,55,"Role","Name","Wage","Morale");
@@ -44,14 +46,15 @@ public partial class Town {
   }else if(panel==52){
    Sheet("Finance","Net worth "+Money(s.NetWorth)+"   /   Credit "+s.Credit+"/100");
    Row(-1,213,54,"Account","Cash","Assets¹","Due","Equity");
-   for(int i=0;i<4;i++)Row(i,268+i*61,61,firms[i],Money(m.funds[i]),Money(m.plant[i]+m.book[i]+m.ar[i]),Money(m.owed[i]),Money(m.equity[i]));
+   int start=account<4?0:4+(account-4)/4*4;
+   for(int i=start;i<Mathf.Min(start+4,m.funds.Length);i++)Row(i,268+(i-start)*61,61,s.AccountName(i),Money(m.funds[i]),Money(m.plant[i]+m.book[i]+m.ar[i]),Money(m.owed[i]),Money(m.equity[i]));
    Txt("¹ Noncash assets include "+Money(m.ar[2])+" receivable. Tax paid "+Money(m.tax),56,518,608,60,21);
    int span=periods[period];var z=s.Summary(span,account);
    Row(-1,588,54,"Revenue","Costs","Profit","Cash flow");
    Row(0,643,65,Money(z[0]),Money(z[1]),Money(z[0]-z[1]),Money(z[2]));
    if(Tap(span+(span==1?" day":" days")+"   /   Change",56,729,290))period=(period+1)%4;
    if(Tap("Journal",365,729,290)){journalPage=0;Visit(57);}
-   if(Tap(account<0?"All firms":firms[account],56,832,290))account=account==3?-1:account+1;
+   if(Tap(account<0?"All firms":s.AccountName(account),56,832,290))account=account==m.funds.Length-1?-1:account+1;
    Txt("Capital "+Money(z[3]),360,834,300,70,22);
    if(s.late>0&&Tap("Extend loan 5d • $8",365,920,290))Command(14);
   }else if(panel==53){
@@ -95,8 +98,8 @@ public partial class Town {
    for(int i=0;i<8;i++){
     int idx=m.journal.Count-1-journalPage*8-i;if(idx<0)break;
     var e=m.journal[idx];string label=e.memo.Replace("Transfer from ","From ").Replace("Transfer to ","To ");
-    for(int j=0;j<4;j++)label=label.Replace("From "+j,"From "+firms[j]).Replace("To "+j,"To "+firms[j]);
-    Row(i,265+i*69,69,""+e.day,firms[e.unit],label,Money(e.cash),Money(e.earn-e.cost));
+    for(int j=0;j<m.funds.Length;j++)label=label.Replace("From "+j,"From "+s.AccountName(j)).Replace("To "+j,"To "+s.AccountName(j));
+    Row(i,265+i*69,69,""+e.day,s.AccountName(e.unit),label,Money(e.cash),Money(e.earn-e.cost));
    }
    if(journalPage>0&&Tap("Newer",56,826,290))journalPage--;
    if(journalPage+1<pages&&Tap("Older",365,826,290))journalPage++;

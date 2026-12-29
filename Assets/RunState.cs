@@ -32,6 +32,7 @@ public partial class RunState {
    if(Hash128.Compute(e.data).ToString()!=e.check)return null;
    var s=new RunState();JsonUtility.FromJsonOverwrite(e.data,s);
    if(s.version==1)s.sim=null;
+   if(s.sim!=null&&s.sim.buildStage==7&&s.backlog.Count==0&&s.activeInvoice==0)s.activeInvoice=s.sim.ar[2];
    if((s.version==1||s.version==2)&&s.stock<=10000&&s.day>=1&&s.level>=0&&s.level<=3&&s.debt>=0&&s.stock>=0&&s.phase>=0&&s.phase<=7){if(s.version==2&&s.sim==null)return null;s.Init();if(s.Balanced()&&s.sim.minute>=rules.dayStart&&s.sim.minute<rules.dayEnd)return s;}
   }catch(Exception){}
   return null;

@@ -25,8 +25,8 @@ public partial class Town {
    Row(-1,216,68,"Brief","Blocks","Fee","Dev cost");
    for(int i=0;i<3;i++){
     int y=284+95*i;
-    Row(i,y,95,Brief[i],""+s.TimeNeeded(i),Money(s.project==i?s.projectFee:s.Offer(i)),Money(s.DevCost*s.TimeNeeded(i)));
-    if(s.studio&&s.project<0&&GUI.Button(new Rect(49,y,622,92),"",GUIStyle.none)){Execute(2,i);return;}
+    Row(i,y,95,Brief[i]+(s.PipelineStage(i)>0?" • "+s.PipelineStage(i):""),""+s.TimeNeeded(i),Money(s.project==i?s.projectFee:s.Offer(i)),Money(s.DevCost*s.TimeNeeded(i)));
+    if(s.studio&&GUI.Button(new Rect(49,y,622,92),"",GUIStyle.none)){s.SelectBrief(i);s.Save();info="";return;}
    }
    if(!s.studio){
     Txt("Sign a brief and build in 3-hour blocks. After QA, invoice the client. Payment takes 1–3 days.",70,595,580,132);
@@ -36,7 +36,7 @@ public partial class Town {
     if(Button("Open CRM",763))Visit(44);
    }else{
     var m=s.sim;int stage=m.buildStage;
-    string status=stage==1?"Discover requirements":stage==2||stage==3?"Budget "+Money(m.clientBudget)+"   /   Quote "+Money(m.priceOffer):stage==7?"Invoice "+Money(m.ar[2])+" due day "+m.nextPayment:"Progress "+s.progress+"/"+m.estimate+"   /   Due day "+m.deadline;
+    string status=stage==1?"Discover requirements":stage==2||stage==3?"Budget "+Money(m.clientBudget)+"   /   Quote "+Money(m.priceOffer):stage==7?"Invoice "+Money(s.activeInvoice)+" due day "+m.nextPayment:"Progress "+s.progress+"/"+m.estimate+"   /   Due day "+m.deadline;
     Txt(Accounts[m.lead+5]+"   •   "+s.Stage+"\n"+status,61,576,598,104,25);
     if(stage!=7&&Button(new[]{"","Discovery meeting","Submit proposal","Accept counter","Build 3h   "+Money(s.DevCost),"Run QA   $5","Deploy & invoice","","Provide support"}[stage],692)){Execute(3);return;}
     if(stage==2&&Tap("Change quote",55,797,300))Execute(10);
@@ -67,12 +67,12 @@ public partial class Town {
    Txt(s.historyCount<6?"Close six days for a growth comparison.":"Last 3 days   "+Money(recent)+"   /   Previous 3   "+Money(prior)+"\nRevenue change   "+(prior==0?Money(recent):((recent-prior)*100f/prior).ToString("+0.0;-0.0;0")+"%"),65,735,590,103);
    if(Button("Customer directory",871))Visit(44);
   }else if(panel==44){
-   Sheet("Customers","Tap a retail or studio lead for a $5 follow-up");
+   Sheet("Customers","Tap a client for history and follow-up");
    Row(-1,207,53,"Client","Orders","Spent","Last","Pitch");
    for(int i=0;i<10;i++){
     int y=262+65*i;
     Row(i,y,65,Accounts[i],""+s.orders[i],Money(s.spent[i]),s.lastSeen[i]==0?"Lead":"D"+s.lastSeen[i],i>=8?"Trade":s.follow[i]>=s.day?"Active":i<5?"Store":"Studio");
-    if(i<8&&GUI.Button(new Rect(49,y,622,63),"",GUIStyle.none)){Execute(9,i);return;}
+    if(GUI.Button(new Rect(49,y,622,63),"",GUIStyle.none)){client=i;timeline=0;Visit(60);return;}
    }
   }else if(panel==45){
    Sheet("Investments","Cash "+Money(s.cash)+"   /   Interest earned "+Money(s.returns));

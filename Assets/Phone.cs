@@ -48,7 +48,8 @@ public partial class Town{
   string title=panel==10?L("Phone","Móvil"):panel==12?L("Startups & CRM","Empresas y CRM"):panel==13?L("Missions","Misiones"):panel==14?L("Map","Mapa"):panel==15?L("Settings","Ajustes"):panel==16?"Daily report":"Inventory";
   Txt(title,55,102,610,76,42,"FFD442");
   if(panel==10){
-   Txt("Day "+s.day+"    /    $"+s.cash+"    /    Stock "+s.stock,52,182,616,70);
+   int due=Array.FindIndex(s.reminders,d=>d>0&&d<=s.day);
+   Txt(due>=0?"CRM • Call "+RunState.Accounts[due]:"Day "+s.day+"    /    $"+s.cash+"    /    Stock "+s.stock,52,182,616,70);
    string[] pages={L("Business","Negocio"),L("Missions","Misiones"),L("Map","Mapa"),L("Settings","Ajustes"),L("Inventory","Inventario")};
    for(int i=0;i<5;i++)if(Button(pages[i],266+102*i,i==0)){Visit(i==0&&!s.Inside?40:i==4?17:12+i);return;}
    if(!s.Inside&&Tap("Find work",80,780,270,true)){Open(24);return;}

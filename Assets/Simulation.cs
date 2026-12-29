@@ -86,7 +86,7 @@ public partial class RunState{
  }
  void Post(int u,string title,int money,int goods=0,int plant=0,int ar=0,int owed=0,int earn=0,int cost=0){
   int needed=-money-sim.funds[u];
-  for(int i=0;i<4&&needed>0;i++)if(i!=u&&sim.funds[i]>0){
+  for(int i=0;i<sim.funds.Length&&needed>0;i++)if(i!=u&&sim.funds[i]>0){
    int move=Math.Min(needed,sim.funds[i]);Transfer(i,u,move);needed-=move;
   }
   Record(u,title,money,goods,plant,ar,owed,earn,cost);
@@ -105,7 +105,9 @@ public partial class RunState{
  }
  public bool Balanced(){
   if(sim==null||cash!=Sum(sim.funds)||debt!=sim.owed[0]||stock!=Sum(reserve)+Sum(rack))return false;
-  for(int i=0;i<4;i++)if(sim.funds[i]+sim.book[i]+sim.plant[i]+sim.ar[i]!=sim.owed[i]+sim.equity[i]||sim.book[i]<0||sim.ar[i]<0)return false;
+  if(sim.funds.Length!=4+outlets.Count)return false;
+  foreach(var o in outlets){int v=0;for(int j=0;j<5;j++){if(o.shelf[j]<0)return false;v+=o.shelf[j]*o.cost[j];}if(v!=sim.book[o.id])return false;}
+  for(int i=0;i<sim.funds.Length;i++)if(sim.funds[i]+sim.book[i]+sim.plant[i]+sim.ar[i]!=sim.owed[i]+sim.equity[i]||sim.book[i]<0||sim.ar[i]<0)return false;
   int value=0;int[] q=new int[5];foreach(var b in sim.lots){value+=b.count*b.price;if(b.arrival==0)q[b.sku]+=b.count;}
   for(int i=0;i<5;i++)if(reserve[i]<0||rack[i]<0||q[i]!=reserve[i]+rack[i])return false;
   return value==sim.book[1]&&Sum(basis)==sim.book[3]&&sim.book[0]==invested+sim.marketFund;

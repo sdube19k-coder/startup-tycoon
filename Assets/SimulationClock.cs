@@ -6,7 +6,7 @@ public partial class RunState {
  }
  public int Payroll{get{int n=0;foreach(var e in sim.team)if(e.role==0)n+=e.owed;return n;}}
  public int Overhead=>leased?Index(4)+2+level+(mode==2?4:0)+Payroll:0;
- public int DailyCost=>Overhead+(studio?2:0)+(desk?Sum(lots)+Sum(sim.transit):0);
+ public int DailyCost=>NetworkCosts()+Overhead+(studio?2:0)+(desk?Sum(lots)+Sum(sim.transit):0);
  public int ShopHour=>rules.shopEnd+level*30;
  public bool OpenNow=>sim.minute>=rules.shopStart&&sim.minute<ShopHour;
  public int NextOrder=>day*1440+rules.shopStart+served*47;
@@ -34,10 +34,9 @@ public partial class RunState {
   for(int i=0;i<3;i++)if(m.transit[i]>0&&Now>=m.dueAt[i]){lots[i]+=m.transit[i];m.transit[i]=0;}
  }
  void ProcessHour(bool away){
+  NetworkHour();
   var m=sim;
-  if(m.nextPayment>0&&day>=m.nextPayment&&Hour>=10){
-   int a=m.ar[2];Post(2,"Invoice paid",a,ar:-a);Contact(m.invoiceClient,a);m.nextPayment=0;m.buildStage=8;m.alert="Client paid $"+a;
-  }
+  SettleInvoices();
   if(!leased||Own||!OpenNow||!Working(0)||cash<Overhead||served>=Visitors||Now<NextOrder)return;
   if(m.autoBuy){
    for(int i=0;i<5;i++){
@@ -73,8 +72,9 @@ public partial class RunState {
    e.present=Roll(500+k,100)<Math.Min(99,65+e.morale/3+e.stamina/7);
    if(!e.present)e.absences++;e.owed=e.present?e.wage:0;e.leave=false;e.output=0;
   }
+  NetworkClose();
   if(day%30==0){
-   for(int u=1;u<=3;u++){
+   for(int u=1;u<sim.funds.Length;u++){
     int dep=Math.Min(m.plant[u],Math.Max(1,m.plant[u]/12));
     if(dep>0)Post(u,"Depreciation",0,plant:-dep,cost:dep);
     var a=Summary(30,u);int tax=Math.Max(0,a[0]-a[1])*rules.taxPct/100;

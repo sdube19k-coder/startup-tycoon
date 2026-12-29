@@ -17,14 +17,15 @@ public partial class RunState{
  }
  public int CustomerCount{get{int c=0;foreach(int n in orders)if(n>0)c++;return c;}}
  public int Rate(int i,int when)=>sim.market[i]+(Working(2)?1:3);
- public int ExitPrice(int i)=>sim.market[i]-1;
+ public int ExitPrice(int i)=>sim.market[i]-1+(follow[8+i%2]>=day?2:0);
  public int TimeNeeded(int i)=>project==i?sim.estimate:Math.Max(1,i+2+Roll(200+i,3)-(tools?1:0)-sim.skill[5]/10);
  public int Offer(int i)=>Index(Quotes[i])+sim.mood+orders[5+i]*3+(follow[i+5]>=day?5:0);
  public int DevCost=>(tools?10:14)+OutputPenalty*2;
- public int VentureProfit=>total+softwareNet+tradeNet;
+ public int VentureProfit{get{int sum=total+softwareNet+tradeNet;foreach(var o in outlets)sum+=sim.net[o.id];return sum;}}
  public int Effort=>sales+delivered*5+Math.Min(6,trades*2)+Math.Min(5,(sim.skill[0]+sim.skill[5]+sim.skill[6])/3);
  public int Exposure{get{int n=0;for(int i=0;i<3;i++)n+=lots[i]*ExitPrice(i);return n;}}
- public void Contact(int i,int amount){
+ public void Contact(int i,int amount,int unit=-1,string memo="Payment"){
+  LogClient(i,unit<0?(i<5?1:i<8?2:3):unit,memo,amount);
   if(lastSeen[i]!=day)clientDay++;
   lastSeen[i]=day;orders[i]++;spent[i]+=amount;
  }
@@ -47,8 +48,8 @@ public partial class RunState{
     if(desk||cash<50)break;
     Post(3,"Trading licence",-50,plant:50);desk=true;Advance(60);return "Desk opened";
    case 2:
-    if(!studio||project>=0||i>2||m.nextPayment!=0||m.buildStage!=0)break;
-    m.lead=i;m.buildStage=1;Advance(30);return "Client qualified";
+    if(!studio||project>=0||i>2||PipelineStage(i)!=0||m.nextPayment!=0||m.buildStage!=0)break;
+    LogClient(i+5,2,"Qualified");m.lead=i;m.buildStage=1;Advance(30);return "Client qualified";
    case 3:return Develop();
    case 4:
     if(!desk||i>2||m.transit[i]!=0||lots[i]>=12||m.available[i]<=0)break;
@@ -99,7 +100,7 @@ public partial class RunState{
     if(m.priceOffer>m.clientBudget){m.buildStage=3;m.priceOffer=m.clientBudget;Advance(45);return "Client countered";}
     goto case 3;
    case 3:
-    project=i;projectFee=m.priceOffer;progress=0;m.quality=0;m.buildStage=4;Advance(30);return "Agreement signed";
+    LogClient(i+5,2,"Signed",m.priceOffer);project=i;projectFee=m.priceOffer;progress=0;m.quality=0;m.buildStage=4;Advance(30);return "Agreement signed";
    case 4:
     if(cash<DevCost)return "Need funds to build";
     Post(2,"Development",-DevCost,cost:DevCost);
@@ -115,7 +116,7 @@ public partial class RunState{
     m.buildStage=6;Advance(60);return "QA passed";
    case 6:
     int fee=Math.Max(0,projectFee-10*Math.Max(0,day-m.deadline));delivered++;m.buildStage=7;
-    m.invoiceClient=i+5;m.nextPayment=day+1+Roll(409,3);Post(2,"Invoice",0,ar:fee,earn:fee);
+    activeInvoice=fee;LogClient(i+5,2,"Invoice",fee);m.invoiceClient=i+5;m.nextPayment=day+1+Roll(409,3);Post(2,"Invoice",0,ar:fee,earn:fee);
     project=-1;progress=0;Advance(30);return "Invoiced $"+fee;
    case 7:return "Collection due day "+m.nextPayment;
    case 8:

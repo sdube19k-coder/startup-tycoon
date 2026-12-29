@@ -94,7 +94,7 @@ public partial class RunState {
  string Serve(){
   int k=served++,i=Wants(k),id=Shopper(k);var p=sim.people[id];string reason=Reason(k);p.visits++;
   if(reason!="Ready"){
-   missed++;p.satisfaction=Math.Max(0,p.satisfaction-5);p.complaints++;
+   missed++;p.satisfaction=Math.Max(0,p.satisfaction-5);p.complaints++;LogClient(id,1,"Lost • "+reason);
    if(reason!="Skipped")RivalSale(k);
    return Products[i]+" / "+reason;
   }
@@ -104,7 +104,7 @@ public partial class RunState {
   Post(1,"Sale "+p.name+" • "+Products[i],amount,goods:-b.price,earn:amount,cost:b.price);
   p.satisfaction=Math.Min(100,p.satisfaction+4);p.loyalty=Math.Min(12,p.loyalty+1);
   if(sim.marketingUntil>=day&&p.called>=day-2&&p.origin>0){sim.marketingHits++;sim.marketingGross+=amount-b.price;}
-  Contact(id,amount);rack[i]--;stock--;sold[i]++;sales++;units++;sim.customerSales++;
+  Contact(id,amount,1,Products[i]);rack[i]--;stock--;sold[i]++;sales++;units++;sim.customerSales++;
   sim.stockSpent[i]+=b.price;income[i]+=amount;gross+=amount;cogs+=b.price;profit=gross-cogs-Overhead;
   return Products[i]+"  +$"+amount;
  }

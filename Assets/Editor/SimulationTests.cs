@@ -53,8 +53,23 @@ public static class SimulationTests {
   for(int i=0;i<29;i++)bank.Rest();
   Check(bank.invested==100,"early redemption");bank.Rest();
   Check(bank.invested==0&&bank.returns==bank.sim.depositRate,"term settlement");Audit(bank);
+  var studio=New(417,4000);studio.Venture(0);
+  for(int j=0;j<3;j++){studio.SelectBrief(j);studio.Venture(3);studio.sim.priceOffer=studio.sim.clientBudget;studio.Venture(3);}
+  Check(studio.backlog.Count==2,"parallel agreements");
+  for(int j=0;j<3;j++){studio.SelectBrief(j);studio.sim.deadline=studio.day+7;for(int k=0;k<30&&studio.sim.buildStage<7;k++)studio.Venture(3);Check(studio.sim.buildStage==7,"parallel invoice");Audit(studio);}
+  for(int j=0;j<5;j++)studio.Rest();
+  Check(studio.sim.ar[2]==0&&studio.orders[5]==1&&studio.orders[6]==1&&studio.orders[7]==1,"parallel collections");Audit(studio);
+  var group=New(109,6000);group.Apply(5);
+  for(int i=0;i<3;i++){group.Expand(i,i==1);group.Direct(i,0);group.Direct(i,1);}
+  for(int i=0;i<90;i++){group.Rest();Audit(group);}
+  Check(group.outlets.Count==3&&group.history.Count>0&&group.sim.funds.Length==7,"branches");
+  int net=0;foreach(var o in group.outlets){Check(o.sold>0,"branch demand");net+=group.sim.net[o.id];}
+  int[] all=group.Summary(100);Check(all[0]-all[1]==net+group.total,"consolidation");
+  group.CRM(8,0);group.CRM(8,3);Check(group.reminders[8]==0&&group.follow[8]>=group.day,"trade follow");
   var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".json");RunState.testPath=path;
   try{
+   group.Save();var loaded=RunState.Load();Check(loaded.outlets.Count==3&&loaded.history.Count==group.history.Count,"branch restore");Audit(loaded);
+   Debug.Log("Network, CRM, consolidated statements and 90 day portfolio restore passed");
    var s=New(43,500);s.Apply(5);s.Apply(6);s.Apply(11);s.lastUtc=DateTime.UtcNow.Ticks;s.Save();
    long now=s.lastUtc+TimeSpan.FromHours(5).Ticks;s.Offline(now);s.Save();
    var reload=RunState.Load();int count=reload.sim.journal.Count;
