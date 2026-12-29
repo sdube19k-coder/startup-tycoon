@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEditor;
-using UnityEditor.SceneManagement;
+
 using UnityEditor.Build.Reporting;
 using System;
 public static class BuildTown{
@@ -71,25 +71,14 @@ public static class BuildTown{
  public static void Android()=>Make(true);
  static void Make(bool android){
   Test();
-  var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
-  var cam=new GameObject("Neighborhood").AddComponent<Camera>();
-  cam.orthographic=true;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=Color.black;
-  cam.gameObject.AddComponent<Town>();
-  EditorSceneManager.SaveScene(scene,"Assets/Neighborhood.unity");
   PlayerSettings.companyName="TownStudio";PlayerSettings.productName="Startup Tycoon Week";
   PlayerSettings.defaultScreenWidth=504;PlayerSettings.defaultScreenHeight=896;
   PlayerSettings.fullScreenMode=FullScreenMode.Windowed;PlayerSettings.resizableWindow=true;
   PlayerSettings.defaultInterfaceOrientation=UIOrientation.Portrait;
-  PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android,android?"com.townstudio.startuptycoon.weektest":"com.townstudio.startuptycoon");
+  PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android,"com.townstudio.startuptycoon.weektest");
   EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene("Assets/Neighborhood.unity",true)};
   AssetDatabase.SaveAssets();
   var result=BuildPipeline.BuildPlayer(new[]{"Assets/Neighborhood.unity"},android?"Build/StudioWeek/StartupTycoon.apk":"Build/StudioWeek/Windows/Startup Tycoon.exe",android?BuildTarget.Android:BuildTarget.StandaloneWindows64,BuildOptions.None);
   if(result.summary.result!=BuildResult.Succeeded)throw new Exception("Build failed");
  }
 }
-
-
-
-
-
-

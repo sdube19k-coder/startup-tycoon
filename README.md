@@ -63,7 +63,7 @@ See the [retail guide](docs/Retail.md) and [device captures](docs/screenshots).
 
 Install Unity **6000.3.31f1** with Windows Build Support and Android Build Support including SDK, NDK and OpenJDK. Open the repository root in Unity Hub. Open `Assets/Neighborhood.unity` and press Play. The scene is assembled at runtime.
 
-Use **Town → Windows** or **Town → Android**. The editor script recreates the scene and runs simulation tests before packaging. Build outputs are in `Build/StudioWeek/`. For a command-line build, run from the repository root with the editor closed.
+Use **Town → Windows** or **Town → Android**. The editor script uses the committed scene and runs simulation tests before packaging. Build outputs are in `Build/StudioWeek/`. For a command-line build, run from the repository root with the editor closed.
 
 ```powershell
 $unity = 'C:\Program Files\Unity\Hub\Editor\6000.3.31f1\Editor\Unity.exe'
@@ -84,4 +84,3 @@ Use the actual Unity executable path on your machine. Android uses `com.townstud
 | Artwork | [Source boards](SourceArt), [asset notes](ASSETS.md), [Blender V3 models and scripts](P0/V3) |
 
 The Blender models are review assets. The Unity game still uses the runtime character rigs. Blender scripts contain local E-drive paths that need changing on another machine. [Design brief](GDD.md), [earlier audit](Market-Quarter-Audit.html), TASKS.md and TESTS.md describe design goals and earlier milestones, not current acceptance results.
-
