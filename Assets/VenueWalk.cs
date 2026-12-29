@@ -42,8 +42,8 @@ public partial class Town {
  }
  void EnterRoom(int k,bool resume=false){
   Open(-1);venue=k;room=RoomFor(k);roomStart=clock;
-  here=aim=new(0,0,-3.62f);angle=180;selection=0;station=acting=confirm=-1;result="";
-  hostActor=StaffMember(k);visitor=null;slot=k==14?s.outlets.FindIndex(o=>!o.closed&&o.kind==0):s.outlets.FindIndex(o=>o.kind!=11&&!o.closed);
+  path.Clear();pathIndex=0;here=aim=new(0,0,-3.62f);angle=180;selection=0;station=acting=confirm=-1;result="";
+  hostTask=0;hostPace=0;hostClock=clock+1.1f;hostActor=StaffMember(k);visitor=null;slot=k==14?s.outlets.FindIndex(o=>!o.closed&&o.kind==0):s.outlets.FindIndex(o=>o.kind!=11&&!o.closed);
   if(resume){
    selection=Clamp(s.venueItem,0,2);
    if(s.venueSlot>=0&&s.venueSlot<s.outlets.Count&&!s.outlets[s.venueSlot].closed)slot=s.venueSlot;
@@ -62,8 +62,15 @@ public partial class Town {
   courier.root.gameObject.SetActive(false);commuter.root.gameObject.SetActive(false);
   Snap();Open(-1);
  }
- Vector3 Approach(int i)=>i==4?new Vector3(0,0,1.94f):Workplace.Stand(i);
- void ApproachDesk(int i){station=i;aim=Approach(i);result="";}
+ readonly System.Collections.Generic.List<Vector3> path=new();
+ int pathIndex;
+ Vector3 Approach(int i)=>room.plan.Stand(i);
+ void Route(Vector3 end,int i){
+  pathIndex=0;
+  if(!room.plan.Path(here,end,path)){result="No clear route";station=-1;aim=here;return;}
+  station=i;aim=path[0];result="";
+ }
+ void ApproachDesk(int i)=>Route(Approach(i),i);
  bool NeedsGuest(int i)=>venue switch{1 or 2 or 3 or 5 or 8 or 10=>i==(venue==1?2:1),4 or 6 or 9=>i==2,7=>i==0,_=>false};
  void CompleteAction(){
   int i=acting;acting=-1;
@@ -91,30 +98,36 @@ public partial class Town {
    if(index>=0){ApproachDesk(index);return;}
    var ray=eye.ScreenPointToRay(Input.mousePosition);
    var pt=ray.GetPoint(-ray.origin.y/ray.direction.y)-Workplace.origin;
-   if(Abs(pt.x)>1.92f&&Abs(pt.z)<3.1f)ApproachDesk((pt.x>0?1:0)+(pt.z<0?2:0));
-   else{aim=new(Clamp(pt.x,-1.77f,1.77f),0,Clamp(pt.z,-4.58f,1.9f));station=-1;}
+   pt.y=0;
+   for(int i=0;i<5;i++)if(Vector3.Distance(room.plan.Point(i),pt)<1.12f){ApproachDesk(i);return;}
+   Route(pt,-1);
   }
   Vector3 axis=new(Input.GetAxisRaw("Horizontal"),0,Input.GetAxisRaw("Vertical"));
   if(axis.sqrMagnitude>.04f){
-   aim=here+axis.normalized*Time.deltaTime*2.3f;aim.x=Clamp(aim.x,-1.76f,1.76f);aim.z=Clamp(aim.z,-4.56f,1.94f);station=-1;
+   path.Clear();pathIndex=0;station=-1;
+   var dir=axis.normalized*Min(.14f,Time.deltaTime*2.3f);aim=here;
+   if(room.plan.Clear(aim+Vector3.right*dir.x))aim.x+=dir.x;
+   if(room.plan.Clear(aim+Vector3.forward*dir.z))aim.z+=dir.z;
   }
   if(Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.Space)){
    int closest=4;
    for(int j=0;j<4;j++)if(Vector3.Distance(here,Approach(j))<Vector3.Distance(here,Approach(closest)))closest=j;
    ApproachDesk(closest);
   }
+  if((aim-here).sqrMagnitude<.0025f&&pathIndex+1<path.Count)aim=path[++pathIndex];
   float dist=Vector3.Distance(here,aim);
   pace=MoveTowards(pace,Min(2.34f,Sqrt(11*dist)),Time.deltaTime*6);
   var next=Vector3.MoveTowards(here,aim,pace*Time.deltaTime);stepDelta=next-here;here=next;
   if(stepDelta.sqrMagnitude>.000001f)angle=Atan2(-stepDelta.x,-stepDelta.z)*Rad2Deg;
-  if(station>=0&&Vector3.Distance(here,aim)<.035f){
-   angle=station==4?180:station%2==0?90:-90;
+  if(station>=0&&pathIndex+1>=path.Count&&Vector3.Distance(here,aim)<.035f){
+   angle=room.plan.Heading(station)+180;
    confirm=station;station=-1;pace=0;
   }
  }
  Vector2 MarkAt(int i){
-  var p=ScreenAt(Workplace.origin+(i==4?new Vector3(0,2.65f,3.55f):Workplace.Point(i)+Vector3.up*2.33f));
-  if(i==2||i==3)p.y+=137;
+  var p=ScreenAt(Workplace.origin+(i==4?room.plan.Host+Vector3.up*2.34f:room.plan.Point(i)+Vector3.up*1.89f));
+  if(i<4&&room.plan.Point(i).z<0)p.y+=137;
+  p.y=Clamp(p.y,209,930);p.x=Clamp(p.x,94,626);
   return p;
  }
  string WorkLabel(int i){

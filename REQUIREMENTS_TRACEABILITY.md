@@ -189,8 +189,8 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 6.42 | Hire cashiers and stock managers | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
 | 6.43 | Improve store interiors | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
 | 6.44 | Increase operating hours | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.45 | Open additional branches | Partially implemented | Missing | Week + LedgerUI | None | One location and generic supplier |
-| 6.46 | Assign branch managers | Partially implemented | Missing | Week + LedgerUI | None | One location and generic supplier |
+| 6.45 | Open additional branches | Partially implemented | Partially implemented | Network.Expand + Direct | Mixed portfolio and group fixtures | Shared branch interior, skill rating instead of named manager |
+| 6.46 | Assign branch managers | Partially implemented | Partially implemented | Network.Expand + Direct | Mixed portfolio and group fixtures | Shared branch interior, skill rating instead of named manager |
 | 6.47 | Monitor individual branch performance | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
 | 6.48 | A larger shop must require additional investment, employees, inventory and operating expenses. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
 
@@ -679,41 +679,41 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 22.1 | Implement the original NPC roster and their intended gameplay roles. | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
-| 22.2 | NPCs should have: | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
-| 22.3 | Persistent identities | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
-| 22.4 | Daily routines | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
-| 22.5 | Employment | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
-| 22.6 | Business relationships | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
-| 22.7 | Personal preferences | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
-| 22.8 | Reputation | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
-| 22.9 | Relationship history | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
-| 22.10 | Relevant dialogue | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
-| 22.11 | Individual goals | Partially implemented | Missing | VenueScene + VenueEconomy | None | Independent goals absent |
-| 22.12 | Connect NPCs to employment, businesses, suppliers, customers, competitors and service providers. | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
-| 22.13 | Existing characters such as Shyamlal, Meera, Arjun and Kavya should have meaningful roles rather than functioning only as static dialogue triggers. | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
-| 22.14 | Relationships should influence referrals, negotiations, employment opportunities and partnerships. | Partially implemented | Partially implemented | VenueScene + VenueEconomy | Guest checkout / Desk operations | One visitor, no full city routine |
+| 22.1 | Implement the original NPC roster and their intended gameplay roles. | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.2 | NPCs should have: | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.3 | Persistent identities | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.4 | Daily routines | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.5 | Employment | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.6 | Business relationships | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.7 | Personal preferences | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.8 | Reputation | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.9 | Relationship history | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.10 | Relevant dialogue | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.11 | Individual goals | Partially implemented | Missing | VenueScene + VenueEconomy + TownWorld | None | Independent goals absent |
+| 22.12 | Connect NPCs to employment, businesses, suppliers, customers, competitors and service providers. | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.13 | Existing characters such as Shyamlal, Meera, Arjun and Kavya should have meaningful roles rather than functioning only as static dialogue triggers. | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.14 | Relationships should influence referrals, negotiations, employment opportunities and partnerships. | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
 
 ## 23. City and physical business interaction
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 23.1 | Continue developing the existing city rather than replacing it with a menu-only simulator. | Partially implemented | Partially implemented | Workplace + VenueWalk | Venue walkthrough | Shared shell and bounded lane |
-| 23.2 | Provide functional locations including: | Partially implemented | Partially implemented | Workplace + VenueWalk | Venue walkthrough | Shared shell and bounded lane |
+| 23.1 | Continue developing the existing city rather than replacing it with a menu-only simulator. | Partially implemented | Partially implemented | Workplace + FloorPlan + VenueWalk | Venue walkthrough | Distinct layouts inside a common shell, no crowd solver |
+| 23.2 | Provide functional locations including: | Partially implemented | Partially implemented | Workplace + FloorPlan + VenueWalk | Venue walkthrough | Distinct layouts inside a common shell, no crowd solver |
 | 23.3 | Player home | Partially implemented | Partially implemented | District + Stockroom + Apartment | Windows | Scripted route |
 | 23.4 | Retail shops | Partially implemented | Partially implemented | District + Stockroom + Apartment | Windows | Scripted route |
 | 23.5 | Supermarkets | Partially implemented | Partially implemented | District + Stockroom + Apartment | Windows | Scripted route |
-| 23.6 | Banks | Partially implemented | Partially implemented | Workplace + VenueWalk | Desk operations | Shared shell and bounded lane |
-| 23.7 | Software offices | Partially implemented | Partially implemented | Workplace + VenueWalk | Desk operations | Shared shell and bounded lane |
-| 23.8 | Supplier warehouses | Partially implemented | Partially implemented | Workplace + VenueWalk | Desk operations | Shared shell and bounded lane |
-| 23.9 | Cafés and restaurants | Partially implemented | Partially implemented | Workplace + VenueWalk | Venue walkthrough | Shared shell and bounded lane |
-| 23.10 | Commercial properties | Missing | Partially implemented | Workplace + VenueWalk | Venue walkthrough | Shared shell and bounded lane |
-| 23.11 | Training centers | Missing | Partially implemented | Workplace + VenueWalk | Venue walkthrough | Shared shell and bounded lane |
-| 23.12 | Business districts | Partially implemented | Partially implemented | Workplace + VenueWalk | Venue walkthrough | Street addresses only |
-| 23.13 | Implement navigation, enterable interiors, NPC schedules, appropriate collision handling, day/night lighting and transport where relevant. | Partially implemented | Partially implemented | Workplace + VenueWalk | Venue walkthrough | Shared shell and bounded lane |
-| 23.14 | The city must support actual economic activity. | Partially implemented | Partially implemented | Workplace + VenueWalk | Venue walkthrough | Shared shell and bounded lane |
-| 23.15 | For example, visiting a supplier should allow negotiations and purchase orders. Visiting a bank should allow financing and repayment. Visiting an office should allow client meetings and employee management. | Partially implemented | Partially implemented | Workplace + VenueWalk | Desk operations | Shared shell and bounded lane |
-| 23.16 | Use efficient navigation, object pooling and appropriate mobile performance budgets. | Partially implemented | Partially implemented | Workplace + VenueWalk | Venue walkthrough | Device profiling outstanding |
+| 23.6 | Banks | Partially implemented | Partially implemented | Workplace + FloorPlan + VenueWalk | Desk operations | Distinct layouts inside a common shell, no crowd solver |
+| 23.7 | Software offices | Partially implemented | Partially implemented | Workplace + FloorPlan + VenueWalk | Desk operations | Distinct layouts inside a common shell, no crowd solver |
+| 23.8 | Supplier warehouses | Partially implemented | Partially implemented | Workplace + FloorPlan + VenueWalk | Desk operations | Distinct layouts inside a common shell, no crowd solver |
+| 23.9 | Cafés and restaurants | Partially implemented | Partially implemented | Workplace + FloorPlan + VenueWalk | Venue walkthrough | Distinct layouts inside a common shell, no crowd solver |
+| 23.10 | Commercial properties | Missing | Partially implemented | Workplace + FloorPlan + VenueWalk | Venue walkthrough | Distinct layouts inside a common shell, no crowd solver |
+| 23.11 | Training centers | Missing | Partially implemented | Workplace + FloorPlan + VenueWalk | Venue walkthrough | Distinct layouts inside a common shell, no crowd solver |
+| 23.12 | Business districts | Partially implemented | Partially implemented | Workplace + FloorPlan + VenueWalk | Venue walkthrough | Street addresses only |
+| 23.13 | Implement navigation, enterable interiors, NPC schedules, appropriate collision handling, day/night lighting and transport where relevant. | Partially implemented | Partially implemented | Workplace + FloorPlan + VenueWalk | Venue walkthrough | Distinct layouts inside a common shell, no crowd solver |
+| 23.14 | The city must support actual economic activity. | Partially implemented | Partially implemented | Workplace + FloorPlan + VenueWalk | Venue walkthrough | Distinct layouts inside a common shell, no crowd solver |
+| 23.15 | For example, visiting a supplier should allow negotiations and purchase orders. Visiting a bank should allow financing and repayment. Visiting an office should allow client meetings and employee management. | Partially implemented | Partially implemented | Workplace + FloorPlan + VenueWalk | Desk operations | Distinct layouts inside a common shell, no crowd solver |
+| 23.16 | Use efficient navigation, object pooling and appropriate mobile performance budgets. | Partially implemented | Partially implemented | Workplace + FloorPlan + VenueWalk | Venue walkthrough | Device profiling outstanding |
 
 ## 24. Dynamic events and meaningful decisions
 

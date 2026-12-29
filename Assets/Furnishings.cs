@@ -4,16 +4,7 @@ using static Model;
 public sealed partial class Workplace{
  void FinishRoom(){
   var t=shell;
-  if(kind is 2 or 4 or 5 or 8 or 12){
-   for(int j=-1;j<=1;j+=2)for(int i=0;i<34;i++)
-    B(t,1.89f*j,.035f,-4.54f+i*.261f,.13f,.02f,.267f,i%2==0?"FBC635":"233547");
-  }else{
-   for(int j=-1;j<=1;j+=2){
-    B(t,2.81f*j,.041f,0,1.91f,.025f,6.42f,wood);
-    B(t,2.81f*j,.057f,0,1.85f,.019f,6.33f,kind==1?"AC4D32":accent);
-    for(int l=0;l<19;l++)B(t,2.81f*j,.072f,-3.08f+l*.341f,1.68f,.01f,.026f,gold);
-   }
-  }
+  SurfaceDetails(t);
   if(kind==1||kind==10||kind==6){
    for(int j=-1;j<=1;j+=2){
     var bench=Node(t,"Window seat",j*2.34f,0,-3.85f);
@@ -30,6 +21,7 @@ public sealed partial class Workplace{
   }
  }
  bool Special(Transform t,int i){
+  if(Feature(t,i))return true;
   if((kind==11||kind==9)&&i==3){
    B(t,0,1.136f,.164f,1.91f,2.24f,.721f,metal);
    for(int j=0;j<7;j++){

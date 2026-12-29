@@ -108,20 +108,20 @@ public sealed partial class Citizen {
   cycle=Repeat(cycle+distance/1.24f,1);
   Secondary(time,talk,carry);
   float bob=-.028f*Cos(4*PI*cycle)*blend+.004f*Sin((time+offset)*2.15f)*(1-blend);
-  body.localPosition=new(.024f*Sin(cycle*2*PI)*blend+.012f*Sin((time+offset)*1.25f)*(1-blend),.766f+bob,0);
+  body.localPosition=new(.024f*Sin(cycle*2*PI)*blend+.012f*Sin((time+offset)*1.25f)*(1-blend),Lerp(.793f,.758f,blend)+bob,0);
   body.localRotation=Quaternion.Euler(-3*blend,6*Sin(cycle*PI*2)*blend,2.4f*Sin(cycle*PI*2)*blend);
-  head.localRotation=Quaternion.Euler(talk?4*Sin(6*time):1.8f*Sin(2*time),talk?6*Sin(time):0,0);
+  head.localRotation=Quaternion.Euler(talk?4*Sin(6*time):1.8f*Sin(2*time),talk?6*Sin(time):5*Sin((time+offset)*1.34f)*(1-blend),-1.6f*Sin((time+offset)*1.83f));
   for(int i=0;i<2;i++){
    float t=Repeat(cycle+.5f*i,1);
    float stride=(t<.5f?1-4*t:-Cos((t-.5f)*PI*2))*.31f*blend;
    float swing=Clamp01((t-.5f)*2);
    float lift=.112f*Sin(swing*PI)*(1+.23f*Sin(2*PI*swing))*blend;
-   float drop=body.localPosition.y-.09f-lift;
+   float drop=body.localPosition.y-.096f-lift;
    float bend=Acos(Clamp(Sqrt(drop*drop+stride*stride)/.71f,0,1))*Rad2Deg;
-   float hip=Atan2(stride,drop)*Rad2Deg+bend;
+   float hip=Atan2(stride,drop)*Rad2Deg+bend+3*blend;
    thigh[i].localRotation=Quaternion.Euler(hip,0,0);
    shin[i].localRotation=Quaternion.Euler(-2*bend,0,0);
-   foot[i].localRotation=Quaternion.Euler(-hip+2*bend+(t<.5f?6*Exp(-24*t)-11*Pow(2*t,8):-14*Sin(swing*PI*2))*blend,0,0);
+   foot[i].localRotation=Quaternion.Euler(-hip+3*blend+2*bend+(t<.5f?6*Exp(-24*t)-11*Pow(2*t,8):-14*Sin(swing*PI*2))*blend,0,0);
    float reach=gesture*(i==1?17+10*Sin(time*4.2f):4+3*Sin(time*3.4f));
    upper[i].localRotation=Quaternion.Euler(carry?35:-stride*71+reach-6,0,(2*i-1)*8);
    lower[i].localRotation=Quaternion.Euler(carry?65:14+reach*1.84f+blend*8*Sin(2*PI*t-.66f),0,0);

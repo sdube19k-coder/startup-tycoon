@@ -71,6 +71,24 @@ public static class SimulationTests {
   for(int i=0;i<365;i++){mixed.Rest();Audit(mixed);}
   Check(mixed.sim.funds.Length==15&&mixed.sim.journal.Count>4000,"mixed portfolio");
   Debug.Log("Mixed 15 account year passed • cash "+mixed.cash+" • entries "+mixed.sim.journal.Count);
+  for(int k=1;k<=15;k++){
+   var plan=new FloorPlan(k);
+   var route=new System.Collections.Generic.List<Vector3>();
+   for(int i=0;i<5;i++){
+    Check(plan.Path(plan.Stand(i),plan.Queue,route),"visitor to reception "+k);
+    Check(plan.Clear(plan.Stand(i)),"obstructed station "+k+"."+i);
+    Check(plan.Path(new Vector3(0,0,-3.62f),plan.Stand(i),route),"no route "+k+"."+i);
+    for(int j=0;j<5;j++){
+     Check(plan.Path(plan.Stand(i),plan.Stand(j),route),"station route");
+     Vector3 from=plan.Stand(i);foreach(var point in route){
+      for(int l=1;l<=12;l++)Check(plan.Clear(Vector3.Lerp(from,point,l/12f)),"clipping "+k+"."+i+" to "+j);
+      from=point;
+     }
+    }
+   }
+   Check(plan.Clear(plan.Queue)&&plan.Path(new Vector3(0,0,-4),plan.Queue,route),"queue "+k);
+  }
+  Debug.Log("75 stations and 375 station routes passed");
   var venues=New(777,9000);venues.Launch(1);
   int paid=0;
   for(int i=0;i<14;i++){

@@ -208,9 +208,9 @@ public partial class Town:MonoBehaviour {
  }
  bool roomFilm,filming;
  System.Collections.IEnumerator Record(){
-  for(int frame=0;filming&&frame<720;frame++){
+  for(int frame=0;filming&&frame<(roomFilm?1200:720);frame++){
    yield return new WaitForEndOfFrame();
-   Capture((roomFilm?"VenueFrames/Take":"Frames/Take")+""+frame.ToString("D3"));
+   Capture((roomFilm?"WalkFrames/Take":"Frames/Take")+""+frame.ToString("D3"));
   }
   Time.captureFramerate=0;
  }

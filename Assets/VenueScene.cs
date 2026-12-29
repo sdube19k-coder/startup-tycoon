@@ -1,33 +1,69 @@
 using UnityEngine;
 using static UnityEngine.Mathf;
 public partial class Town{
- Vector3 DeskQueue=>new(-.78f,0,1.72f);
+ Vector3 DeskQueue=>room.plan.Queue;
+ readonly System.Collections.Generic.List<Vector3> stopsGuest=new();
+ int previousLeg=-1,guestNode;
+ float browseUntil,visitorYaw;
+ Vector3 guestTarget;
+ float hostPace,hostClock;
+ int hostTask;
+ float HostDestination=>hostTask switch{1=>-.73f,2=>.64f,_=>0};
+ int browseStation;
+ // Customers inspect a product, clients review plans, drivers check in directly.
+ static readonly int[] interest={0,2,-1,0,2,0,2,2,3,1,2,0,2,-1,1,0};
+ int Activity(int station)=>venue switch{
+  1 when station==1=>5, 2 or 4 or 5 or 12 when station==0=>0,
+  7=>6,8 when station!=1=>5,9 or 11 or 13 or 15=>4,
+  3 or 10=>2,_=>station};
  float sit;
  Citizen visitor;
  void Visitors(){
   if(!visitorActive&&clock>=nextVisitor&&s.Attended(venue)){
-   ordinal++;guest=s.GuestFor(venue,ordinal);visitorActive=true;routeLeg=0;
+   previousLeg=-1;visitorYaw=180;browseUntil=0;ordinal++;guest=s.GuestFor(venue,ordinal);visitorActive=true;
+   browseStation=interest[venue];
+   if(venue is 6 or 14)browseStation=(ordinal+guest)%4;
+   routeLeg=browseStation<0?1:0;
    visitor=guest>=8?courier:guest switch{0=>locals[3],1=>locals[5],2=>locals[8],3=>locals[0],_=>commuter};
    if(visitor==hostActor)visitor=commuter;
-   sit=0;walker=new(-.42f,0,-5.1f);visitorSpeed=0;
+   sit=0;walker=new(-.42f,0,-4.5f);visitorSpeed=0;
    guestWait=14+s.sim.people[guest].patience*.38f;
   }
   var person=visitor;if(person==null)return;
   person.root.gameObject.SetActive(visitorActive);
   if(!visitorActive)return;
   if(!s.Attended(venue)&&routeLeg<3)routeLeg=3;
-  Vector3 target=routeLeg switch{0=>new(-.86f,0,-1.04f),1=>DeskQueue,2=>DeskQueue,3=>new(.91f,0,-1.18f),5=>new(-1.08f,0,-.57f),6 or 7=>new(-2.73f,0,-.657f),8=>new(-1.24f,0,-.62f),_=>new(.52f,0,-5.34f)};
+  if(previousLeg!=routeLeg){
+   previousLeg=routeLeg;guestNode=0;
+   guestTarget=routeLeg switch{
+    0=>room.plan.Stand(browseStation),1 or 2=>DeskQueue,
+    3=>new(.25f,0,-3.8f),5=>new(-1.18f,0,-.37f),
+    6 or 7=>new(-2.6f,0,-.64f),8=>new(-1.15f,0,-.41f),_=>new(.52f,0,-4.56f)};
+   stopsGuest.Clear();
+   if(routeLeg is 6 or 7 or 8)stopsGuest.Add(guestTarget);
+   else room.plan.Path(walker,guestTarget,stopsGuest);
+  }
+  if(guestNode+1<stopsGuest.Count&&Vector3.Distance(walker,stopsGuest[guestNode])<.085f)guestNode++;
+  Vector3 target=stopsGuest.Count>0?stopsGuest[guestNode]:walker;
   Vector3 delta=target-walker;
   float distance=delta.magnitude;
   var v=delta.normalized;
-  if(routeLeg<5&&distance>.15f&&Vector3.Distance(walker,here)<1.22f&&Vector3.Dot(v,here-walker)>0){
-   v.x+=here.x>walker.x?-1.1f:1.1f;v.Normalize();
+  float near=Vector3.Distance(walker,here);
+  if(near<.91f&&near>.01f&&distance>.18f&&routeLeg<5){
+   var side=Vector3.Cross(Vector3.up,v);
+   if(Vector3.Dot(here-walker,side)>0)side=-side;
+   var steer=(v+side*(.91f-near)).normalized;
+   if(room.plan.Direct(walker+steer*.18f,target)&&room.plan.Clear(walker+steer*.18f))v=steer;
   }
   visitorSpeed=MoveTowards(visitorSpeed,Min(1.24f+guest%3*.135f,Sqrt(6*distance)),Time.deltaTime*4);
   Vector3 step=v*Min(distance,visitorSpeed*Time.deltaTime);
-  walker+=step;if(routeLeg<5)walker.x=Clamp(walker.x,-1.67f,1.67f);
-  if(distance<.075f){
-   if(routeLeg==7){guestWait-=Time.deltaTime;if(guestWait<=0)routeLeg=8;}
+  if(routeLeg<5&&!room.plan.Clear(walker+step)){
+   step=Vector3.zero;previousLeg=-1;
+  }
+  walker+=step;
+  if(distance<.075f&&guestNode+1>=stopsGuest.Count){
+   if(routeLeg==0){if(browseUntil==0)browseUntil=clock+1.2f+(guest%3)*.6f;if(clock>=browseUntil)routeLeg=1;}
+   else if(routeLeg==7){guestWait-=Time.deltaTime;if(guestWait<=0)routeLeg=8;}
    else if(routeLeg==8)routeLeg=3;
    else if(routeLeg>=5)routeLeg++;
    else if(routeLeg==2){
@@ -38,11 +74,18 @@ public partial class Town{
   }
   sit=MoveTowards(sit,routeLeg==7&&guestWait>.52f?1:0,Time.deltaTime*2.4f);
   person.root.position=Workplace.origin+walker;
-  float turn=step.sqrMagnitude>.000001f?Atan2(-step.x,-step.z)*Rad2Deg:routeLeg==2?194:0;
+  if(step.sqrMagnitude>.000001f)visitorYaw=Atan2(-step.x,-step.z)*Rad2Deg;
+  else if(routeLeg==0)visitorYaw=180+room.plan.Heading(browseStation);
+  else if(routeLeg==2)visitorYaw=180+Sign(room.plan.Queue.x-room.plan.Host.x)*24;
+  else if(routeLeg==7)visitorYaw=0;
+  float turn=visitorYaw;
   person.root.rotation=Quaternion.RotateTowards(person.root.rotation,Quaternion.Euler(0,turn,0),Time.deltaTime*395);
-  person.Pose(step.magnitude,false,routeLeg==2&&guestWait>15,clock+2);
+  bool chatting=routeLeg==2&&guestWait>10&&Sin(clock*2.3f+guest)>.05f;
+  bool carrying=venue is 2 or 12&&routeLeg<2;
+  person.Pose(step.magnitude,carrying,chatting,clock+2);
+  if(routeLeg==0&&browseUntil>0&&!carrying)person.Reach(Clamp01((clock-browseUntil+1.2f)/1.2f),1);
   if(sit>0)person.Sit(sit,clock);
-  person.Expression(clock+2,routeLeg==2&&guestWait>15);
+  person.Expression(clock+2,chatting);
  }
  void RoomScene(){
   var pos=Workplace.origin+here;
@@ -53,19 +96,25 @@ public partial class Town{
   player.root.rotation=Quaternion.RotateTowards(player.root.rotation,Quaternion.Euler(0,angle,0),Time.deltaTime*460);
   player.Pose(stepDelta.magnitude,false,confirm==4,clock);
   player.Expression(clock,false);
-  if(acting>=0&&acting<4)player.Reach(Clamp01((clock-actionStart)/.88f),acting);
+  if(acting>=0&&acting<4)player.Reach(Clamp01((clock-actionStart)/.88f),Activity(acting));
   var host=hostActor;bool on=s.Attended(venue);
   host.root.gameObject.SetActive(on);
   if(on){
    bool speak=confirm==4||acting==4;
    var p=host.root;
-   float shift=speak?0:.36f*Sin(.6f*clock);
-   float x=MoveTowards(p.position.x<100?0:p.position.x-Workplace.origin.x,shift,Time.deltaTime*.57f);
-   float stride=Abs(p.position.x-Workplace.origin.x-x);
-   p.position=Workplace.origin+new Vector3(x,0,3.56f);
-   p.rotation=Quaternion.Euler(0,Clamp((x-here.x)*16,-32,32),0);
-   host.Expression(clock+1.2f,speak&&Sin(clock*2.6f)>-.45f);host.Pose(stride<.1f?stride:0,false,speak,clock+1.2f);
-   if(!speak&&Sin(clock*1.1f)>.58f)host.Reach((Sin(clock*1.1f)-.58f)/.42f,1);
+   if(clock>=hostClock&&!speak){hostTask=(hostTask+1)%4;hostClock=clock+2.3f+venue%4*.36f;}
+   Vector3 anchor=Workplace.origin+room.plan.Host;
+   float offset=speak||routeLeg==2?0:HostDestination;
+   float current=Abs(p.position.x-anchor.x)>1?0:p.position.x-anchor.x;
+   hostPace=MoveTowards(hostPace,Min(1.07f,Sqrt(5*Abs(offset-current))),Time.deltaTime*3);
+   float x=MoveTowards(current,offset,hostPace*Time.deltaTime);
+   float stride=Abs(current-x);
+   p.position=anchor+Vector3.right*x;
+   float face=stride>.002f?Sign(current-x)*78:Clamp((p.position.x-pos.x)*21,-36,36);
+   p.rotation=Quaternion.RotateTowards(p.rotation,Quaternion.Euler(0,face,0),Time.deltaTime*300);
+   bool replying=speak?Sin(clock*2.6f)>-.45f:routeLeg==2&&visitorActive&&Sin(clock*2.3f+guest)<-.12f;
+   host.Expression(clock+1.2f,replying);host.Pose(stride,false,replying,clock+1.2f);
+   if(!speak&&!replying&&stride<.001f&&hostTask!=0)host.Reach(Clamp01((hostClock-clock)/1.95f),hostTask==1?4:2);
   }
   Visitors();
   int a=0,b=0;
@@ -79,7 +128,7 @@ public partial class Town{
   eye.orthographicSize=Lerp(eye.orthographicSize,zoom,t);
   var rot=Quaternion.Euler(close?18:49,close?-18:0,0);
   eye.transform.rotation=Quaternion.Slerp(eye.transform.rotation,rot,t);
-  var focus=Workplace.origin+(close?new Vector3(0,.38f,2.65f):new Vector3(0,.02f,.18f));
+  var focus=Workplace.origin+(close?room.plan.Point(4)+new Vector3(0,.38f,-.07f):new Vector3(0,.02f,.18f));
   eye.transform.position=focus-eye.transform.forward*23;
  }
 }
@@ -96,10 +145,19 @@ public sealed partial class Citizen{
   }
  }
  public void Reach(float t,int action){
-  float w=Sin(PI*t);float bend=action==0?21:12;
+  float w=SmoothStep(0,1,Sin(PI*t));float bend=action switch{0=>21,4=>8,6=>-3,_=>12};
   spine.localRotation*=Quaternion.Euler(-bend*w,7*w,0);
   head.localRotation*=Quaternion.Euler(-12*w,0,0);
   for(int j=0;j<2;j++){
+   float side=j*2-1;
+   if(action>=4){
+    float beat=Sin(PI*t*6+PI*j);
+    float arm=action switch{4=>36+beat*3,5=>49+side*beat*13,_=>30};
+    float elbow=action switch{4=>49+beat*6,5=>j==0?45:32+beat*16,_=>68-52*Cos(PI*t*4)};
+    upper[j].localRotation=Quaternion.Slerp(upper[j].localRotation,Quaternion.Euler(arm,0,side*11),w);
+    lower[j].localRotation=Quaternion.Slerp(lower[j].localRotation,Quaternion.Euler(elbow,0,0),w);
+    continue;
+   }
    float weight=w*(j==0&&action!=0?.38f:1);
    upper[j].localRotation=Quaternion.Slerp(upper[j].localRotation,Quaternion.Euler(58+9*Sin(t*PI),0,(j*2-1)*9),weight);
    lower[j].localRotation=Quaternion.Slerp(lower[j].localRotation,Quaternion.Euler(31+10*Cos(t*PI*4),0,0),weight);

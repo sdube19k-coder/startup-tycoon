@@ -7,3 +7,7 @@
 - See [open issues](KNOWN_ISSUES.md) and [evidence](Reports/SimulationQA.md).
 Expansion adds concurrent briefs, branches, franchises, group transfers, acquisitions, ten industry dashboards, hiring, career assignments, tax filing, supplier choice, buyer contracts, personal assets and V4 comparison renders.
 Added 15 workplace scenes, Places and Enter controls, station-based business commands, staff availability, guest visits, seating, negotiated supply costs, saved venue identity and procedural animation adjustments.
+
+## Workplace layouts and routines
+
+Added 15 floor plans, station routing, themed equipment, guest browsing, staff tasks, sidewalk pauses, animated work actions and seated guest checks.

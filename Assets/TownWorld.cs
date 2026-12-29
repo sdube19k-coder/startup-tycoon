@@ -9,6 +9,8 @@ public partial class Town {
  float yaw;
  Citizen courier,commuter;
  float elapsed;
+ readonly float[] sidewalk=new float[2],streetSpeed=new float[2],pauseUntil=new float[2];
+ readonly int[] nextStop=new int[2];
  bool Talking=>panel>=0&&panel<10;
  Vector3 World(Vector2 v)=>new(v.x/70,0,-v.y/70);
  Light sun;
@@ -61,12 +63,23 @@ public partial class Town {
   }
  }
  void StreetWalker(Citizen actor,float speed,float start,float lane){
-  float x=Mathf.Repeat(elapsed*speed+start,33);
+  int i=speed>0?0:1;
+  float dt=panel<0?Time.deltaTime:0;
+  // Stop for a handoff or a window display, then ease back into a walk.
+  float remaining=(i==0?4:7)+nextStop[i]*11-sidewalk[i];
+  if(remaining<.02f){pauseUntil[i]=elapsed+(i==0?2.6f:4.1f);nextStop[i]++;remaining=11;}
+  bool stopped=elapsed<pauseUntil[i];
+  streetSpeed[i]=Mathf.MoveTowards(streetSpeed[i],stopped?0:Mathf.Min(Mathf.Abs(speed),Mathf.Sqrt(5*remaining)),dt*3);
+  float step=streetSpeed[i]*dt;
+  sidewalk[i]+=step;
+  float x=Mathf.Repeat(start+sidewalk[i]*Mathf.Sign(speed),33);
   actor.root.gameObject.SetActive(!Talking&&!s.Inside&&Mathf.Abs(s.x/70-x)<8);
   if(!actor.root.gameObject.activeSelf)return;
   actor.root.position=new(x,0,lane);
-  actor.root.rotation=Quaternion.Euler(0,speed>0?-90:90,0);
-  actor.Pose(panel<0?Mathf.Abs(speed)*Time.deltaTime:0,false,false,clock);
+  actor.root.rotation=Quaternion.RotateTowards(actor.root.rotation,Quaternion.Euler(0,stopped?180:speed>0?-90:90,0),dt*245);
+  actor.Pose(step,i==0,false,elapsed+i);
+  if(stopped&&i==0)actor.Place(Mathf.Clamp01((2.1f-pauseUntil[i]+elapsed)/1.6f));
+  actor.Expression(elapsed+i,false);
  }
 
  void LateUpdate(){

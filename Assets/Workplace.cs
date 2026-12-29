@@ -6,8 +6,7 @@ using static Model;
 public sealed partial class Workplace {
  public Transform root;
  public static Vector3 origin=new(110,0,0);
- public static Vector3 Point(int i)=>new((i%2==0?-1:1)*2.78f,0,i<2?1.58f:-1.52f);
- public static Vector3 Stand(int i)=>new((i%2==0?-1:1)*1.38f,0,i<2?1.58f:-1.52f);
+ public readonly FloorPlan plan;
  public Transform[] units=new Transform[8];
  const string oak="B96537",wood="693931",ivory="FFF0D2",gold="EAB04F",metal="27364A",glass="7ECBE5";
  string accent;
@@ -15,19 +14,21 @@ public sealed partial class Workplace {
  public int Kind=>kind;
  Transform shell;
  public Workplace(int k,string title){
-  kind=k;accent=new[]{"266386","247266","CB5936","255984","357689","DB792F","B64A6C","166F72","BB3830","455794","8C485F","166891","C86230","22437B","34784F","294979"}[k];
+  plan=new FloorPlan(k);kind=k;accent=new[]{"266386","247266","CB5936","255984","357689","DB792F","B64A6C","166F72","BB3830","455794","8C485F","166891","C86230","22437B","34784F","294979"}[k];
   root=Node(null,title,origin.x);shell=Node(root,"Architecture");
   BuildShell();
   for(int i=0;i<4;i++){
-   var t=Node(shell,"Station "+i);t.localPosition=Point(i);
-   t.localEulerAngles=new(0,(i%2==0?-1:1)*(k is 11 or 9 or 13 or 15 or 3?57:83),0);
+   var t=Node(shell,"Station "+i);t.localPosition=plan.Point(i);
+   t.localEulerAngles=new(0,plan.Heading(i),0);
    Equip(t,i);
   }
   FinishRoom();Batch(shell);
   var sign=Node(root,"Brand",0,2.68f,4.71f);
   var txt=sign.gameObject.AddComponent<TextMesh>();txt.text=title.ToUpperInvariant();txt.anchor=TextAnchor.MiddleCenter;txt.fontSize=72;txt.fontStyle=FontStyle.Bold;txt.characterSize=Min(.072f,.85f/title.Length);txt.color=Tint("FFF0BD");
   for(int i=0;i<8;i++){
-   var t=units[i]=Node(root,"Inventory",i<4?-2.56f:2.56f,1.04f,1.07f+.31f*(i%4));
+   var t=units[i]=Node(root,"Inventory");
+   int j=i/4;t.localRotation=Quaternion.Euler(0,plan.Heading(j),0);
+   t.localPosition=plan.Point(j)+t.localRotation*new Vector3((i%4-1.5f)*.33f,1.04f,-.32f);
    if(k==1)Cup(t,0,0,0,i<4?ivory:"FFC262");
    else if(k==6)B(t,0,.055f,0,.46f,.11f,.24f,i<4?"FED578":"EB6B89");
    else if(k==12||k==14||k==2||k==4||k==5||k==8)Crate(t,0,0,0,.26f);
@@ -56,7 +57,7 @@ public sealed partial class Workplace {
    float w=tile?1.3f:1.55f;
    float x=Clamp(j*w+(tile?0:(i%2)*.7f),-4.4f,4.4f);
    if(Abs(x)>4.28f)continue;
-   B(p,x,.009f,5.35f-i*.51f,w-.01f,.016f,.499f,tile?((j+i)%2==0?"C5CACD":"DADBD8"):new[]{"DD9B60","EBB677","DFA166","F3C889"}[(i*7+j+4)%4]);
+   B(p,x,.009f,5.35f-i*.51f,w-.01f,.016f,.499f,FloorColour(i,j));
   }
   B(p,0,1.94f,5.05f,8.92f,3.9f,.24f,accent);
   B(p,0,.54f,4.886f,8.85f,1.08f,.1f,wood);
@@ -65,6 +66,7 @@ public sealed partial class Workplace {
   B(p,0,2.7f,4.757f,3.82f,.84f,.065f,"182F46");
   for(int side=-1;side<=1;side+=2){
    float x=side*3.09f;
+   if(kind is 2 or 4 or 5 or 8 or 12){Shutter(p,x,side);}else{
    B(p,x,2.2f,4.77f,1.93f,2.34f,.14f,ivory);
    B(p,x,2.2f,4.68f,1.75f,2.18f,.04f,glass);
    for(int j=0;j<6;j++){
@@ -74,12 +76,13 @@ public sealed partial class Workplace {
    }
    B(p,x,2.24f,4.54f,.07f,2.16f,.09f,ivory);B(p,x,2.52f,4.54f,1.78f,.06f,.09f,ivory);
    for(int j=0;j<8;j++)B(p,x-.854f+j*.244f,3.235f,4.51f,.246f,.38f,.46f,j%2==0?accent:ivory).localEulerAngles=new(-21,0,0);
+   }
    B(p,side*4.18f,1.12f,0,.26f,2.24f,10.16f,accent);
    for(int j=-9;j<=9;j++)B(p,side*4.01f,.66f,j*.507f,.14f,1.32f,.486f,oak);
    B(p,side*4,1.34f,0,.24f,.09f,10.12f,gold);
    B(p,side*2.84f,.24f,-5.03f,3.29f,.48f,.25f,wood);
    B(p,side*2.84f,.5f,-5.03f,3.31f,.09f,.28f,gold);
-   Plant(p,side*3.24f,3.68f);Plant(p,side*3.38f,-3.77f);
+   if(kind==1||kind==10)Plant(p,side*3.24f,3.68f);Plant(p,side*3.38f,-3.77f);
    for(int j=-1;j<=1;j++){
     float z=j*3.25f;
     B(p,side*3.78f,2.33f,z,.5f,.07f,.08f,metal);
@@ -89,7 +92,7 @@ public sealed partial class Workplace {
   }
   B(p,0,.026f,-3.77f,2.91f,.018f,1.49f,accent);B(p,0,.039f,-3.77f,2.73f,.013f,1.31f,gold);B(p,0,.048f,-3.77f,2.66f,.011f,1.24f,accent);
   for(int j=0;j<3;j++)B(p,0,.048f,-5.12f-j*.26f,2.38f,.085f,.21f,ivory);
-  var desk=Node(p,"Welcome counter",0,0,2.72f);Counter(desk,2.56f);
+  var desk=Node(p,"Welcome counter");desk.localPosition=plan.Point(4);Counter(desk,2.56f);
   Screen(desk,-.61f);Cup(desk,.81f,1.04f,0,accent);
  }
  void Counter(Transform p,float width=2.02f){

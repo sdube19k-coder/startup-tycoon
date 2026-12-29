@@ -23,3 +23,7 @@ The shared clock calls settlement and operating routines. Resources/Economy.json
 ## Workplace execution
 
 Town routes street navigation through VenueWalk. Placement is independent of player save coordinates. Entering stores the venue ID and the selection. A fresh visit restores the room at its entrance. Two inactive room models can remain cached. Workplace and Furnishings batch static objects. VenueScene reuses actors, applies distance-driven gait, hand and sitting poses, and transitions to the counter camera. VenueEconomy calls the same business commands as the management panels. A temporary customer override is cleared after each operation. It is never serialized.
+
+## Workplace layouts and routines
+
+FloorPlan owns station positions, directions and walking clearance. Workplace creates fixtures from it. VenueWalk and VenueScene use the same paths. A visitor approaching a counter never posts a sale on arrival. AtStation resolves the economic action.

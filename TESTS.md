@@ -34,3 +34,7 @@ Build/Quarter/FirstShift.mp4 decoded to 380 frames at 24 fps. The Windows archiv
 
 Current expansion coverage and limits are in [Expansion QA](Reports/ExpansionQA.md). Hardware remains untested.
 See [interior QA](Reports/InteriorsQA.md) for the funded café player run, the fourteen-day customer fixture and the new office, depot, banking and save checks. The original Windows shift, square crossing and owned shop regressions passed again.
+
+## Workplace layouts and routines
+
+SimulationTests checks all 75 approaches and 375 ordered station pairs. VenueTests checks a seated customer and sale. See [capture instructions](Reports/InteriorsQA.md).

@@ -14,7 +14,7 @@ public partial class Town{
   yield return new WaitForSeconds(.89f);yield return new WaitForEndOfFrame();Capture("Venue1");
   foreach(int action in new[]{0,1,2,4}){
    if(action==2){end=clock+10;while(routeLeg!=2&&clock<end)yield return null;}
-   if(action==4){yield return new WaitForSeconds(3);yield return new WaitForEndOfFrame();Capture("Dining");}
+   if(action==4){end=clock+7;while(sit<.99f&&clock<end)yield return null;if(sit<.99f)throw new System.Exception("Guest failed to sit");yield return new WaitForEndOfFrame();Capture("Dining");}
    ApproachDesk(action);end=clock+7;
    while(confirm!=action&&clock<end)yield return null;
    if(confirm!=action)throw new System.Exception("Station "+action+" blocked");

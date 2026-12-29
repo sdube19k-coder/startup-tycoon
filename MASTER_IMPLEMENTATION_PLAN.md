@@ -16,3 +16,7 @@ Track partial work at each gate. Keep the existing cast and retain historical te
 Current checkpoint covers the core clock, records, markets and selected industry paths through Windows QA. See IMPLEMENTATION_PROGRESS.md for build evidence and TASKS.md for the remaining gates.
 Expansion checkpoint extends phases 2–4. Phase 5 remains partial. Phase 6 has Windows and editor evidence but no authorized device. See Reports/ExpansionQA.md.
 Workplaces extend phase 5. Preserve room commands as adapters to RunState. Real-device behavior and character parity remain open.
+
+## Workplace layouts and routines
+
+Fifteen station layouts and guest routes are live. Remaining city work includes multi-person queues, individual schedules across locations, distinct buildings, animation review and on-device performance tests.

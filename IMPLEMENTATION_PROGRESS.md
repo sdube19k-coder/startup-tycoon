@@ -14,3 +14,7 @@ The repository started clean. Baseline tag simulation-core-6c24565. Editor scena
 ## Workplace checkpoint
 
 The city baseline is tagged world-baseline-5d9a217. New rooms, shift schedules, contact history, gestures and transactions are wired into the existing player. Original gameplay regression and the 15-room capture passed. Windows and Android pre-build tests produced identical economic outputs over 32 checkpoints excluding execution time. Latest details are in Reports/InteriorsQA.md. Hardware scenario J and Blender approval remain open. Additional release work is tracked in TASKS.md.
+
+## Workplace layouts and routines
+
+From eeebb0f, Windows and Android packages rebuilt. See [workplace evidence](Reports/InteriorsQA.md). Reference approval and phone testing remain open.
