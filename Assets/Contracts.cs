@@ -12,7 +12,8 @@ public partial class Town{
    if(GUI.Button(new Rect(49,y,622,111),"",GUIStyle.none)){Go(new[]{0,s.route?6:9,9,7,8}[i]);return;}
   }
   Txt(s.activity!=0?"Resume "+roles[s.activity-28]+" at its employer":"Jobs take 3–4 hours. A leased shop still owes "+Money(s.Costs)+" per day, even when closed.",68,897,584,111,24);
-  if(Button("Back",1060,false))Open(10);
+  if(Tap("Career record",55,1042,298))Visit(62);
+  if(Tap("Back",365,1042,298))Open(10);
  }
  void Contract(int id){
   if(s.activity!=0&&s.activity!=id){note="Finish your current contract first";Open(24);return;}

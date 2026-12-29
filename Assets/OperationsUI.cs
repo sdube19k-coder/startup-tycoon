@@ -9,6 +9,8 @@ public partial class Town {
   info=s.Operation(a,i);s.Save();Chime(false);
  }
  void Operations(){
+  if(panel>=62){CareerPanel();return;}
+  if(panel==61){TradePanel();return;}
   if(panel>=58){NetworkPanel();return;}
   var m=s.sim;if(account>=m.funds.Length)account=-1;
   string cash=Money(s.cash);
@@ -105,7 +107,8 @@ public partial class Town {
    if(journalPage+1<pages&&Tap("Older",365,826,290))journalPage++;
    if(Button("Liquidate oldest lot at half cost",930,false))Command(17);
   }
-  if(panel!=57&&!(panel==52&&s.late>0))Txt(info!=""?info:m.alert!=""?m.alert:"Daily overhead "+Money(s.DailyCost)+"    •    "+s.News,60,909,600,112,23,"FFDC61");
+  if(panel==50){if(Tap("Personal life",55,913,297))Visit(64);Txt(info,365,907,293,107,21,"FFDC61");}
+  else if(panel!=57&&!(panel==52&&s.late>0))Txt(info!=""?info:m.alert!=""?m.alert:"Daily overhead "+Money(s.DailyCost)+"    •    "+s.News,60,909,600,112,23,"FFDC61");
   if(Button("Back",1070,false))Visit(panel==50?10:panel==57?52:50);
  }
 }

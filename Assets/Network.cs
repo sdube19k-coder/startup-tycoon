@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 [Serializable] public class Outlet {
  public int id,region,reputation=40,markup=7,manager,visits,sold,missed,opened,lastOrder,stockCost;
- public bool franchise,auto;
+ public bool closed,franchise,auto;
  public int[] shelf=new int[5],cost=new int[5],expires=new int[5];
- public int Fixed=>6+region*3+(manager>0?14:0);
+ public int Fixed=>closed?0:6+region*3+(manager>0?14:0);
 }
 [Serializable] public class Interaction {
  public int day,customer,unit,amount;
@@ -60,7 +60,7 @@ public partial class RunState {
  public int NetworkCosts(){int n=0;foreach(var o in outlets)n+=o.Fixed;return n;}
  public string Direct(int idx,int cmd){
   if(Inside||idx<0||idx>=outlets.Count)return "Choose a branch";
-  var o=outlets[idx];int u=o.id;
+  var o=outlets[idx];if(o.closed)return "Closed";int u=o.id;
   switch(cmd){
    case 0:
     if(o.manager>0||cash<50)return "Check staffing and funds";
@@ -96,7 +96,7 @@ public partial class RunState {
  }
  void Service(Outlet o){
   int u=o.id,key=u*300+Hour*7;o.lastOrder=Now;
-  if(Roll(key,100)>Math.Clamp(35+o.reputation/2+sim.mood/2+o.manager-6*outlets.FindAll(x=>x.region==o.region&&x!=o).Count,5,96))return;
+  if(Roll(key,100)>Math.Clamp(35+o.reputation/2+sim.mood/2+o.manager-6*outlets.FindAll(x=>!x.closed&&x.region==o.region&&x!=o).Count,5,96))return;
   int id=Roll(key+1,5);var p=sim.people[id];int i=Roll(key+2,3)==0?p.likes:Roll(key+3,5);
   int price=Index(Cost[i])+o.markup+o.region;
   o.visits++;
@@ -110,12 +110,13 @@ public partial class RunState {
   Contact(id,price,u,Products[i]);
  }
  void NetworkHour(){
-  foreach(var o in outlets)if(o.manager>0&&Hour>=9&&Hour<17&&sim.funds[o.id]>=o.Fixed&&o.lastOrder<Now){
+  foreach(var o in outlets)if(!o.closed&&o.manager>0&&Hour>=9&&Hour<17&&sim.funds[o.id]>=o.Fixed&&o.lastOrder<Now){
    if(o.auto)Replenish(o);Service(o);
   }
  }
  void NetworkClose(){
   foreach(var o in outlets){
+   if(o.closed)continue;
    for(int i=0;i<5;i++)if(o.shelf[i]>0&&day>=o.expires[i]){
     int v=o.shelf[i]*o.cost[i];o.shelf[i]=0;Post(o.id,"Expired "+Products[i],0,goods:-v,cost:v);
    }

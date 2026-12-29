@@ -16,8 +16,8 @@ public partial class RunState{
   dates=new int[7];revenues=new int[7];profits=new int[7];clients=new int[7];
  }
  public int CustomerCount{get{int c=0;foreach(int n in orders)if(n>0)c++;return c;}}
- public int Rate(int i,int when)=>sim.market[i]+(Working(2)?1:3);
- public int ExitPrice(int i)=>sim.market[i]-1+(follow[8+i%2]>=day?2:0);
+ public int Rate(int i,int when)=>Math.Max(2,sim.market[i]+(Working(2)?1:3)+(supplier==1?-4:supplier==2?3:0));
+ public int ExitPrice(int i)=>sim.market[i]-1+Quality(i)+(follow[8+i%2]>=day?2:0);
  public int TimeNeeded(int i)=>project==i?sim.estimate:Math.Max(1,i+2+Roll(200+i,3)-(tools?1:0)-sim.skill[5]/10);
  public int Offer(int i)=>Index(Quotes[i])+sim.mood+orders[5+i]*3+(follow[i+5]>=day?5:0);
  public int DevCost=>(tools?10:14)+OutputPenalty*2;
@@ -53,13 +53,13 @@ public partial class RunState{
    case 3:return Develop();
    case 4:
     if(!desk||i>2||m.transit[i]!=0||lots[i]>=12||m.available[i]<=0)break;
-    int buy=Rate(i,day)+(Working(2)?1:3);if(cash<buy)break;
+    int buy=Rate(i,day)+Freight;if(cash<buy)break;
     Post(3,"Freight and "+AssetsList[i],-buy,goods:buy);
-    m.available[i]--;basis[i]+=buy;m.transit[i]=1;m.dueAt[i]=Now+120;Advance(30);return "Shipment due in about 2h";
+    m.available[i]--;basis[i]+=buy;m.transit[i]=1;m.dueAt[i]=Now+TransitTime;grade[i]+=supplier==1?-2:supplier==2?3:0;Advance(30);return "Transit "+TransitTime/60+"h from order";
    case 5:
     if(!desk||i>2||lots[i]==0||m.transit[i]!=0)break;
     StartLedger();division="Trading";
-    int cost=basis[i]/lots[i],sale=ExitPrice(i);basis[i]-=cost;lots[i]--;
+    int cost=basis[i]/lots[i],sale=ExitPrice(i);grade[i]-=Quality(i);basis[i]-=cost;lots[i]--;
     Post(3,"Wholesale "+AssetsList[i],sale,goods:-cost,earn:sale,cost:cost);
     Contact(8+i%2,sale);trades++;m.skill[7]++;Advance(60);return "Net "+(sale-cost)+" before storage";
    case 6:

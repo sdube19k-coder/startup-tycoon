@@ -72,7 +72,7 @@ public partial class RunState {
    e.present=Roll(500+k,100)<Math.Min(99,65+e.morale/3+e.stamina/7);
    if(!e.present)e.absences++;e.owed=e.present?e.wage:0;e.leave=false;e.output=0;
   }
-  NetworkClose();
+  ExpireDeals();NetworkClose();
   if(day%30==0){
    for(int u=1;u<sim.funds.Length;u++){
     int dep=Math.Min(m.plant[u],Math.Max(1,m.plant[u]/12));
@@ -83,16 +83,23 @@ public partial class RunState {
   }
   if(invested>0&&day>=matures){int gain=invested*m.depositRate/100;redemption=invested+gain;Post(0,"Deposit maturity",redemption,goods:-invested,earn:gain);returns+=gain;invested=matures=0;}
   if(debt>0&&day>=due&&late<3){late++;debt+=5;m.interest+=5;Post(0,"Overdue interest",0,owed:5,cost:5);}
-  int personal=Index(rules.living);Post(0,"Food and housing",-personal,cost:personal);
-  m.health=Math.Clamp(m.health+(m.hunger>85?-3:1),1,100);m.stress=Math.Max(0,m.stress-18);m.energy=Math.Min(100,52+m.health/2);m.hunger=12;
+  int personal=HomeCost;Post(0,"Food and housing",-personal,cost:personal);
+  m.health=Math.Clamp(m.health+(m.hunger>85?-3:1),1,100);m.stress=Math.Max(0,m.stress-18-(furnished?8:0));m.energy=Math.Min(100,52+m.health/2+fitness/3+(furnished?10:0));m.hunger=12;
   Competition();LogDay();closing=cash;day++;
   if(day>7&&!week){week=true;won=Effort>=10&&VentureProfit>=40;}
   if(week&&!won&&Effort>=10&&VentureProfit>=40)recovered=true;
   m.minute=rules.dayStart;Deliver();Economy(true);
   served=missed=0;openedDay=0;StartLedger();
  }
- string Finish(string title,int pay,int minutes,int skill){
+ string Finish(string title,int pay,int minutes,int skill,int errors=0){
   StartLedger();lastActivity=title;
+  int job=Array.IndexOf(Careers,title);
+  if(job>=0){
+   ratings[job]=Math.Max(0,100-errors*20-OutputPenalty*5);
+   pay+=Rank(job)*6;
+   experience[job]+=ratings[job]>=70?1:0;
+   trust[job]=Math.Clamp(trust[job]+(ratings[job]>=70?4:-3),0,100);
+  }
   if(pay!=0){pay+=Math.Min(20,sim.skill[skill]/3);activityPay+=pay;Post(0,title,pay,earn:pay);}
   sim.skill[skill]++;sim.stress=Math.Min(100,sim.stress+minutes/30);
   if(Own){phase=0;x=698;y=670;}

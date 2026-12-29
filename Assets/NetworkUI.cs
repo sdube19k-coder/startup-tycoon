@@ -11,7 +11,7 @@ public partial class Town {
    for(int i=0;i<s.outlets.Count;i++){
     var o=s.outlets[i];int y=256+51*i;
     Row(i,y,51,s.AccountName(o.id),Money(m.funds[o.id]),""+o.sold,Money(m.net[o.id]),o.reputation+"%");
-    if(GUI.Button(new Rect(50,y,610,51),"",GUIStyle.none)){branch=i;Visit(59);return;}
+    if(GUI.Button(new Rect(50,y,610,51),"",GUIStyle.none)){branch=i;confirmClosure=false;Visit(59);return;}
    }
    if(Tap(RunState.Regions[region],55,722,298))region=(region+1)%3;
    if(Tap(franchise?"Franchise 10%":"Independent",365,722,298))franchise=!franchise;
@@ -20,6 +20,7 @@ public partial class Town {
   }else if(panel==59){
    if(branch>=s.outlets.Count){Visit(58);return;}
    var o=s.outlets[branch];int id=o.id;
+   if(o.closed){Sheet(s.AccountName(id),"Closed • lifetime net "+Money(m.net[id]));if(Button("Back",1065))Visit(58);return;}
    Sheet(s.AccountName(id),s.TimeLabel+"   /   Cash "+Money(m.funds[id])+"   /   Daily "+Money(o.Fixed));
    Row(-1,202,53,"Item","Shelf","Cost","Ask","Expiry");
    for(int i=0;i<5;i++)Row(i,256+51*i,51,RunState.Products[i],""+o.shelf[i],Money(o.cost[i]),Money(s.Index(RunState.Cost[i])+o.markup+o.region),o.shelf[i]>0?"D"+o.expires[i]:"—");
@@ -52,6 +53,12 @@ public partial class Town {
    if(Tap("Back",55,1065,298))Visit(44);
   }
   Txt(info,60,913,600,128,23,"FFDC61");
-  if(panel!=60&&Button("Back",1065,false))Visit(panel==59?58:50);
+  if(panel==59){
+   if(Tap(confirmClosure?"Confirm closure":"Close branch",55,1065,298)){
+    if(confirmClosure)Managed(s.WindDown(branch));
+    else{confirmClosure=true;info="Permanent closure. Recover half of stock and equipment book value.";}
+   }
+   if(Tap("Back",365,1065,298))Visit(58);
+  }else if(panel!=60&&Button("Back",1065,false))Visit(50);
  }
 }

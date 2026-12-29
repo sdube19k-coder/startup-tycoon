@@ -50,12 +50,12 @@ public partial class Town {
     int y=282+i*175;
     Row(i,y,68,AssetsList[i],Money(s.Rate(i,s.day)),Money(s.ExitPrice(i)),s.lots[i]+" + "+s.sim.transit[i],Money(s.basis[i]));
     if(s.desk){
-     if(Tap("Buy + freight "+Money(s.Working(2)?1:3),54,y+73,291)){Execute(4,i);return;}
+     if(Tap("Buy + freight "+Money(s.Freight),54,y+73,291)){Execute(4,i);return;}
      if(Tap("Sell 1   /   1 hour",360,y+73,301,true)){Execute(5,i);return;}
     }
    }
    if(!s.desk){if(Button("Open desk   $50",814))Execute(1);}
-   else if(Button("Wait for tomorrow’s prices",814,false))Execute(6);
+   else {if(Tap("Next day",55,814,290))Execute(6);if(Tap("Buyer orders",360,814,300))Visit(61);}
   }else if(panel==43){
    Sheet("Growth","Customers "+s.CustomerCount+"    /    Sales include all businesses");
    Row(-1,212,58,"Day","Buyers","Revenue","Profit");
@@ -87,7 +87,7 @@ public partial class Town {
    if(Tap("Sell 1 of "+s.sim.fundUnits,360,796,303))Execute(13);
   }
   if(panel!=40&&panel!=43){
-   string hint=panel==44?"A warm reply may improve the next offer.":panel==45?"Fund prices can fall. Tools cut block costs by $4.":panel==42?"2h transit. Storage costs $1 per lot per night.":"Late delivery costs $10 per day. QA may require retests.";
+   string hint=panel==44?"A warm reply may improve the next offer.":panel==45?"Fund prices can fall. Tools cut block costs by $4.":panel==42?Dealers[s.supplier]+" • "+s.TransitTime/60+"h transit. Storage $1 per lot per night.":"Late delivery costs $10 per day. QA may require retests.";
    Txt(info==""?hint:info,62,929,596,108,23,"FFDB52");
   }
   if(Button("Back",1074,false))Visit(panel==40?10:panel==44?43:40);

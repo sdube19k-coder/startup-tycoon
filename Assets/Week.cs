@@ -138,12 +138,12 @@ public partial class RunState {
   if(a==10&&leased){if(sim.minute>=ShopHour||Forecast==0)return "Closed today • rest at home";phase=5;x=360;y=905;return "Arrange your display";}
   if(a==11)return Employ(0);
   if(a==13){match=!match;return "Offer updated";}
-  if(a==14&&route){route=false;deliveries++;return Finish("Courier run",40+Math.Min(15,deliveries*5),180,1);}
+  if(a==14&&route){route=false;deliveries++;return Finish("Courier run",40+Math.Min(15,deliveries*5),vehicle?120:180,1);}
   if(a==15&&staff>0&&leased){Advance(180);return "Three hours delegated";}
   if(a==17&&staff==1){var e=Worker(0);Post(1,"Final wages",-e.owed,cost:e.owed);sim.team.Remove(e);staff=0;return "Returned to manual service";}
   if(a>=30&&a<=32&&activity==a&&jobCount==3){
    int pay=new[]{60,65,75}[a-30]-Math.Min(30,jobErrors*5);
-   activity=jobCount=jobErrors=0;return Finish(new[]{"Barista","Bank audit","Property agent"}[a-30],pay,240,new[]{8,2,0}[a-30]);
+   int errors=jobErrors;activity=jobCount=jobErrors=0;return Finish(new[]{"Barista","Bank audit","Property agent"}[a-30],pay,240,new[]{8,2,0}[a-30],errors);
   }
   return "Check funds and stock";
  }

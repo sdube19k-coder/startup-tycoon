@@ -53,6 +53,13 @@ public static class SimulationTests {
   for(int i=0;i<29;i++)bank.Rest();
   Check(bank.invested==100,"early redemption");bank.Rest();
   Check(bank.invested==0&&bank.returns==bank.sim.depositRate,"term settlement");Audit(bank);
+  var jobs=New(201,2000);Shift(jobs);jobs.route=true;jobs.Apply(14);
+  for(int i=30;i<=32;i++){jobs.activity=i;jobs.jobCount=3;jobs.Apply(i);jobs.Rest();}
+  for(int i=0;i<5;i++)Check(jobs.experience[i]==1,"job "+i);
+  jobs.Personal(2);jobs.Personal(3);jobs.Personal(4);jobs.Personal(5);Check(jobs.apartment&&jobs.furnished&&!jobs.vehicle,"assets");Audit(jobs);
+  var supplier=New(202,1500);supplier.Venture(1);supplier.Tender(0,0);supplier.Tender(0,1);
+  for(int i=0;i<2;i++){supplier.Venture(4);supplier.Advance(420);}
+  supplier.Tender(0,2);supplier.Tender(0,3);Check(supplier.lots[0]==0&&supplier.deal[0]==0&&supplier.trades==2,"tender");Audit(supplier);
   var studio=New(417,4000);studio.Venture(0);
   for(int j=0;j<3;j++){studio.SelectBrief(j);studio.Venture(3);studio.sim.priceOffer=studio.sim.clientBudget;studio.Venture(3);}
   Check(studio.backlog.Count==2,"parallel agreements");
@@ -69,6 +76,7 @@ public static class SimulationTests {
   var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".json");RunState.testPath=path;
   try{
    group.Save();var loaded=RunState.Load();Check(loaded.outlets.Count==3&&loaded.history.Count==group.history.Count,"branch restore");Audit(loaded);
+   loaded.WindDown(1);Audit(loaded);Check(loaded.outlets[1].closed&&loaded.sim.plant[5]==0,"closure");
    Debug.Log("Network, CRM, consolidated statements and 90 day portfolio restore passed");
    var s=New(43,500);s.Apply(5);s.Apply(6);s.Apply(11);s.lastUtc=DateTime.UtcNow.Ticks;s.Save();
    long now=s.lastUtc+TimeSpan.FromHours(5).Ticks;s.Offline(now);s.Save();

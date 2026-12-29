@@ -51,7 +51,7 @@ public partial class RunState {
     m.run=1;Advance(180);return "POS live • two more shoppers";
    case 16:
     if(!leased||!desk||lots[0]<1||m.transit[0]!=0||Held+2>rules.capacity)break;
-    int cost=basis[0]/lots[0];basis[0]-=cost;lots[0]--;
+    int cost=basis[0]/lots[0];grade[0]-=Quality(0);basis[0]-=cost;lots[0]--;
     Record(3,"Transfer stock",0,goods:-cost,capital:-cost);
     Record(1,"Receive stock",0,goods:cost,capital:cost);
     for(int j=0;j<2;j++)m.lots.Add(new BatchLot{sku=4,price=(cost+j)/2,count=1,expires=day+90});
