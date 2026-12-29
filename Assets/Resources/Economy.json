@@ -1,5 +1,5 @@
 {
-  "dayStart": 420,
+  "allowance": 500, "personalTax": 5, "propertyTax": 3, "dayStart": 420,
   "dayEnd": 1320,
   "shopStart": 540,
   "shopEnd": 1200,
@@ -19,3 +19,4 @@
     180
   ]
 }
+

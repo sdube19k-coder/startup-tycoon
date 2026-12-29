@@ -86,7 +86,7 @@ public partial class RunState {
   if(day%p.interval!=0&&p.satisfaction<25&&Roll(k+519,3)==0)return "Skipped";
   if(rack[i]==0)return "Empty";
   if(Ask(i)>Limit(k))return "Too high";
-  if(k*3>p.patience+staff*10+sim.skill[0]/4)return "Left";
+  if(k*3>p.patience+staff*10+(Worker(0)?.communication??0)+sim.skill[0]/4)return "Left";
   var r=sim.rival;
   int edge=(Ask(i)-Bid(i))*p.sensitivity+r.reputation+Roll(350+k,6)+r.ad/2-rep-level*2-p.loyalty-p.satisfaction/12-sim.skill[6]/12;
   return r.stock>0&&Bid(i)<=Limit(k)&&edge>10?"Rival":"Ready";
@@ -131,7 +131,7 @@ public partial class RunState {
   if(a==8&&leased&&level<3&&cash>=priceUp){level++;Post(1,"Display bays",-priceUp,plant:priceUp);Advance(60);return "Display upgraded";}
   if(a==9){
    if(debt>0){if(cash<debt)return "Need $"+debt;Post(0,"Loan repaid",-debt,owed:-debt);debt=due=late=sim.principal=sim.interest=0;sim.skill[2]++;return "Loan closed";}
-   if(Credit<20)return "Low credit • work to recover";
+   if(Credit<20||protection>=day)return "Low credit • work to recover";
    sim.principal=rules.loan;sim.interest=sim.rate;debt=sim.principal+sim.interest;due=day+7;
    Post(0,"Credit draw",sim.principal,owed:debt,cost:sim.interest);return "Loan approved";
   }

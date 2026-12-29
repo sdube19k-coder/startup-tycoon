@@ -66,6 +66,7 @@ public partial class RunState {
     if(o.manager>0||cash<50)return "Check staffing and funds";
     Post(u,"Manager search",-35,cost:35);o.manager=2+Roll(441+u,6);Advance(60);return "Manager hired • $14 per day";
    case 1:
+    if(protection>=day)return "Orders suspended";
     if(o.manager==0)return "Hire a manager first";
     o.auto=!o.auto;return o.auto?"Automatic orders enabled":"Manual orders";
    case 2:o.markup=o.markup>=13?2:o.markup+1;return "Markup updated";

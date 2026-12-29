@@ -66,7 +66,7 @@ public partial class RunState {
   for(int k=m.team.Count-1;k>=0;k--){
    var e=m.team[k];int salary=e.owed;
    if(salary>0)Post(e.role+1,"Payroll "+e.name,-salary,cost:salary);
-   e.days++;e.morale=Math.Clamp(e.morale+(cash<0?-22:e.leave?9:e.wage<Expected(e.role)?-7:2),0,100);
+   e.lifetimeOutput+=e.output;e.days++;e.morale=Math.Clamp(e.morale+(cash<0?-22:e.leave?9:e.wage<Expected(e.role)?-7+e.loyalty/2:2),0,100);
    e.stamina=Math.Clamp(e.stamina+(e.leave?30:e.output>4?-8:5),0,100);
    if(e.morale<15){m.team.RemoveAt(k);if(e.role==0)staff=0;m.alert=e.name+" resigned";continue;}
    e.present=Roll(500+k,100)<Math.Min(99,65+e.morale/3+e.stamina/7);
@@ -81,6 +81,7 @@ public partial class RunState {
     if(tax>0){Post(u,"Profit tax",-tax,cost:tax);m.tax+=tax;}
    }
   }
+  Administration();
   if(invested>0&&day>=matures){int gain=invested*m.depositRate/100;redemption=invested+gain;Post(0,"Deposit maturity",redemption,goods:-invested,earn:gain);returns+=gain;invested=matures=0;}
   if(debt>0&&day>=due&&late<3){late++;debt+=5;m.interest+=5;Post(0,"Overdue interest",0,owed:5,cost:5);}
   int personal=HomeCost;Post(0,"Food and housing",-personal,cost:personal);

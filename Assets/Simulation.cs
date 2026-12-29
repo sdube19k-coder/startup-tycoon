@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 [Serializable] public class Rules {
+ public int allowance=500,personalTax=5,propertyTax=3;
  public int dayStart=420,dayEnd=1320,shopStart=540,shopEnd=1200,offlineHours=8,realMinutesPerHour=60;
  public int living=3,taxPct=10,capacity=60,marketingCost=12,loan=100,lease=200;
  public int[] shelfLife={3,4,7,90,180};
@@ -19,7 +20,7 @@ using System.Collections.Generic;
  public int cash=245,stock=22,book=220,staff=1,markup=7,reputation=5,ad,sales,revenue,cost,branches=1,previous;
 }
 [Serializable] public class Employee {
- public string name;public int role,skill,wage,morale=75,stamina=100,days,output,absences,start=540,owed;
+ public int id,communication,loyalty,promotions,lifetimeOutput;public string name;public int role,skill,wage,morale=75,stamina=100,days,output,absences,start=540,owed;
  public bool present=true,leave;
 }
 [Serializable] public class BatchLot {
@@ -52,7 +53,7 @@ public partial class RunState{
  public string Calendar=>new[]{"Mon","Tue","Wed","Thu","Fri","Sat","Sun"}[(day-1)%7]+" "+TimeLabel+"   /   Month "+((day-1)/30+1);
  public int Roll(int key,int range)=>new Random(unchecked(seed*7411+day*31013+key*1777)).Next(range);
  public int Index(int x)=>Math.Max(1,(x*sim.priceIndex+500)/1000);
- public int Credit=>Math.Max(0,Math.Min(100,55+sim.skill[2]+rep*2-late*15+(cash<0?-20:0)));
+ public int Credit=>Math.Max(0,Math.Min(100,55-10*defaults-5*delinquent+sim.skill[2]+rep*2-late*15+(cash<0?-20:0)));
  public int NetWorth=>cash+Sum(sim.book)+Sum(sim.plant)+Sum(sim.ar)-Sum(sim.owed);
  static int Sum(int[] a){int n=0;foreach(int x in a)n+=x;return n;}
  public void Bootstrap(){
@@ -104,7 +105,7 @@ public partial class RunState{
   return a;
  }
  public bool Balanced(){
-  if(sim==null||cash!=Sum(sim.funds)||debt!=sim.owed[0]||stock!=Sum(reserve)+Sum(rack))return false;
+  if(sim==null||cash!=Sum(sim.funds)||debt+levy!=sim.owed[0]||line!=sim.owed[1]||stock!=Sum(reserve)+Sum(rack))return false;
   if(sim.funds.Length!=4+outlets.Count)return false;
   foreach(var o in outlets){int v=0;for(int j=0;j<5;j++){if(o.shelf[j]<0)return false;v+=o.shelf[j]*o.cost[j];}if(v!=sim.book[o.id])return false;}
   for(int i=0;i<sim.funds.Length;i++)if(sim.funds[i]+sim.book[i]+sim.plant[i]+sim.ar[i]!=sim.owed[i]+sim.equity[i]||sim.book[i]<0||sim.ar[i]<0)return false;

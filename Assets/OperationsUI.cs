@@ -9,6 +9,7 @@ public partial class Town {
   info=s.Operation(a,i);s.Save();Chime(false);
  }
  void Operations(){
+  if(panel>=65){Office();return;}
   if(panel>=62){CareerPanel();return;}
   if(panel==61){TradePanel();return;}
   if(panel>=58){NetworkPanel();return;}
@@ -37,13 +38,13 @@ public partial class Town {
    }
    var e=s.Worker(teamRole);
    Txt(firms[teamRole+1]+"    /    "+(e==null?"Recruit for $35":e.name+"   •   Skill "+e.skill+"   •   "+(s.Working(teamRole)?"On duty":"Off duty")),55,529,610,68);
-   if(e==null){if(Button("Hire   /   "+Money(s.Expected(teamRole))+" per day",640))Command(6,teamRole);}
+   if(e==null){if(Button("Hire   /   "+Money(s.Expected(teamRole))+" per day",640))Command(6,teamRole);if(Button("Recruit candidates",744,false))Visit(65);}
    else{
     if(Tap("Train $15",55,616,295))Command(7,teamRole);
     if(Tap("Bonus $8",362,616,295))Command(8,teamRole);
     if(Tap("Shift "+(e.start/60)+"–"+(e.start/60+8),55,713,295))Command(9,teamRole);
     if(Tap("Give leave",362,713,295))Command(10,teamRole);
-    if(Button("End employment • pay "+Money(e.owed),811,false))Command(11,teamRole);
+    if(Button("Review & promotion",811,false))Visit(65);
    }
   }else if(panel==52){
    Sheet("Finance","Net worth "+Money(s.NetWorth)+"   /   Credit "+s.Credit+"/100");
@@ -107,7 +108,7 @@ public partial class Town {
    if(journalPage+1<pages&&Tap("Older",365,826,290))journalPage++;
    if(Button("Liquidate oldest lot at half cost",930,false))Command(17);
   }
-  if(panel==50){if(Tap("Personal life",55,913,297))Visit(64);Txt(info,365,907,293,107,21,"FFDC61");}
+  if(panel==50){if(Tap("Personal life",55,913,297))Visit(64);if(Tap("Credit & tax",365,913,297))Visit(66);}
   else if(panel!=57&&!(panel==52&&s.late>0))Txt(info!=""?info:m.alert!=""?m.alert:"Daily overhead "+Money(s.DailyCost)+"    •    "+s.News,60,909,600,112,23,"FFDC61");
   if(Button("Back",1070,false))Visit(panel==50?10:panel==57?52:50);
  }

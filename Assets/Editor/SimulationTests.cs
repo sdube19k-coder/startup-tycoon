@@ -53,6 +53,13 @@ public static class SimulationTests {
   for(int i=0;i<29;i++)bank.Rest();
   Check(bank.invested==100,"early redemption");bank.Rest();
   Check(bank.invested==0&&bank.returns==bank.sim.depositRate,"term settlement");Audit(bank);
+  var credit=New(310,2500);credit.Apply(5);credit.FinanceAction(0);Check(credit.line==25,"secured advance");
+  credit.Personal(2);credit.Recruit(0,0,0);credit.Recruit(0,1,1);credit.wageOffer=30;credit.Recruit(0,4,1);
+  Check(credit.staff==1&&credit.Worker(0).name!=null,"interview hire");
+  for(int d=0;d<8;d++)credit.Rest();
+  Check(credit.line==0&&credit.paidLine==1,"scheduled payment");credit.Recruit(0,5,0);Check(credit.Worker(0).promotions==1,"promotion");
+  for(int d=0;d<22;d++)credit.Rest();
+  Check(credit.levy==3,"property tax");credit.FinanceAction(2);Check(credit.levy==0&&credit.lastFiled>0,"filing");Audit(credit);
   var jobs=New(201,2000);Shift(jobs);jobs.route=true;jobs.Apply(14);
   for(int i=30;i<=32;i++){jobs.activity=i;jobs.jobCount=3;jobs.Apply(i);jobs.Rest();}
   for(int i=0;i<5;i++)Check(jobs.experience[i]==1,"job "+i);

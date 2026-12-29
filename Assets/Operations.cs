@@ -14,7 +14,7 @@ public partial class RunState {
     if(cash<10)break;
     Post(0,"Training",-10,cost:10);m.skill[i]+=2;Advance(90);return "Skill improved";
    case 4:
-    if(!leased)break;
+    if(!leased||protection>=day)break;
     m.autoBuy=!m.autoBuy;return m.autoBuy?"Restock at one remaining":"Manual restock";
    case 5:
     if(!OrderCase(1,true))break;Advance(15);return "Case due in about three hours";
