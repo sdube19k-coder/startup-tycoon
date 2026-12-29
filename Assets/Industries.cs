@@ -1,7 +1,7 @@
 using System;
 public partial class RunState {
- public static string[] Industries={"Retail","Café","Logistics","Property","Factory","Builder","Fashion","Fitness","Garage","Tech","Hotel"};
- public static int[] Setup={0,230,320,760,450,390,255,380,340,480,720},Running={0,9,8,6,12,8,7,10,8,14,16},QuotesLocal={0,16,38,18,23,180,29,32,55,40,35};
+ public static string[] Industries={"Retail","Café","Logistics","Property","Factory","Builder","Fashion","Fitness","Garage","Tech","Hotel","HQ"};
+ public static int[] Setup={0,230,320,760,450,390,255,380,340,480,720},Running={0,9,8,6,12,8,7,10,8,14,16,12},QuotesLocal={0,16,38,18,23,180,29,32,55,40,35,0};
  public static string[] Measures={"","Ingredients|Prepared|Tables free|Hygiene","Fuel|Parcels|Distance|Van health","Units|Occupied|Rent days|Condition","Metal|Widgets|Batch size|Machine","Cement|Build %|Days left|Safety","Basics|Seasonal|Trend|Appeal","Members|Visits|Renewals|Equipment","Parts|Repair %|Quote|Tools","Features|Defects|Subscribers|Uptime","Clean|Occupied|Dirty|Rating"};
  public static string[] Actions={"","Buy 4 portions $20|Cook two|Seat a guest|Sanitize $5","Fuel +6 $12|Load route|Deliver route|Service $14","Buy unit $240|List for rent $5|Collect rent|Renovate $18","Source metal $24|Run batch|Sell batch|Maintain $10","Buy cement $22|Bid project|Build 25%|Inspect $8","Buy basics $28|Buy seasonal $40|Sell outfit|Run show $12","Advertise $10|Lead class|Renew member|Repair $15","Buy parts $24|Diagnose|Repair 50%|Return vehicle","Develop $16|Fix bugs $6|Launch update|Scale servers $12","Clean room $4|Take booking|Check out|Improve room $12"};
  public int Site(int kind)=>outlets.FindIndex(o=>o.kind==kind&&!o.closed);

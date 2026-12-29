@@ -4,13 +4,14 @@ Four deterministic markets, $900 per starting wallet, one shop, a clerk, automat
 
 | Seed | Matching net | Independent net | Matching units | Independent units |
 |---|---:|---:|---:|---:|
-| 7 | −$2,105 | $5,852 | 2,219 | 1,672 |
-| 73 | −$1,921 | $11,324 | 2,219 | 2,038 |
-| 741 | −$1,867 | $8,428 | 2,257 | 1,848 |
-| 1019 | −$1,894 | $11,578 | 2,333 | 2,167 |
+| 7 | −$2,210 | $5,852 | 2,253 | 1,672 |
+| 73 | −$1,994 | $11,324 | 2,245 | 2,038 |
+| 741 | −$1,845 | $8,428 | 2,263 | 1,848 |
+| 1019 | −$2,000 | $11,578 | 2,331 | 2,167 |
 
-The shop sells more units with matching in every run and loses money every year. At seed 7, matching sells 547 extra units but gives up $7,957 in net earnings. Less aggressive pricing covers payroll and waste despite fewer sales. Repeated shifts keep the matching wallet positive. Final cash alone hides the loss.
+The shop sells more units with matching in every run and loses money every year. At seed 7, matching sells 581 extra units but gives up $8,062 in net earnings. Less aggressive pricing covers payroll and waste despite fewer sales. Repeated shifts keep the matching wallet positive. Final cash alone hides the loss.
 
 [Windows checkpoints](Reports/windows.csv) include stock losses, cumulative rival sales and the price index in thousandths. [First stress run](Reports/initial-stress.csv) predates revised restocking and rival behavior. The parameters need broader calibration. Test intermediate margins, other starting capital, zero labor income, adverse markets and long-running mixed portfolios before tuning a default.
 
 Economy.json sets a 60-unit warehouse, shelf lives of 3, 4, 7, 90 and 180 days, $3 base living costs, 10% profit tax and $12 base campaign cost. These are fictional gameplay assumptions.
+

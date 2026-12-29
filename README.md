@@ -6,6 +6,20 @@ Start with $100 in Market Quarter. Earn a wage at SuperMart, then decide how muc
 |---|---|---|
 | ![Market Quarter](docs/simulation/Plaza.png) | ![Accounts](docs/simulation/Operations52.png) | ![Journal](docs/simulation/Operations57.png) |
 
+## Expansion build
+
+| Branch management | Wholesale offers | Café operations |
+|---|---|---|
+| ![Riverside](docs/simulation/Operations59.png) | ![Wholesale](docs/simulation/Operations61.png) | ![Café](docs/simulation/Operations68.png) |
+
+- Phone → Operations → Branches opens three regions. Choose a franchise for additional reputation and a 10% royalty rounded up. A manager needs local operating cash.
+- Business → Other industries opens ten sector workflows. Group office becomes useful after two sites are active. New sites share the journal and daily clock.
+- Studio rows switch between concurrent briefs. CRM customer rows open a transaction history and contact controls. Trading → Buyer orders shows prices, suppliers and deadlines.
+- Operations → Workforce includes interviews and promotion reviews. Credit & tax handles instalments and personal filing. Personal life includes housing, recreation and transportation.
+- Find work → Career record opens four additional assignments.
+
+See [expansion tests](Reports/ExpansionQA.md), [remaining work](KNOWN_ISSUES.md), [Sushil review](P0/V4/Sushil-review.png) and [Shyamlal review](P0/V4/Shyamlal-review.png). These Blender candidates have not replaced the Unity cast.
+
 ## Play the simulation build
 
 Extract Build/Sim/StartupTycoon-Windows.zip and run Startup Tycoon.exe beside its data folder. Build/Sim/StartupTycoon.apk is the separate Android test package. Binaries and the Walkthrough.mp4 capture are local build outputs.
@@ -104,4 +118,5 @@ Use the actual Unity executable path on your machine. Android uses `com.townstud
 | Artwork | [Source boards](SourceArt), [asset notes](ASSETS.md), [Blender V3 models and scripts](P0/V3) |
 
 The Blender models are review assets. The Unity game still uses the runtime character rigs. Blender scripts contain local E-drive paths that need changing on another machine. [Design brief](GDD.md), [earlier audit](Market-Quarter-Audit.html), TASKS.md and TESTS.md describe design goals and earlier milestones, not current acceptance results.
+
 

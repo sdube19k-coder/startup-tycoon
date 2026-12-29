@@ -9,3 +9,7 @@ Software recognizes revenue against an invoice. Collection exchanges receivables
 At 22:00 the simulation charges occupancy, hosting, storage, payroll and living expenses as applicable. Every 30 days it depreciates equipment and charges tax on positive period results. Loans create liabilities. Deposits move money into investments. Neither principal counts as revenue.
 
 The four accounts share liquidity through capital transfers. Each posting must satisfy cash + inventory and investments + equipment + receivables = liabilities + equity. Negative liquidity is allowed when bills fall due. Company insolvency proceedings and independent credit limits remain open.
+
+## Expanded accounting
+
+Each new site appends an account. HQ remittances post paired capital entries. Franchise royalties are operating costs. Site closures recover half of remaining stock and fixed asset book value and record the write-down. Industry supplies are immediately expensed. Orders, deliveries, collections and project billing use a single clock. The secured line charges interest every seven days with $25 instalments. Monthly personal taxes apply above the configured $500 allowance. The property levy is $3 per owned apartment per month.

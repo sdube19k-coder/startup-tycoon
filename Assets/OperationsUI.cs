@@ -9,6 +9,7 @@ public partial class Town {
   info=s.Operation(a,i);s.Save();Chime(false);
  }
  void Operations(){
+  if(panel==69){Board();return;}
   if(panel>=67){IndustryPanel();return;}
   if(panel>=65){Office();return;}
   if(panel>=62){CareerPanel();return;}

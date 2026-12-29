@@ -1,6 +1,6 @@
 # Requirement register
 
-The baseline column records the provisional audit at 72281f7. Use the current column for scope. Source names refer to Assets/*.cs unless a document is named. Tests refer to [the QA report](Reports/SimulationQA.md). A related test on a partial row covers only the listed system. Treat any behavior outside its assertions as unverified. Missing rows identify the nearest extension point. No device results are inferred from builds.
+The baseline column records the provisional audit at 72281f7. Use the current column for scope. Source names refer to Assets/*.cs unless a document is named. Tests refer to [the QA report](Reports/SimulationQA.md). [Expansion evidence](Reports/ExpansionQA.md) covers the newer tests. A related test on a partial row covers only the listed system. Treat any behavior outside its assertions as unverified. Missing rows identify the nearest extension point. No device results are inferred from builds.
 
 
 ## 1. Primary objective
@@ -198,139 +198,139 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 7.1 | The software company must be a major playable business, not a basic contract completion button. | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.2 | Generate potential clients from: | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.3 | Referrals | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.4 | Cold outreach | Missing | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.5 | Networking | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.6 | Advertising | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.7 | Online marketplaces | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.8 | Existing customers | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.9 | Business partnerships | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.10 | In-game tenders | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.11 | Clients should have different budgets, industries, requirements, urgency and expectations. | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.12 | Implement the complete workflow: | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.13 | Lead → Qualified Lead → Discovery Meeting → Proposal → Negotiation → Contract → Development → Testing → Delivery → Payment → Maintenance. | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.14 | Allow clients to accept, reject or negotiate proposals. | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.15 | Support projects such as: | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.16 | Websites | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.17 | Mobile applications | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.18 | E-commerce platforms | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.19 | CRM systems | Implemented but unverified | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.20 | ERP systems | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.21 | Custom software | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.22 | AI solutions | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.23 | Blockchain applications | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.24 | Cloud infrastructure | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.25 | Cybersecurity services | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.26 | Maintenance contracts | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.27 | Each project should have different resource requirements, technical complexity, development duration and profitability. | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.28 | Calculate estimated effort based on: | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.29 | Project complexity | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.30 | Number of features | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.31 | Employee skill levels | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.32 | Technology expertise | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.33 | Team size | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.34 | Testing requirements | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.35 | Technical debt | Missing | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.36 | Existing reusable components | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.37 | Do not use fixed project prices and durations for every client. | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.38 | Implement: | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.39 | Requirement gathering | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.40 | Project planning | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.41 | Task assignment | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.42 | Development | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.43 | Code review | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.44 | Quality assurance | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.45 | Bug fixing | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.46 | Client demonstrations | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.47 | Deployment | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.48 | Post-delivery support | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.49 | Poor project planning should create delays, additional costs and dissatisfied clients. | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.50 | Support: | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.51 | Fixed-price contracts | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.52 | Hourly contracts | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.53 | Milestone payments | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.54 | Advance payments | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.55 | Recurring maintenance contracts | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.56 | Change requests | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.57 | Late-delivery penalties | Missing | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.58 | Delayed client payments | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.59 | Contract cancellation | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.60 | A project can be profitable on paper while creating a cash-flow shortage because payment has not yet been received. | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.61 | After sufficient progression, allow players to develop their own SaaS products. | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.62 | Include: | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.63 | Development investment | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.64 | Subscription plans | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.65 | Customer acquisition cost | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.66 | Monthly recurring revenue | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.67 | Customer churn | Missing | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.68 | Hosting expenses | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.69 | Support expenses | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.70 | Product updates | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.71 | Marketing | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.72 | Scaling costs | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
-| 7.73 | Software products should require continuous maintenance and should not generate guaranteed passive income. | Partially implemented | Partially implemented | Ventures + Portfolio | C | One active project |
+| 7.1 | The software company must be a major playable business, not a basic contract completion button. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.2 | Generate potential clients from: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.3 | Referrals | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.4 | Cold outreach | Missing | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.5 | Networking | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.6 | Advertising | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.7 | Online marketplaces | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.8 | Existing customers | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.9 | Business partnerships | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.10 | In-game tenders | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.11 | Clients should have different budgets, industries, requirements, urgency and expectations. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.12 | Implement the complete workflow: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.13 | Lead → Qualified Lead → Discovery Meeting → Proposal → Negotiation → Contract → Development → Testing → Delivery → Payment → Maintenance. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.14 | Allow clients to accept, reject or negotiate proposals. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.15 | Support projects such as: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.16 | Websites | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.17 | Mobile applications | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.18 | E-commerce platforms | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.19 | CRM systems | Implemented but unverified | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.20 | ERP systems | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.21 | Custom software | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.22 | AI solutions | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.23 | Blockchain applications | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.24 | Cloud infrastructure | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.25 | Cybersecurity services | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.26 | Maintenance contracts | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.27 | Each project should have different resource requirements, technical complexity, development duration and profitability. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.28 | Calculate estimated effort based on: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.29 | Project complexity | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.30 | Number of features | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.31 | Employee skill levels | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.32 | Technology expertise | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.33 | Team size | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.34 | Testing requirements | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.35 | Technical debt | Missing | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.36 | Existing reusable components | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.37 | Do not use fixed project prices and durations for every client. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.38 | Implement: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.39 | Requirement gathering | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.40 | Project planning | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.41 | Task assignment | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.42 | Development | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.43 | Code review | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.44 | Quality assurance | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.45 | Bug fixing | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.46 | Client demonstrations | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.47 | Deployment | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.48 | Post-delivery support | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.49 | Poor project planning should create delays, additional costs and dissatisfied clients. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.50 | Support: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.51 | Fixed-price contracts | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.52 | Hourly contracts | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.53 | Milestone payments | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.54 | Advance payments | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.55 | Recurring maintenance contracts | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.56 | Change requests | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.57 | Late-delivery penalties | Missing | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.58 | Delayed client payments | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.59 | Contract cancellation | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.60 | A project can be profitable on paper while creating a cash-flow shortage because payment has not yet been received. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.61 | After sufficient progression, allow players to develop their own SaaS products. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.62 | Include: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.63 | Development investment | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.64 | Subscription plans | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.65 | Customer acquisition cost | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.66 | Monthly recurring revenue | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.67 | Customer churn | Missing | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.68 | Hosting expenses | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.69 | Support expenses | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.70 | Product updates | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.71 | Marketing | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.72 | Scaling costs | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.73 | Software products should require continuous maintenance and should not generate guaranteed passive income. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
 
 ## 8. Implement trading and wholesale businesses
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 8.1 | Expand the existing commodity trading system. | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.2 | Include: | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.3 | Wholesale buying and selling | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.4 | Multiple suppliers | Partially implemented | Missing | Ventures | None | Single spot market |
-| 8.5 | Buyer contracts | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.6 | Commodity price fluctuations | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.7 | Transportation costs | Missing | Partially implemented | Ventures | D | Single spot market |
-| 8.8 | Storage costs | Missing | Partially implemented | Ventures | D | Single spot market |
-| 8.9 | Delivery delays | Missing | Partially implemented | Ventures | D | Single spot market |
-| 8.10 | Quality grades | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.11 | Supply shortages | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.12 | Market demand | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.13 | Negotiation | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.14 | Profit margins | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.15 | Inventory risk | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.16 | Prices should respond to economic conditions, supply, demand and market events. | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.17 | Players should be able to lose money through poor purchasing decisions, excessive inventory or adverse price movements. | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.18 | Provide historical price charts, market news and risk indicators. | Partially implemented | Partially implemented | Ventures | D | Single spot market |
-| 8.19 | Do not make market price movements completely predictable or guarantee profitable trades. | Partially implemented | Partially implemented | Ventures | D | Single spot market |
+| 8.1 | Expand the existing commodity trading system. | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.2 | Include: | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.3 | Wholesale buying and selling | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.4 | Multiple suppliers | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.5 | Buyer contracts | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.6 | Commodity price fluctuations | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.7 | Transportation costs | Missing | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.8 | Storage costs | Missing | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.9 | Delivery delays | Missing | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.10 | Quality grades | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.11 | Supply shortages | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.12 | Market demand | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.13 | Negotiation | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.14 | Profit margins | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.15 | Inventory risk | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.16 | Prices should respond to economic conditions, supply, demand and market events. | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.17 | Players should be able to lose money through poor purchasing decisions, excessive inventory or adverse price movements. | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.18 | Provide historical price charts, market news and risk indicators. | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.19 | Do not make market price movements completely predictable or guarantee profitable trades. | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
 
 ## 9. Implement advanced CRM
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 9.1 | Create a shared CRM platform available to all player-owned businesses. | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.2 | Every customer and company must have a persistent record. | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.3 | Store: | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.4 | Customer ID | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.5 | Name | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.6 | Company | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.7 | Contact details | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.8 | Industry | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.9 | Budget | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.10 | Preferences | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.11 | Relationship score | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.12 | Purchase history | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.13 | Communication history | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.14 | Active opportunities | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.15 | Previous contracts | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.16 | Outstanding payments | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.17 | Complaints | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.18 | Follow-up schedules | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.19 | Implement: | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.20 | Lead management | Missing | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.21 | Customer segmentation | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.22 | Sales pipeline | Missing | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.23 | Follow-up reminders | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.24 | Conversion tracking | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.25 | Customer retention | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.26 | Repeat purchases | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.27 | Referral tracking | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.28 | Customer lifetime value | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.29 | Sales forecasting | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.30 | CRM actions should have meaningful outcomes based on customer relationships, communication quality, pricing and service history. | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
-| 9.31 | A follow-up must not automatically guarantee a sale. | Partially implemented | Partially implemented | Ventures + Portfolio | C | Limited contacts and history |
+| 9.1 | Create a shared CRM platform available to all player-owned businesses. | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.2 | Every customer and company must have a persistent record. | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.3 | Store: | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.4 | Customer ID | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.5 | Name | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.6 | Company | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.7 | Contact details | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.8 | Industry | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.9 | Budget | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.10 | Preferences | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.11 | Relationship score | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.12 | Purchase history | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.13 | Communication history | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.14 | Active opportunities | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.15 | Previous contracts | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.16 | Outstanding payments | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.17 | Complaints | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.18 | Follow-up schedules | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.19 | Implement: | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.20 | Lead management | Missing | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.21 | Customer segmentation | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.22 | Sales pipeline | Missing | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.23 | Follow-up reminders | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.24 | Conversion tracking | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.25 | Customer retention | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.26 | Repeat purchases | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.27 | Referral tracking | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.28 | Customer lifetime value | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.29 | Sales forecasting | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.30 | CRM actions should have meaningful outcomes based on customer relationships, communication quality, pricing and service history. | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.31 | A follow-up must not automatically guarantee a sale. | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 
 ## 10. Marketing and customer acquisition
 
@@ -366,47 +366,47 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 11.1 | Employees must be independent simulated characters. | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.2 | Each employee should have: | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.3 | Name and identity | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.4 | Job role | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.5 | Experience | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.6 | Technical skills | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.7 | Communication skills | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.8 | Productivity | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.9 | Salary expectations | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.10 | Loyalty | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.11 | Morale | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.12 | Energy | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.13 | Attendance | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.14 | Performance history | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.15 | Implement: | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.16 | Recruitment | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.17 | Job advertisements | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.18 | Candidate interviews | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.19 | Salary negotiation | Missing | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.20 | Hiring | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.21 | Training | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.22 | Promotions | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.23 | Bonuses | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.24 | Performance reviews | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.25 | Shift scheduling | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.26 | Leave management | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.27 | Resignation | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.28 | Employee termination | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.29 | Replacement hiring | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.30 | Employees should have different skills and personalities. | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.31 | Underpaid or overworked employees may become dissatisfied, perform poorly or resign. | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.32 | Experienced employees should improve business performance but cost more. | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.33 | Retail: | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.34 | Cashiers, salespeople, stock managers, supervisors and store managers. | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.35 | Software: | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.36 | Frontend developers, backend developers, mobile developers, AI engineers, designers, QA engineers, DevOps engineers, sales executives and project managers. | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.37 | Trading: | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.38 | Purchasing agents, warehouse workers, logistics managers, sales representatives and accountants. | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.39 | Management: | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.40 | HR managers, finance managers, operations managers and executives. | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
-| 11.41 | Managers should allow the player to delegate operations and manage multiple companies. | Partially implemented | Partially implemented | Operations + SimulationClock | HR | One position per firm |
+| 11.1 | Employees must be independent simulated characters. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.2 | Each employee should have: | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.3 | Name and identity | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.4 | Job role | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.5 | Experience | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.6 | Technical skills | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.7 | Communication skills | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.8 | Productivity | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.9 | Salary expectations | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.10 | Loyalty | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.11 | Morale | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.12 | Energy | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.13 | Attendance | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.14 | Performance history | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.15 | Implement: | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.16 | Recruitment | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.17 | Job advertisements | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.18 | Candidate interviews | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.19 | Salary negotiation | Missing | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.20 | Hiring | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.21 | Training | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.22 | Promotions | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.23 | Bonuses | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.24 | Performance reviews | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.25 | Shift scheduling | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.26 | Leave management | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.27 | Resignation | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.28 | Employee termination | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.29 | Replacement hiring | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.30 | Employees should have different skills and personalities. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.31 | Underpaid or overworked employees may become dissatisfied, perform poorly or resign. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.32 | Experienced employees should improve business performance but cost more. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.33 | Retail: | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.34 | Cashiers, salespeople, stock managers, supervisors and store managers. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.35 | Software: | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.36 | Frontend developers, backend developers, mobile developers, AI engineers, designers, QA engineers, DevOps engineers, sales executives and project managers. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.37 | Trading: | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.38 | Purchasing agents, warehouse workers, logistics managers, sales representatives and accountants. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.39 | Management: | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.40 | HR managers, finance managers, operations managers and executives. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.41 | Managers should allow the player to delegate operations and manage multiple companies. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
 
 ## 12. Implement genuine business competition
 
@@ -488,142 +488,142 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 14.1 | Expand the banking system. | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.2 | Include: | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.3 | Personal bank accounts | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.4 | Business bank accounts | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.5 | Savings | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.6 | Fixed deposits | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.7 | Business loans | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.8 | Personal loans | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.9 | Credit facilities | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.10 | Loan interest | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.11 | Repayment schedules | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.12 | Creditworthiness | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.13 | Collateral | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.14 | Late-payment consequences | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.15 | Debt restructuring | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.16 | Loan eligibility should depend on income, existing debt, repayment history and business financial health. | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.17 | Replace guaranteed unrealistic investment returns with a configurable financial market simulation. | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.18 | Support appropriate investment categories such as deposits, bonds, shares and funds. | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.19 | Riskier investments may gain or lose value. Deposits and contractual instruments should follow their defined simulated terms. | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
-| 14.20 | All financial mechanics use fictional in-game currency, not real-money financial services. | Partially implemented | Partially implemented | Ventures + Week | F / Bank | Limited instruments |
+| 14.1 | Expand the banking system. | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.2 | Include: | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.3 | Personal bank accounts | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.4 | Business bank accounts | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.5 | Savings | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.6 | Fixed deposits | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.7 | Business loans | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.8 | Personal loans | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.9 | Credit facilities | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.10 | Loan interest | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.11 | Repayment schedules | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.12 | Creditworthiness | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.13 | Collateral | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.14 | Late-payment consequences | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.15 | Debt restructuring | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.16 | Loan eligibility should depend on income, existing debt, repayment history and business financial health. | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.17 | Replace guaranteed unrealistic investment returns with a configurable financial market simulation. | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.18 | Support appropriate investment categories such as deposits, bonds, shares and funds. | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.19 | Riskier investments may gain or lose value. Deposits and contractual instruments should follow their defined simulated terms. | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
+| 14.20 | All financial mechanics use fictional in-game currency, not real-money financial services. | Partially implemented | Partially implemented | Administration + Ventures | Credit / Bank | No individual bonds or shares |
 
 ## 15. Taxation and business administration
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 15.1 | Implement a fictional, configurable taxation system. | Missing | Partially implemented | SimulationClock | I | Flat tax only |
-| 15.2 | Include: | Missing | Partially implemented | SimulationClock | I | Flat tax only |
-| 15.3 | Business registration | Missing | Partially implemented | SimulationClock | I | Flat tax only |
-| 15.4 | Business licenses | Missing | Partially implemented | SimulationClock | I | Flat tax only |
-| 15.5 | Sales taxes where applicable | Missing | Partially implemented | SimulationClock | I | Flat tax only |
-| 15.6 | Corporate income tax | Missing | Partially implemented | SimulationClock | I | Flat tax only |
-| 15.7 | Personal income tax | Missing | Partially implemented | SimulationClock | I | Flat tax only |
-| 15.8 | Property taxes | Missing | Partially implemented | SimulationClock | I | Flat tax only |
-| 15.9 | Filing deadlines | Missing | Partially implemented | SimulationClock | I | Flat tax only |
-| 15.10 | Late-payment penalties | Missing | Partially implemented | SimulationClock | I | Flat tax only |
-| 15.11 | Tax calculations must use appropriate accounting data. | Missing | Partially implemented | SimulationClock | I | Flat tax only |
-| 15.12 | Avoid implementing an unnecessarily complicated real-world legal system. Preserve realism without making gameplay frustrating. | Missing | Partially implemented | SimulationClock | I | Flat tax only |
+| 15.1 | Implement a fictional, configurable taxation system. | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
+| 15.2 | Include: | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
+| 15.3 | Business registration | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
+| 15.4 | Business licenses | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
+| 15.5 | Sales taxes where applicable | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
+| 15.6 | Corporate income tax | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
+| 15.7 | Personal income tax | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
+| 15.8 | Property taxes | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
+| 15.9 | Filing deadlines | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
+| 15.10 | Late-payment penalties | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
+| 15.11 | Tax calculations must use appropriate accounting data. | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
+| 15.12 | Avoid implementing an unnecessarily complicated real-world legal system. Preserve realism without making gameplay frustrating. | Missing | Partially implemented | Administration + SimulationClock | Credit | Personal, property and profit taxes only |
 
 ## 16. Business failure and recovery
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 16.1 | The player must be able to make bad decisions and experience meaningful consequences. | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.2 | Implement: | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.3 | Negative cash flow | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.4 | Excess inventory | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.5 | Unpaid invoices | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.6 | Employee resignation | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.7 | Loan defaults | Missing | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.8 | Declining reputation | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.9 | Loss of customers | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.10 | Business closure | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.11 | Bankruptcy | Missing | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.12 | Debt restructuring | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.13 | Asset liquidation | Missing | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.14 | Recovery opportunities | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.15 | Bankruptcy should not automatically end the entire game. | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.16 | Allow players to recover through employment, freelancing, restructuring, selling assets or starting a smaller business. | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
-| 16.17 | Provide warnings before major financial problems become irreversible. | Partially implemented | Partially implemented | Operations + Week | F | No legal bankruptcy |
+| 16.1 | The player must be able to make bad decisions and experience meaningful consequences. | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.2 | Implement: | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.3 | Negative cash flow | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.4 | Excess inventory | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.5 | Unpaid invoices | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.6 | Employee resignation | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.7 | Loan defaults | Missing | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.8 | Declining reputation | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.9 | Loss of customers | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.10 | Business closure | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.11 | Bankruptcy | Missing | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.12 | Debt restructuring | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.13 | Asset liquidation | Missing | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.14 | Recovery opportunities | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.15 | Bankruptcy should not automatically end the entire game. | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.16 | Allow players to recover through employment, freelancing, restructuring, selling assets or starting a smaller business. | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.17 | Provide warnings before major financial problems become irreversible. | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
 
 ## 17. Business expansion and corporate ownership
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 17.1 | Allow players to own multiple businesses simultaneously. | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.2 | Every business must have independent: | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.3 | Financial accounts | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.4 | Employees | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.5 | Inventory or project resources | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.6 | Customers | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.7 | Operating expenses | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.8 | Management | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.9 | Reputation | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.10 | Location | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.11 | Performance reports | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.12 | Support progression through: | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.13 | Single shop | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.14 | Multiple branches | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.15 | Independent companies | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.16 | Regional expansion | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.17 | Franchise operations | Missing | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.18 | Company acquisitions | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.19 | Subsidiaries | Missing | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.20 | Holding company | Missing | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.21 | Corporate headquarters | Missing | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.22 | Implement consolidated financial reporting without double-counting intercompany transfers. | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.23 | Allow businesses to trade with one another. | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.24 | For example, the player's software company may develop an inventory management system for the player's retail chain, while the trading company supplies inventory. | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
-| 17.25 | Internal transactions should use consistent accounting and must not create unlimited money. | Partially implemented | Partially implemented | Simulation + Operations | E | Fixed three companies |
+| 17.1 | Allow players to own multiple businesses simultaneously. | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.2 | Every business must have independent: | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.3 | Financial accounts | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.4 | Employees | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.5 | Inventory or project resources | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.6 | Customers | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.7 | Operating expenses | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.8 | Management | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.9 | Reputation | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.10 | Location | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.11 | Performance reports | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.12 | Support progression through: | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.13 | Single shop | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.14 | Multiple branches | Partially implemented | Implemented and verified | Group + Network | Group / Branch | Limited to site accounts |
+| 17.15 | Independent companies | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.16 | Regional expansion | Partially implemented | Implemented and verified | Group + Network | Group / Branch | Limited to site accounts |
+| 17.17 | Franchise operations | Missing | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.18 | Company acquisitions | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.19 | Subsidiaries | Missing | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.20 | Holding company | Missing | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.21 | Corporate headquarters | Missing | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.22 | Implement consolidated financial reporting without double-counting intercompany transfers. | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.23 | Allow businesses to trade with one another. | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.24 | For example, the player's software company may develop an inventory management system for the player's retail chain, while the trading company supplies inventory. | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
+| 17.25 | Internal transactions should use consistent accounting and must not create unlimited money. | Partially implemented | Partially implemented | Group + Network | Group / Branch | Limited to site accounts |
 
 ## 18. Additional industries
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 18.1 | Design the architecture to support additional industries without rewriting the entire economic engine. | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.2 | Introduce additional industries in controlled phases: | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.3 | Restaurants and cafés | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.4 | Logistics and transportation | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.5 | Real estate | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.6 | Manufacturing | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.7 | Construction | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.8 | Fashion retail | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.9 | Fitness centers | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.10 | Automobile services | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.11 | Technology products | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.12 | Hospitality | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.13 | Each industry must have distinct operating mechanics. | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.14 | A restaurant should manage ingredients, food preparation, tables and hygiene. A logistics company should manage vehicles, routes, deliveries and fuel. | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.15 | Do not create ten superficial businesses that behave identically. | Missing | Missing | No owner module | None | Needs extensible ownership |
-| 18.16 | Complete retail, software and trading as deep, fully interconnected systems before expanding the remaining industries. | Missing | Missing | No owner module | None | Needs extensible ownership |
+| 18.1 | Design the architecture to support additional industries without rewriting the entire economic engine. | Missing | Partially implemented | Industries + IndustryUI | Industry | Manual operation per sector |
+| 18.2 | Introduce additional industries in controlled phases: | Missing | Partially implemented | Industries + IndustryUI | Industry | Manual operation per sector |
+| 18.3 | Restaurants and cafés | Missing | Partially implemented | Industries + IndustryUI | Industry 1 | Manual operation per sector |
+| 18.4 | Logistics and transportation | Missing | Partially implemented | Industries + IndustryUI | Industry 2 | Manual operation per sector |
+| 18.5 | Real estate | Missing | Partially implemented | Industries + IndustryUI | Industry 3 | Manual operation per sector |
+| 18.6 | Manufacturing | Missing | Partially implemented | Industries + IndustryUI | Industry 4 | Manual operation per sector |
+| 18.7 | Construction | Missing | Partially implemented | Industries + IndustryUI | Industry 5 | Manual operation per sector |
+| 18.8 | Fashion retail | Missing | Partially implemented | Industries + IndustryUI | Industry 6 | Manual operation per sector |
+| 18.9 | Fitness centers | Missing | Partially implemented | Industries + IndustryUI | Industry 7 | Manual operation per sector |
+| 18.10 | Automobile services | Missing | Partially implemented | Industries + IndustryUI | Industry 8 | Manual operation per sector |
+| 18.11 | Technology products | Missing | Partially implemented | Industries + IndustryUI | Industry 9 | Manual operation per sector |
+| 18.12 | Hospitality | Missing | Partially implemented | Industries + IndustryUI | Industry 10 | Manual operation per sector |
+| 18.13 | Each industry must have distinct operating mechanics. | Missing | Partially implemented | Industries + IndustryUI | Industry | Manual operation per sector |
+| 18.14 | A restaurant should manage ingredients, food preparation, tables and hygiene. A logistics company should manage vehicles, routes, deliveries and fuel. | Missing | Partially implemented | Industries + IndustryUI | Industry | Manual operation per sector |
+| 18.15 | Do not create ten superficial businesses that behave identically. | Missing | Partially implemented | Industries + IndustryUI | Industry | Manual operation per sector |
+| 18.16 | Complete retail, software and trading as deep, fully interconnected systems before expanding the remaining industries. | Missing | Partially implemented | Industries + IndustryUI | Industry | Expanded before all core depth was complete |
 
 ## 19. Employment and career progression
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 19.1 | Preserve the existing employment activities and expand them into meaningful career paths. | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.2 | Support: | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.3 | Supermarket employment | Implemented and verified | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.4 | Delivery and courier work | Implemented and verified | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.5 | Café employment | Implemented and verified | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.6 | Banking employment | Implemented and verified | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.7 | Property agency work | Implemented and verified | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.8 | Software development | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.9 | Freelancing | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.10 | Sales | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.11 | Management | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.12 | Each job should have: | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.13 | Skill requirements | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.14 | Working hours | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.15 | Salary | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.16 | Tasks | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.17 | Performance evaluation | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.18 | Experience rewards | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.19 | Promotion opportunities | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.20 | Players should acquire knowledge and experience that directly improve their future business operations. | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
-| 19.21 | A player who has worked in retail should have advantages in inventory and store management. A player with software experience should be better at project estimation and development. | Partially implemented | Partially implemented | Contracts + Week | A | Other jobs need retest |
+| 19.1 | Preserve the existing employment activities and expand them into meaningful career paths. | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.2 | Support: | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.3 | Supermarket employment | Implemented and verified | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.4 | Delivery and courier work | Implemented and verified | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.5 | Café employment | Implemented and verified | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.6 | Banking employment | Implemented and verified | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.7 | Property agency work | Implemented and verified | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.8 | Software development | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.9 | Freelancing | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.10 | Sales | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.11 | Management | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.12 | Each job should have: | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.13 | Skill requirements | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.14 | Working hours | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.15 | Salary | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.16 | Tasks | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.17 | Performance evaluation | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.18 | Experience rewards | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.19 | Promotion opportunities | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.20 | Players should acquire knowledge and experience that directly improve their future business operations. | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.21 | A player who has worked in retail should have advantages in inventory and store management. A player with software experience should be better at project estimation and development. | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
 
 ## 20. Player skills and progression
 
@@ -655,25 +655,25 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 21.1 | The player must have a life outside business. | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.2 | Implement: | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.3 | Hunger | Missing | Partially implemented | SimulationClock | I | Limited needs |
-| 21.4 | Energy | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.5 | Health | Missing | Partially implemented | SimulationClock | I | Limited needs |
-| 21.6 | Sleep | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.7 | Stress | Missing | Partially implemented | SimulationClock | I | Limited needs |
-| 21.8 | Fitness | Missing | Partially implemented | SimulationClock | I | Limited needs |
-| 21.9 | Personal relationships | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.10 | Personal expenses | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.11 | Clothing | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.12 | Housing | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.13 | Transportation | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.14 | Recreation | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.15 | Poor sleep and excessive work should reduce productivity. | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.16 | Good health, rest and training should improve performance. | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.17 | Allow players to rent or purchase apartments, furnish homes, purchase vehicles and improve their lifestyle. | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.18 | Personal expenses must affect personal finances, not automatically become business expenses. | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
-| 21.19 | Keep life simulation balanced so it supports entrepreneurship rather than becoming repetitive maintenance. | Partially implemented | Partially implemented | SimulationClock | I | Limited needs |
+| 21.1 | The player must have a life outside business. | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.2 | Implement: | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.3 | Hunger | Missing | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.4 | Energy | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.5 | Health | Missing | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.6 | Sleep | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.7 | Stress | Missing | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.8 | Fitness | Missing | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.9 | Personal relationships | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.10 | Personal expenses | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.11 | Clothing | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.12 | Housing | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.13 | Transportation | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.14 | Recreation | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.15 | Poor sleep and excessive work should reduce productivity. | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.16 | Good health, rest and training should improve performance. | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.17 | Allow players to rent or purchase apartments, furnish homes, purchase vehicles and improve their lifestyle. | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.18 | Personal expenses must affect personal finances, not automatically become business expenses. | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.19 | Keep life simulation balanced so it supports entrepreneurship rather than becoming repetitive maintenance. | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
 
 ## 22. NPC simulation and relationships
 
@@ -794,24 +794,24 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 27.1 | Preserve all original character reference images and visual requirements. | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.2 | The previous character audit identified shortcomings in facial anatomy, hair, clothing, expressions, movement and mobile optimization. | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.3 | Continue the existing Blender refinement workflow for Sushil and Shyamlal. | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.4 | Requirements: | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.5 | Individually designed facial anatomy | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.6 | Distinct body proportions | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.7 | Proper facial topology | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.8 | Independent eyes and eyelids | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.9 | Natural facial expressions | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.10 | Realistic hair and facial hair | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.11 | Appropriate clothing deformation | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.12 | Professional skeletal animation | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.13 | Natural walking and gestures | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.14 | Mobile-optimized meshes and textures | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.15 | Appropriate LODs | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.16 | Provide side-by-side reference comparisons before integrating the revised characters into Unity. | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.17 | Do not claim exact reference likeness without visual approval. | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
-| 27.18 | Do not block independent business simulation development while character approval is pending. | Partially implemented | Partially implemented | Citizen + Rig | Visual | Replacement approval outstanding |
+| 27.1 | Preserve all original character reference images and visual requirements. | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.2 | The previous character audit identified shortcomings in facial anatomy, hair, clothing, expressions, movement and mobile optimization. | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.3 | Continue the existing Blender refinement workflow for Sushil and Shyamlal. | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.4 | Requirements: | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.5 | Individually designed facial anatomy | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.6 | Distinct body proportions | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.7 | Proper facial topology | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.8 | Independent eyes and eyelids | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.9 | Natural facial expressions | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.10 | Realistic hair and facial hair | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.11 | Appropriate clothing deformation | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.12 | Professional skeletal animation | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.13 | Natural walking and gestures | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.14 | Mobile-optimized meshes and textures | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.15 | Appropriate LODs | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.16 | Provide side-by-side reference comparisons before integrating the revised characters into Unity. | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.17 | Do not claim exact reference likeness without visual approval. | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.18 | Do not block independent business simulation development while character approval is pending. | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
 
 ## 28. Technical architecture and performance
 
@@ -842,29 +842,29 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 29.1 | Implement a robust, versioned save system. | Partially implemented | Partially implemented | RunState + Simulation | H | Fixture coverage only |
-| 29.2 | Persist: | Partially implemented | Partially implemented | RunState + Simulation | H | Fixture coverage only |
-| 29.3 | Player state | Partially implemented | Implemented but unverified | RunState + Simulation | H | Fixture coverage only |
-| 29.4 | Personal finances | Partially implemented | Implemented but unverified | RunState + Simulation | H | Fixture coverage only |
-| 29.5 | All businesses | Partially implemented | Partially implemented | RunState + Simulation | H | Fixture coverage only |
-| 29.6 | Employees | Partially implemented | Partially implemented | RunState + Simulation | H | Fixture coverage only |
-| 29.7 | Customers | Partially implemented | Implemented but unverified | RunState + Simulation | H | Fixture coverage only |
-| 29.8 | CRM records | Implemented but unverified | Implemented but unverified | RunState + Simulation | H | Fixture coverage only |
-| 29.9 | Inventory | Partially implemented | Partially implemented | RunState + Simulation | H | Fixture coverage only |
-| 29.10 | Contracts | Partially implemented | Implemented but unverified | RunState + Simulation | H | Fixture coverage only |
-| 29.11 | Financial transactions | Partially implemented | Partially implemented | RunState + Simulation | H | Fixture coverage only |
-| 29.12 | Loans | Implemented but unverified | Implemented but unverified | RunState + Simulation | H | Fixture coverage only |
-| 29.13 | Investments | Implemented but unverified | Implemented but unverified | RunState + Simulation | H | Fixture coverage only |
-| 29.14 | Economic state | Partially implemented | Implemented but unverified | RunState + Simulation | H | Fixture coverage only |
-| 29.15 | Competitors | Partially implemented | Implemented but unverified | RunState + Simulation | H | Fixture coverage only |
-| 29.16 | NPC relationships | Partially implemented | Partially implemented | RunState + Simulation | H | Fixture coverage only |
-| 29.17 | Progression | Partially implemented | Implemented but unverified | RunState + Simulation | H | Fixture coverage only |
-| 29.18 | Simulation clock | Partially implemented | Implemented but unverified | RunState + Simulation | H | Fixture coverage only |
-| 29.19 | Pending events | Partially implemented | Partially implemented | RunState + Simulation | H | Fixture coverage only |
-| 29.20 | Support atomic save writes, backups, integrity checks and migration of existing saves. | Partially implemented | Partially implemented | RunState + Simulation | H | Fixture coverage only |
-| 29.21 | Test corrupted saves, interrupted writes, application termination and unexpected restarts. | Partially implemented | Partially implemented | RunState + Simulation | H | Fixture coverage only |
-| 29.22 | Ensure no transaction can be applied twice after loading. | Partially implemented | Partially implemented | RunState + Simulation | H | Fixture coverage only |
-| 29.23 | Never overwrite the user's existing production save during automated testing. | Partially implemented | Partially implemented | RunState + Simulation | H | Fixture coverage only |
+| 29.1 | Implement a robust, versioned save system. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.2 | Persist: | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.3 | Player state | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.4 | Personal finances | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.5 | All businesses | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.6 | Employees | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.7 | Customers | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.8 | CRM records | Implemented but unverified | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.9 | Inventory | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.10 | Contracts | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.11 | Financial transactions | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.12 | Loans | Implemented but unverified | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.13 | Investments | Implemented but unverified | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.14 | Economic state | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.15 | Competitors | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.16 | NPC relationships | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.17 | Progression | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.18 | Simulation clock | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.19 | Pending events | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.20 | Support atomic save writes, backups, integrity checks and migration of existing saves. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.21 | Test corrupted saves, interrupted writes, application termination and unexpected restarts. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.22 | Ensure no transaction can be applied twice after loading. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.23 | Never overwrite the user's existing production save during automated testing. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
 
 ## 30. Development phases
 

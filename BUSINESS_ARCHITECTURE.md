@@ -11,4 +11,11 @@ The existing Neighborhood scene owns Town. Its partial classes render the distri
 | Operations.cs | Hiring decisions, training, advertising, transfers and liquidation |
 | RunState.cs | Versioned envelope and recovery |
 
-An action can cross multiple hour boundaries. One clock drives foreground and away work. Save validation reopens the temporary envelope before promotion. Never read UI totals back into balances. Add a new operation with a journal posting, a failure path and a deterministic fixture in Assets/Editor/SimulationTests.cs. The current partial classes share mutable state. Business IDs are fixed account indices, so opening several locations in one industry still requires a schema change.
+An action can cross multiple hour boundaries. One clock drives foreground and away work. Save validation reopens the temporary envelope before promotion. Never read UI totals back into balances. Add a new operation with a journal posting, a failure path and a deterministic fixture in Assets/Editor/SimulationTests.cs. The current partial classes share mutable state. Accounts 0–3 retain their original meaning. Additional locations append stable slots that survive closure.
+
+
+## Expansion source map
+
+Network and NetworkUI own branch stock, service and CRM interactions. Group owns HQ transfers and acquisition limits. Industries and IndustryUI handle sector-specific actions and closing. Pipeline holds concurrent agreements and collections. Wholesale and TradeUI handle tender terms and seven-day quotes. Lifestyle and CareerUI drive personal and employment actions. Recruitment and Administration share the Office controls in AdministrationUI. All are part of the existing RunState or Town.
+
+The shared clock calls settlement and operating routines. Resources/Economy.json defines tax and market defaults. Industry and role constants remain in code. The production transition to prefab workflows, animator graphs, navigation, asynchronous persistence and measured mobile memory limits is unfinished.

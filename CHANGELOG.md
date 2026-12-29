@@ -5,3 +5,4 @@
 - Added Operations to the phone and indexed pricing to the retail price panel. Updated the daily ledger, finance filters and paged journal.
 - Fixed minimal v1 initialization, late delivery processing and ambiguous transfer labels. Added deterministic pre-build tests and a Windows player walkthrough.
 - See [open issues](KNOWN_ISSUES.md) and [evidence](Reports/SimulationQA.md).
+Expansion adds concurrent briefs, branches, franchises, group transfers, acquisitions, ten industry dashboards, hiring, career assignments, tax filing, supplier choice, buyer contracts, personal assets and V4 comparison renders.

@@ -1,10 +1,11 @@
-# Release blockers and limits
+# Release status
 
-- No authorized phone appeared in ADB. The APK has no runtime, battery, thermal or touch sign-off. Windows automation does not exercise all five jobs.
-- Character parity is open. The existing Unity cast remains in use. P0/V3 Blender candidates require reference comparisons and approval. Close-up expressions, realistic hair, cloth, natural locomotion and broader city lighting still need work.
-- Fixed account slots support one retail shop, software studio and trading desk. Independent branches, managers, holding companies, additional owner industries and legal bankruptcy are absent.
-- One rival and limited customer roster. No full supplier negotiation, social graph, appointments, career ladder, hiring market, payroll deductions or comprehensive tax administration. Marketing attribution is approximate.
-- Corporate capital can move automatically. Negative cash has limited consequences. Repeated rescue shifts subsidize losses. The stress suite does not prove economic fairness or exclude all exploits.
-- Interior work pauses offline calculation. Whole offline hours are credited up to eight per settlement. Clock rollback is checked against a local timestamp. Restoring older files and device clock manipulation remain risks.
-- Imported lots use estimated historical costs. Journal history begins at migration. No archived customer save was available for validation. The journal grows without compaction and the save path uses synchronous JSON.
-- Phone pages use existing immediate-mode portrait controls. Longer translations, safe areas, small devices and large balances need visual testing.
+The expansion build is a playable development checkpoint. The master release criteria remain open.
+
+- **Physical testing blocked.** ADB returned no device. The APK has no installation, touch, thermal or battery evidence. The Windows D3D12 player logged a failed query for its info queue interface. Captures and assertions completed.
+- **Model integration pending approval.** P0/V4 contains two comparison candidates. Natural expression, hair, walk, cloth motion, LOD and mobile render cost need further work. No complete city expansion, NPC schedules or social graph. Advanced sites operate from dashboards.
+- **Corporate scope.** Sites have separate accounts. Company cash can automatically cover shortages elsewhere. Headquarters handles sites, excluding the original three base accounts. Acquisition buys a generated managed shop. Group reports use present membership rather than historical ownership. No independent credit underwriting per subsidiary.
+- **Operations.** The ten new industries have playable workflows of limited depth. Supplies for these businesses are expensed on purchase. Individual retail inventory lots and wholesale basis are capitalized. Each new sector has one active site and manual service. No full staffing tree per industry. One rival competes in retail. No complete supplier relationship simulation.
+- **Customers and work.** Ten fixed CRM contacts, three simultaneous software briefs and a limited career question pool. No complete forecasting, custom products, client acquisition channels, payroll regulation or NPC dialogue arcs. Promotions and task scoring do not enforce all proposed shift restrictions.
+- **Finance.** The game supports default protection, restructuring and site wind-down. Formal bankruptcy and creditor settlements, sales tax, a full license system and bonds and individual equities remain open. The pricing experiment shows a large gap between policies. No general exploit or fairness guarantee.
+- **Persistence and performance.** No real user save fixture was available. Interior work suspends away simulation. Local timestamps and whole hours leave edge cases. History is unbounded. Saving uses synchronous JSON. Small-screen accessibility, localization, per-device profiling and uninterrupted play remain open.

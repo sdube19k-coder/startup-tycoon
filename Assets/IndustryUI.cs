@@ -12,7 +12,8 @@ public partial class Town {
     Row(i,y,72,Industries[i],index<0?Money(Setup[i]):"Open",Money(Running[i]),index<0?"—":Money(s.sim.net[s.outlets[index].id]));
     if(GUI.Button(new Rect(50,y,620,70),"",GUIStyle.none)){sector=i;confirmClosure=false;Visit(68);return;}
    }
-   if(Button("Back",1060,false))Visit(40);return;
+   if(Tap("Group office",55,1060,298))Visit(69);
+   if(Tap("Back",365,1060,298))Visit(40);return;
   }
   int k=sector,ix=s.Site(k);
   Sheet(Industries[k],s.Calendar+"    /    Cash "+Money(s.cash));

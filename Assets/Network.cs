@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 [Serializable] public class Outlet {
- public int kind,resource,work,clients,wear,contract,until,quality=80,price,used,last,cycle;
+ public int parent,kind,resource,work,clients,wear,contract,until,quality=80,price,used,last,cycle;
  public int id,region,reputation=40,markup=7,manager,visits,sold,missed,opened,lastOrder,stockCost;
  public bool closed,franchise,auto;
  public int[] shelf=new int[5],cost=new int[5],expires=new int[5];

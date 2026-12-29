@@ -71,6 +71,9 @@ public static class SimulationTests {
   for(int i=0;i<365;i++){mixed.Rest();Audit(mixed);}
   Check(mixed.sim.funds.Length==15&&mixed.sim.journal.Count>4000,"mixed portfolio");
   Debug.Log("Mixed 15 account year passed • cash "+mixed.cash+" • entries "+mixed.sim.journal.Count);
+  var holding=New(104,8000);holding.Launch(2);holding.Launch(9);holding.Group(0,0);holding.Group(2,0);
+  var worth=holding.NetWorth;var beforeGroup=holding.GroupResult(30);int beforeHQ=holding.sim.funds[6];holding.Group(3,0);var afterGroup=holding.GroupResult(30);Check(holding.sim.funds[6]==beforeHQ+50&&holding.NetWorth==worth&&afterGroup[2]==beforeGroup[2]&&beforeGroup[0]==afterGroup[0]&&beforeGroup[1]==afterGroup[1]&&beforeGroup[3]==afterGroup[3],"intercompany elimination");
+  holding.Group(1,0);holding.Group(1,0);Check(holding.outlets.Count==4&&holding.outlets[3].parent==6,"acquisition");Audit(holding);
   var credit=New(310,2500);credit.Apply(5);credit.FinanceAction(0);Check(credit.line==25,"secured advance");
   credit.Personal(2);credit.Recruit(0,0,0);credit.Recruit(0,1,1);credit.wageOffer=30;credit.Recruit(0,4,1);
   Check(credit.staff==1&&credit.Worker(0).name!=null,"interview hire");
