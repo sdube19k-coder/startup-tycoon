@@ -16,7 +16,7 @@ using System.Collections.Generic;
 }
 [Serializable] public class RivalFirm {
  public string name="Eastside Foods";
- public int cash=245,stock=22,staff=1,markup=7,reputation=5,ad,sales,revenue,cost,branches=1,previous;
+ public int cash=245,stock=22,book=220,staff=1,markup=7,reputation=5,ad,sales,revenue,cost,branches=1,previous;
 }
 [Serializable] public class Employee {
  public string name;public int role,skill,wage,morale=75,stamina=100,days,output,absences,start=540,owed;

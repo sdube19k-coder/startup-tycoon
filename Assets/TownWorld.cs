@@ -63,7 +63,7 @@ public partial class Town {
  }
 
  void LateUpdate(){
-  city.Show(s);sun.transform.rotation=Quaternion.Euler(54-(s.day%3)*7,48+s.day%7*4,0);
+  city.Show(s);sun.intensity=s.Inside?1.1f:Mathf.Lerp(.28f,1.15f,Mathf.Clamp01(Mathf.Sin((s.Hour-6)*Mathf.PI/15f)));sun.transform.rotation=Quaternion.Euler(Mathf.Clamp(70-Mathf.Abs(s.Hour-13)*7,10,70),48+s.day%7*4,0);
   sun.shadowStrength=Talking?.28f:s.Inside?.36f:.72f;
   Shader.SetGlobalFloat("_CloseUp",Talking?1:0);
   Shader.SetGlobalVector("_Hero",World(Pos));
@@ -113,6 +113,3 @@ public partial class Town {
   eye.transform.position=focus-eye.transform.forward*(dialog?2.91f:23);
  }
 }
-
-
-

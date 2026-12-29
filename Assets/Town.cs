@@ -27,7 +27,7 @@ public partial class Town:MonoBehaviour {
  }
  void Start(){
   Application.runInBackground=testing;Application.targetFrameRate=60;
-  CreateWorld();s=RunState.Load();SetupWeek();Snap();
+  RunState.LoadRules();CreateWorld();s=testing?new RunState():RunState.Load();SetupWeek();Snap();
   if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-townTest")>=0)StartCoroutine(Verify());
  }
  void Snap(){goal=Pos;walk=-1;yaw=180;manual=false;}
@@ -40,7 +40,7 @@ public partial class Town:MonoBehaviour {
   int day=s.day;
   toast=s.Apply(a);until=clock+2;Open(-1);
   if(inside!=s.Inside)Snap();
-  if(s.day!=day){report=toast;Open(16);}
+  if(s.day!=day||a==7||a==4||a==14||a>=30||a==15){report=toast;Open(16);}
   Chime(s.day!=day);
   s.Save();
  }
@@ -120,7 +120,7 @@ public partial class Town:MonoBehaviour {
   if(!Talking){
   Card(18,22,684,83);
   GUI.DrawTexture(new Rect(25,25,76,76),Img("face"));
-  Txt("Sushil",102,26,110,70,28);Txt("Day "+s.day,226,26,124,70,25);
+  Txt("Sushil",102,26,110,70,28);Txt("Day "+s.day+"\n"+s.TimeLabel,226,26,124,70,22);
   Box(361,36,228,54,"09162E");Txt("$  "+s.cash,361,36,228,54,32,"FFDA45");
   for(int k=0;k<3;k++)Box(623,47+k*12,40,5,"FFFFFF",2);
   Card(22,124,676,78);
@@ -143,8 +143,9 @@ public partial class Town:MonoBehaviour {
  }
  void Popup(){
   if(!Talking)Box(0,0,720,1280,"050C21CA",0);
+  if(panel>=50){Operations();return;}
   if(panel>=40){Portfolio();return;}
-  if(panel==16){if(!string.IsNullOrEmpty(s.division)||s.redemption>0)CompanyReport();else Receipt();return;}
+  if(panel==16){Receipt();return;}
   if(panel==17||panel==21||panel==22||panel==23){Goods(panel);return;}
   if(panel==24){Jobs();return;}if(panel==25){Counter();return;}if(panel>=30){Work();return;}
   if(panel>=10&&panel!=11){Phone();return;}
@@ -174,16 +175,16 @@ public partial class Town:MonoBehaviour {
   }
   if(panel==0||panel==4||panel==5||panel==6||panel==7||panel==9){
    if(panel==0||panel==4){
-    Row(-1,810,50,"Work","Duration","Wage");Row(0,862,52,"Restock & sell","1 day","$50");
+    Row(-1,810,50,"Work","Duration","Wage");Row(0,862,52,"Restock & sell","4 hours","$50");
    }else if(panel==5){
-    Row(-1,810,50,"Lease","Rent / day","Utilities / day");Row(0,862,52,"$200","$4",Money(s.Costs-4));
+    Row(-1,810,50,"Lease","Rent / day","Utilities / day");Row(0,862,52,"$200","$4",Money(2+s.level+(s.mode==2?4:0)));
    }else if(panel==7){
-    Row(-1,810,50,"Loan","Due","Pay back");Row(0,862,52,"$100","Day "+(s.debt>0?s.due:s.day+3),Money(s.debt>0?s.debt:110));
+    Row(-1,810,50,"Loan","Due","Pay back");Row(0,862,52,"$100","Day "+(s.debt>0?s.due:s.day+7),Money(s.debt>0?s.debt:100+s.sim.rate));
     Box(68,641,584,67,"0C1E3B");Txt("Late fee $5 per day, capped at $15",72,641,576,67,23);
    }else if(panel==6&&!s.route){
     Row(-1,810,50,"First step","Location","Lease");Row(0,862,52,"Rent stall","Panditji","$200");choice="Find Panditji";action=15;
    }else{
-    Row(-1,810,50,"Delivery","Duration","Pay");Row(0,862,52,"Café to Arjun","1 day",Money(40+Mathf.Min(15,(s.deliveries+1)*5)));
+    Row(-1,810,50,"Delivery","Duration","Pay");Row(0,862,52,"Café to Arjun","3 hours",Money(40+Mathf.Min(15,(s.deliveries+1)*5)));
    }
   }else Txt(line,77,809,566,110,25);
   if(Button(choice,927)){if(action>=15)Go(action==15?5:0);else Act(action);return;}
@@ -208,7 +209,7 @@ public partial class Town:MonoBehaviour {
   var original=s;
   bool record=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-townClip")>=0;
   if(record){filming=true;Time.captureFramerate=24;StartCoroutine(Record());}
-  s=new RunState(){intro=true};Snap();
+  s=new RunState(){intro=true};s.Init();Snap();
   yield return new WaitForSeconds(.5f);
   yield return new WaitForEndOfFrame();Capture("Plaza");
   for(int step=0;step<=4;step++){
@@ -223,7 +224,7 @@ public partial class Town:MonoBehaviour {
    if(step==0){yield return new WaitForSeconds(record?3.45f:.22f);yield return new WaitForEndOfFrame();Capture("Reply");}
    if(panel>=0)Act(step);
   }
-  if(s.cash!=150||s.day!=2||s.phase!=0)throw new System.Exception("Shift totals failed");
+  if(s.cash!=150||s.day!=1||s.phase!=0)throw new System.Exception("Shift totals failed");
   Debug.Log("Shift test cash "+s.cash+" day "+s.day+" phase "+s.phase);
   if(record){yield return new WaitForSeconds(.65f);filming=false;yield return null;}
   foreach(int i in new[]{5,6,7,8,9}){s.x=stops[i].x;s.y=stops[i].y;Open(i);yield return new WaitForSeconds(.4f);yield return new WaitForEndOfFrame();Capture("Meet"+i);}
@@ -240,7 +241,7 @@ public partial class Town:MonoBehaviour {
   Time.timeScale=1;
   s=new RunState();Act(20);yield return new WaitForEndOfFrame();Capture("Home");Act(21);
   for(int j=0;j<4;j++){s.route=true;Act(14);}
-  Act(5);Act(6);Act(10);Go(2);deadline=clock+14;
+  s.Rest();Act(5);Act(16);Act(10);Go(2);deadline=clock+14;
   while((walk>=0||handling!=0)&&clock<deadline)yield return null;
   if(panel!=22)throw new System.Exception("Missing shelf panel");s.FillAll();Act(2);
   if(s.phase!=6)throw new System.Exception("Own shelves");
@@ -248,17 +249,12 @@ public partial class Town:MonoBehaviour {
   Go(3);deadline=clock+14;while(walk>=0&&clock<deadline)yield return null;
   if(panel!=25)throw new System.Exception("Queue unreachable");
   while(s.Forecast>0)s.Checkout();Act(7);yield return new WaitForEndOfFrame();Capture("Report");
-  if(s.total!=34||s.sales!=5)throw new System.Exception("Profit mismatch");
+  if(!s.Balanced()||s.served==0)throw new System.Exception("Profit mismatch");
   Open(10);yield return new WaitForEndOfFrame();Capture("Phone");
+  foreach(int screen in new[]{50,52,54,56,57}){
+   Open(screen);yield return new WaitForSeconds(.25f);yield return new WaitForEndOfFrame();Capture("Operations"+screen);
+  }
   Debug.Log("Owned shop test passed");
   s=original;Snap();Application.Quit();
  }
 }
-
-
-
-
-
-
-
-

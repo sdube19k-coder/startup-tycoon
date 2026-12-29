@@ -51,20 +51,21 @@ public partial class Town{
    Txt("Day "+s.day+"    /    $"+s.cash+"    /    Stock "+s.stock,52,182,616,70);
    string[] pages={L("Business","Negocio"),L("Missions","Misiones"),L("Map","Mapa"),L("Settings","Ajustes"),L("Inventory","Inventario")};
    for(int i=0;i<5;i++)if(Button(pages[i],266+102*i,i==0)){Visit(i==0&&!s.Inside?40:i==4?17:12+i);return;}
-   if(!s.Inside&&Button("Find work",780)){Open(24);return;}
+   if(!s.Inside&&Tap("Find work",80,780,270,true)){Open(24);return;}
+   if(!s.Inside&&Tap("Operations",368,780,270,true)){Visit(50);return;}
    if(Tap("Save",80,888,270)){s.Save();Open(-1);toast="Saved";until=clock+2;return;}
    if(Tap(L("Restart","Reiniciar"),368,888,270)){Open(11);return;}
   }else if(panel==12){
-   Row(-1,206,66,"Stock","Rent","Utilities","Wages");Row(0,274,77,""+s.stock,"$4",Money(s.Costs-4-12*s.staff),Money(s.staff*12));
+   Row(-1,206,66,"Stock","Rent","Utilities","Wages");Row(0,274,77,""+s.stock,Money(s.Index(4)),Money(2+s.level+(s.mode==2?4:0)),Money(s.Payroll));
    if(!s.Inside){
     if(Button(s.leased?"Visit my shop":"Find Panditji",388)){Go(5);return;}
     if(s.leased){
      if(Button("Product prices",492,false)){note="";Open(23);return;}
      if(Button("Match lower offer   "+(s.match?"ON":"OFF"),596,false)){s.Apply(13);s.Save();}
-     if(Button(s.staff==0?"Hire assistant   $35":"Switch to manual",700,false)){Act(s.staff==0?11:17);return;}
+     if(Button(s.staff==0?"Hire cashier   $35":"Switch to manual",700,false)){Act(s.staff==0?11:17);return;}
     }
    }else if(s.Own&&Button("Leave shop",390)){Act(22);return;}
-   if(s.reportDay>0&&Button("Last report",835,false)){report="";Open(16);return;}
+   if(s.sim.journal.Count>0&&Button("Last report",835,false)){report="";Open(16);return;}
   }else if(panel==13){
    Txt(s.Goal+"\n"+s.Effort+" points    /    $"+s.VentureProfit+" operating profit",58,202,604,124,27,"FFDA50");
    string[] items={"Work a shift","Deliver a parcel","Lease a stall","Sell 10 products","Buy an upgrade"};
@@ -92,5 +93,3 @@ public partial class Town{
   if(Button(panel==10?L("Resume","Continuar"):L("Back","Volver"),1050,false))Open(panel==10?-1:10);
  }
 }
-
-

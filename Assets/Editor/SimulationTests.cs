@@ -11,6 +11,7 @@ public static class SimulationTests {
   Check(s.stock>=0&&s.ShelfCount>=0&&s.sim.rival.cash>=0&&s.sim.rival.stock>=0,"quantities");
  }
  public static void Run(){
+  RunState.LoadRules();
   var a=New();Shift(a);a.Apply(4);Check(a.day==1&&a.cash==150&&a.Hour==11,"A wage");
   Shift(a);a.Apply(5);Check(a.leased&&a.cash==0&&a.sim.skill[6]==2,"A lease");Audit(a);
   var b=New(11,700);b.Apply(5);b.Apply(6);b.Apply(10);b.Apply(2);
@@ -41,6 +42,11 @@ public static class SimulationTests {
    g.sim.rival.markup=20;if(g.Reason(0)!=r)changed++;
   }
   Check(changed>0,"G price choice");Debug.Log("Scenarios A-G passed; changed buyer choices "+changed);
+  var inv=New(42,1000);inv.Apply(5);inv.Operation(5);
+  Check(inv.stock==0&&inv.Held==5,"supplier transit");inv.Advance(180);
+  Check(inv.stock==5,"supplier arrival");inv.Operation(17);Check(inv.stock==4,"liquidation");Audit(inv);
+  inv.Operation(12,1);int wallet=inv.cash;inv.Operation(12,1);Check(inv.cash==wallet&&inv.sim.marketingSpend==24,"campaign duplicate");
+  inv.Operation(6);inv.Operation(10);inv.Advance(130);Check(!inv.Working(0),"leave");inv.Operation(11);Check(inv.staff==0,"dismissal");Audit(inv);
   var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".json");RunState.testPath=path;
   try{
    var s=New(43,500);s.Apply(5);s.Apply(6);s.Apply(11);s.lastUtc=DateTime.UtcNow.Ticks;s.Save();
@@ -57,15 +63,18 @@ public static class SimulationTests {
   Debug.Log("Scenario H migration, interrupted save and offline checks passed");
   Directory.CreateDirectory("Reports");
   using(var file=new StreamWriter("Reports/economy.csv")){
-   file.WriteLine("seed,days,cash,net_worth,retail_profit,units,rival_sales,price_index,spoilage,entries");
+   file.WriteLine("policy,elapsed_ms_including_audit,seed,days,cash,net_worth,retail_profit,units,rival_sales,price_index,spoilage,entries");
+   foreach(bool matching in new[]{true,false})
    foreach(int seed in new[]{7,73,741,1019}){
-    var t=New(seed,900);t.Apply(5);t.Apply(11);t.sim.autoBuy=true;t.match=true;
+    var timer=System.Diagnostics.Stopwatch.StartNew();
+    var t=New(seed,900);t.Apply(5);t.Apply(11);t.sim.autoBuy=true;t.match=matching;t.indexedPrices=true;
     for(int day=1;day<=365;day++){
+
      if(t.cash<120)Shift(t);
      if(t.staff==0&&t.cash>150)t.Apply(11);
      if(t.stock<3&&t.cash>100)t.Apply(16);
      t.Rest();Audit(t);Check(t.day==day+1,"I clock");
-     if(day==7||day==30||day==90||day==365)file.WriteLine(string.Join(",",seed,day,t.cash,t.NetWorth,t.total,t.sales,t.sim.rival.sales,t.sim.priceIndex,t.sim.stockLoss,t.sim.journal.Count));
+     if(day==7||day==30||day==90||day==365)file.WriteLine(string.Join(",",matching?"match":"indexed",timer.ElapsedMilliseconds,seed,day,t.cash,t.NetWorth,t.total,t.sales,t.sim.rival.sales,t.sim.priceIndex,t.sim.stockLoss,t.sim.journal.Count));
     }
    }
   }

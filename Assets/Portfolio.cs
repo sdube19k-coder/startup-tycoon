@@ -5,7 +5,7 @@ public partial class Town {
  void Visit(int page){info="";Open(page);}
  void Execute(int action,int i=0){
   int before=s.day;info=s.Venture(action,i);s.Save();
-  if(s.day!=before){Visit(16);Chime(true);}
+  if(s.day!=before){report=info;Visit(16);Chime(true);}
  }
  void Portfolio(){
   if(panel==40){
@@ -22,31 +22,36 @@ public partial class Town {
    Txt("Setup costs reduce cash separately from operating profit.",56,994,608,54,21);
   }else if(panel==41){
    Sheet("Software studio","Cash "+Money(s.cash)+"    •    "+s.delivered+" projects delivered");
-   Row(-1,216,68,"Brief","Days","Fee","Dev cost");
+   Row(-1,216,68,"Brief","Blocks","Fee","Dev cost");
    for(int i=0;i<3;i++){
     int y=284+95*i;
     Row(i,y,95,Brief[i],""+s.TimeNeeded(i),Money(s.project==i?s.projectFee:s.Offer(i)),Money(s.DevCost*s.TimeNeeded(i)));
     if(s.studio&&s.project<0&&GUI.Button(new Rect(49,y,622,92),"",GUIStyle.none)){Execute(2,i);return;}
    }
    if(!s.studio){
-    Txt("Choose a client brief and spend workdays building it. The client pays on delivery.",70,595,580,132);
+    Txt("Sign a brief and build in 3-hour blocks. After QA, invoice the client. Payment takes 1–3 days.",70,595,580,132);
     if(Button("Launch studio   $80",768))Execute(0);
-   }else if(s.project<0){
-    Txt("Tap a brief to sign. Follow up in CRM before signing to raise the fee by $15.",75,606,570,130);
+   }else if(s.sim.buildStage==0){
+    Txt("Tap a brief to qualify a lead. Fees are estimates, each block is 3 hours.",75,593,570,122);
     if(Button("Open CRM",763))Visit(44);
    }else{
-    Txt(Accounts[5+s.project]+"   /   "+Brief[s.project]+"\n"+s.progress+" of "+s.TimeNeeded(s.project)+" days   •   "+Money(s.projectFee)+" on delivery",67,590,586,130);
-    if(Button("Build one day   "+Money(s.DevCost),760))Execute(3);
+    var m=s.sim;int stage=m.buildStage;
+    string status=stage==1?"Discover requirements":stage==2||stage==3?"Budget "+Money(m.clientBudget)+"   /   Quote "+Money(m.priceOffer):stage==7?"Invoice "+Money(m.ar[2])+" due day "+m.nextPayment:"Progress "+s.progress+"/"+m.estimate+"   /   Due day "+m.deadline;
+    Txt(Accounts[m.lead+5]+"   •   "+s.Stage+"\n"+status,61,576,598,104,25);
+    if(stage!=7&&Button(new[]{"","Discovery meeting","Submit proposal","Accept counter","Build 3h   "+Money(s.DevCost),"Run QA   $5","Deploy & invoice","","Provide support"}[stage],692)){Execute(3);return;}
+    if(stage==2&&Tap("Change quote",55,797,300))Execute(10);
+    if(stage!=7&&Tap("Drop brief",365,797,300))Execute(11);
+    if(stage==7&&Button("Wait one hour",693)){Command(0);return;}
    }
   }else if(panel==42){
    Sheet("Trading desk","Cash "+Money(s.cash)+"    •    Holdings at bid "+Money(s.Exposure));
-   Row(-1,217,64,"Lot","Buy","Sell","Held","Cost total");
+   Row(-1,217,64,"Lot","Buy","Sell","Here + due","Cost total");
    for(int i=0;i<3;i++){
     int y=282+i*175;
-    Row(i,y,68,AssetsList[i],Money(s.Rate(i,s.day)),Money(s.ExitPrice(i)),""+s.lots[i],Money(s.basis[i]));
+    Row(i,y,68,AssetsList[i],Money(s.Rate(i,s.day)),Money(s.ExitPrice(i)),s.lots[i]+" + "+s.sim.transit[i],Money(s.basis[i]));
     if(s.desk){
-     if(Tap("Buy 1",54,y+73,291)){Execute(4,i);return;}
-     if(Tap("Sell 1   /   End day",360,y+73,301,true)){Execute(5,i);return;}
+     if(Tap("Buy + freight "+Money(s.Working(2)?1:3),54,y+73,291)){Execute(4,i);return;}
+     if(Tap("Sell 1   /   1 hour",360,y+73,301,true)){Execute(5,i);return;}
     }
    }
    if(!s.desk){if(Button("Open desk   $50",814))Execute(1);}
@@ -72,30 +77,19 @@ public partial class Town {
   }else if(panel==45){
    Sheet("Investments","Cash "+Money(s.cash)+"   /   Interest earned "+Money(s.returns));
    Row(-1,218,65,"Option","Cost","Benefit");
-   Row(0,285,93,"3-day deposit","$100","$108 back");
+   Row(0,285,93,"30 days","$100","+"+Mathf.Max(1,s.sim.rate/3)+"%");
    Row(1,380,93,"Build tools","$90","Lower costs");
    Row(2,475,93,"Inventory","Market price","Variable");
-   if(s.invested>0)Txt("$108 due at close of day "+s.matures,58,594,604,76);
-   else if(Button("Lock $100 for 3 days",594))Execute(7);
+   if(s.invested>0)Txt(Money(100+s.sim.depositRate)+" due day "+s.matures,58,594,604,76);
+   else if(Button("Lock $100 for 30 days",594))Execute(7);
    if(!s.tools&&s.studio&&s.project<0&&Button("Buy studio tools   $90",695,false))Execute(8);
-   if(Button("Trade commodities",796,false))Visit(42);
+   if(Tap("Buy fund "+Money(s.sim.fundPrice),55,796,290))Execute(12);
+   if(Tap("Sell 1 of "+s.sim.fundUnits,360,796,303))Execute(13);
   }
   if(panel!=40&&panel!=43){
-   string hint=panel==44?"3 days: +$4 retail budget or +$15 project fee":panel==45?"Tools save $5 per day and shorten multi-day projects. Buy between contracts.":panel==42?"Quotes change daily. Selling below your cost realizes a loss.":"Development costs apply even before payment.";
+   string hint=panel==44?"A warm reply may improve the next offer.":panel==45?"Fund prices can fall. Tools cut block costs by $4.":panel==42?"2h transit. Storage costs $1 per lot per night.":"Late delivery costs $10 per day. QA may require retests.";
    Txt(info==""?hint:info,62,929,596,108,23,"FFDB52");
   }
   if(Button("Back",1074,false))Visit(panel==40?10:panel==44?43:40);
- }
- void CompanyReport(){
-  Sheet("Day "+s.reportDay+"   /   "+s.lastActivity,"Combined operating results");
-  Row(-1,221,68,"Venture","Revenue","Costs","Profit");
-  Row(0,290,80,"Retail",Money(s.gross),Money(s.cogs+s.fees),Money(s.profit));
-  Row(1,371,80,s.division==""?"Other":s.division,Money(s.extraRevenue),Money(s.extraCost),Money(s.extraRevenue-s.extraCost));
-  Row(-1,454,76,"Combined",Money(s.gross+s.extraRevenue),Money(s.cogs+s.fees+s.extraCost),Money(s.profit+s.extraRevenue-s.extraCost));
-  Row(0,567,60,"Opening","Job pay","Deposit","Closing");
-  Row(1,628,77,Money(s.opening),Money(s.activityPay),Money(s.redemption),Money(s.closing));
-  Txt("Inventory costs are paid on purchase. Deposit payouts include the $100 principal.",73,730,574,120,24);
-  if(Button("View growth",890,false))Visit(43);
-  if(Button("Continue",1060))Visit(-1);
  }
 }

@@ -1,0 +1,99 @@
+using UnityEngine;
+using static RunState;
+public partial class Town {
+ int teamRole,period,skillPick,account;
+ readonly string[] skills={"Sales","Negotiation","Finance","Marketing","Leadership","Development","Operations","Investing","Communication","Strategy"};
+ readonly string[] firms={"Personal","Retail","Software","Trading"};
+ readonly int[] periods={1,7,30,365};
+ void Command(int a,int i=0){
+  info=s.Operation(a,i);s.Save();Chime(false);
+ }
+ void Operations(){
+  var m=s.sim;
+  string cash=Money(s.cash);
+  if(panel==50){
+   Sheet("Day "+s.day+"   /   "+s.TimeLabel,s.Calendar+"    •    "+cash);
+   Row(-1,217,56,"Energy","Hunger","Stress","Health");Row(0,274,67,""+m.energy,""+m.hunger,""+m.stress,""+m.health);
+   if(Tap("Workforce",55,364,298))Visit(51);
+   if(Tap("Finance",367,364,298))Visit(52);
+   if(Tap("Marketing",55,466,298))Visit(53);
+   if(Tap("Competition",367,466,298))Visit(54);
+   if(Tap("Skills",55,568,298))Visit(55);
+   if(Tap("Supply",367,568,298))Visit(56);
+   if(Tap("Eat   "+Money(s.Index(3)),55,670,298))Command(2);
+   if(Tap("Wait 1h",367,670,298))Command(0);
+   if(Button("Rest until morning",788)){Command(1);info="Day "+s.day+" • "+s.News;}
+  }else if(panel==51){
+   Sheet("Workforce",s.TimeLabel+"    /    "+cash+"    •    Choose a role");
+   Row(-1,220,55,"Role","Name","Wage","Morale");
+   for(int i=0;i<3;i++){
+    var a=s.Worker(i);int y=277+80*i;
+    Row(i,y,80,new[]{"Cashier","Developer","Buyer"}[i],a==null?"Vacant":a.name,Money(a==null?s.Expected(i):a.wage),a==null?"—":""+a.morale);
+    if(GUI.Button(new Rect(49,y,622,78),"",GUIStyle.none)){teamRole=i;info="";}
+   }
+   var e=s.Worker(teamRole);
+   Txt(firms[teamRole+1]+"    /    "+(e==null?"Recruit for $35":e.name+"   •   Skill "+e.skill+"   •   "+(s.Working(teamRole)?"On duty":"Off duty")),55,529,610,68);
+   if(e==null){if(Button("Hire   /   "+Money(s.Expected(teamRole))+" per day",640))Command(6,teamRole);}
+   else{
+    if(Tap("Train $15",55,616,295))Command(7,teamRole);
+    if(Tap("Bonus $8",362,616,295))Command(8,teamRole);
+    if(Tap("Shift "+(e.start/60)+"–"+(e.start/60+8),55,713,295))Command(9,teamRole);
+    if(Tap("Give leave",362,713,295))Command(10,teamRole);
+    if(Button("End employment • pay "+Money(e.owed),811,false))Command(11,teamRole);
+   }
+  }else if(panel==52){
+   Sheet("Finance","Net worth "+Money(s.NetWorth)+"   /   Credit "+s.Credit+"/100");
+   Row(-1,213,54,"Account","Cash","Assets¹","Due","Equity");
+   for(int i=0;i<4;i++)Row(i,268+i*61,61,firms[i],Money(m.funds[i]),Money(m.plant[i]+m.book[i]+m.ar[i]),Money(m.owed[i]),Money(m.equity[i]));
+   Txt("¹ Noncash assets include "+Money(m.ar[2])+" receivable. Tax paid "+Money(m.tax),56,518,608,60,21);
+   int span=periods[period];var z=s.Summary(span);
+   Row(-1,588,54,"Revenue","Costs","Profit","Cash flow");
+   Row(0,643,65,Money(z[0]),Money(z[1]),Money(z[0]-z[1]),Money(z[2]));
+   if(Tap(span+" days   /   Change",56,729,290))period=(period+1)%4;
+   if(Tap("Journal",365,729,290))Visit(57);
+   if(s.late>0&&Button("Extend loan 5 days   /   $8 fee",831,false))Command(14);
+  }else if(panel==53){
+   Sheet("Local outreach",cash+"    /    Three-day campaigns");
+   Row(-1,216,64,"Leads","Orders","Margin","Spend");
+   Row(0,280,72,""+m.adLeads,""+m.marketingHits,Money(m.marketingGross),Money(m.marketingSpend));
+   Txt("Attributed margin less spend   "+Money(m.marketingGross-m.marketingSpend),64,382,590,75);
+   if(m.marketingUntil>=s.day)Txt("Campaign runs through day "+m.marketingUntil,60,520,600,100);
+   else for(int i=0;i<3;i++)if(Button(new[]{"Flyers","Social ads","Street event"}[i]+"   /   "+Money((i+1)*rules.marketingCost),500+105*i,false))Command(12,i);
+   if(Button(m.discount?"Remove discount":"Reduce shelf prices by $2",819))Command(13);
+  }else if(panel==54){
+   var r=m.rival;
+   Sheet("Competition",s.News+"   /   Demand "+m.mood);
+   Row(-1,218,60,"Shop","Sales","Stock","Staff");
+   Row(0,279,68,"Mine",""+m.customerSales,""+s.stock,""+s.staff);
+   Row(1,348,68,"Eastside",""+r.sales,""+r.stock,""+r.staff);
+   int share=m.customerSales*100/Mathf.Max(1,m.customerSales+r.sales);
+   Txt("Local sales share   "+share+"%",55,442,610,60);
+   Box(70,516,580,29,"0A1630");if(share>0)Box(70,516,5.8f*share,29,"36D89C");
+   Row(-1,573,60,"Index","Supply","Rate","Rival ads");
+   Row(1,634,70,(m.priceIndex/10f).ToString("0.0"),m.supply+"%",m.rate+"%",Money(r.ad));
+   Txt("Eastside has "+r.branches+" outlets and "+Money(r.cash)+" cash. Rival prices appear in your shop price list.",71,742,574,130,25);
+  }else if(panel==55){
+   Sheet("Skills","Select a skill to train");
+   for(int i=0;i<10;i++)if(Tap(skills[i]+"  "+m.skill[i],52+i%2*311,240+i/2*98,302,i==skillPick))skillPick=i;
+   if(Button("Train 90 min   /   $10",770))Command(3,skillPick);
+  }else if(panel==56){
+   Sheet("Supply & operations","Warehouse "+s.Held+"/"+rules.capacity+"  •  Losses "+Money(m.stockLoss));
+   Row(-1,210,52,"Item","Spot","3h","Supply","Due");
+   for(int i=0;i<5;i++){var pending=m.lots.Find(b=>b.sku==i&&b.arrival>0);
+    Row(i,265+i*57,57,Products[i],Money(s.UnitCost(i)),Money(s.UnitCost(i,true)),""+m.available[i],pending==null?"—":pending.count+" pcs");}
+   if(Tap("Order 5   "+Money(s.CasePrice(1,true)),56,572,300))Command(5);
+   if(Tap(m.autoBuy?"Auto buy ON":"Auto buy OFF",364,572,297))Command(4);
+   if(Button("Build retail POS   $18",681,false))Command(15);
+   if(Button("Use coffee lot for two retail packs",785,false))Command(16);
+  }else if(panel==57){
+   Sheet("Journal","Posted transactions    /    "+m.journal.Count);
+   Row(-1,214,61,"Day","Activity","Cash","Net");
+   for(int i=0;i<Mathf.Min(9,m.journal.Count);i++){
+    var e=m.journal[m.journal.Count-1-i];Row(i,277+i*69,69,""+e.day,e.memo,Money(e.cash),Money(e.earn-e.cost));
+   }
+   if(Button("Liquidate oldest lot at half cost",930,false))Command(17);
+  }
+  if(panel!=57)Txt(info!=""?info:m.alert!=""?m.alert:"Daily overhead "+Money(s.DailyCost)+"    •    "+s.News,60,909,600,112,23,"FFDC61");
+  if(Button("Back",1070,false))Visit(panel==50?10:panel==57?52:50);
+ }
+}

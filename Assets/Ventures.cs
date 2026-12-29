@@ -7,7 +7,7 @@ public partial class RunState{
  public int extraRevenue,extraCost,extraCash,redemption,historyCount,clientDay;
  public string division="";
  public static readonly string[] Accounts={"Asha","Kabir","Riya","Neel","Tara","Bloom Café","Metro Gym","Orbital","Nova Parts","East Mart"};
- public static readonly string[] Brief={"Web page","Booking app","CRM build"}, AssetsList={"Tea","Cotton","Copper"};
+ public static readonly string[] Brief={"Web page","Booking app","CRM build"}, AssetsList={"Coffee","Cotton","Copper"};
  public static readonly int[] Quotes={76,138,208};
  public void InitFirms(){
   if(companyVersion>0)return;

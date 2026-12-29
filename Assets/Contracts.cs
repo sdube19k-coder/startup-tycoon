@@ -11,7 +11,7 @@ public partial class Town{
    int y=300+116*i;Row(i,y,116,roles[i],duties[i],rates[i]);
    if(GUI.Button(new Rect(49,y,622,111),"",GUIStyle.none)){Go(new[]{0,s.route?6:9,9,7,8}[i]);return;}
   }
-  Txt(s.activity!=0?"Resume "+roles[s.activity-28]+" at its employer":"Each job takes one day. A leased shop still owes "+Money(s.Costs)+" per day, even when closed.",68,897,584,111,24);
+  Txt(s.activity!=0?"Resume "+roles[s.activity-28]+" at its employer":"Jobs take 3–4 hours. A leased shop still owes "+Money(s.Costs)+" per day, even when closed.",68,897,584,111,24);
   if(Button("Back",1060,false))Open(10);
  }
  void Contract(int id){

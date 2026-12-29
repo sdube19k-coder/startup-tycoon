@@ -14,15 +14,18 @@ public partial class RunState {
  public int[] reserve=new int[5],rack=new int[5],tags={11,14,18,21,26},sold=new int[5],income=new int[5];
  public int catalog,served,missed,cogs,opening,activityPay,activity,activityPenalty,closing,openedDay,jobCount,jobErrors;
  public string lastActivity="";
- public int Capacity=>5+level+staff*3;
+ public int Capacity=>5+level+staff*3+2*sim.run+(sim.marketingUntil>=day?sim.adLeads:0);
  public int Slots=>4+level;
  public int Costs=>Overhead;
  public int Visitors=>Math.Clamp(4+Event+rep/4+sim.mood/12+(sim.population-1000)/200+(day%7<2?2:0)+(day/30%4==3?2:0)+(sim.marketingUntil>=day?sim.adLeads:0)+(mode==1?2:mode==2?-1:0),1,Capacity);
  public int Forecast=>phase==6&&!OpenNow?0:Math.Max(0,Visitors-served);
+ public int StockValue(int i){int v=0;foreach(var b in sim.lots)if(b.sku==i)v+=b.count*b.price;return v;}
  public int Value=>sim.book[1];
  public int ShelfCount=>Sum(rack);
  public int Bid(int i)=>Math.Max(1,Index(Cost[i])+sim.rival.markup-(sim.rival.ad>0?2:0));
- public int Ask(int i)=>Math.Max(1,(match?Math.Min(Index(tags[i]),Bid(i)):tags[i])-(sim.discount?2:0));
+ public bool indexedPrices;
+ public int ListPrice(int i)=>indexedPrices?Index(Standard[i]):tags[i];
+ public int Ask(int i)=>Math.Max(1,(match&&sim.rival.stock>0?Math.Min(ListPrice(i),Bid(i)):ListPrice(i))-(sim.discount?2:0));
  public int Shopper(int k)=>(Roll(31,5)+k*3)%5;
  public int Wants(int k){
   var p=sim.people[Shopper(k)];return Roll(45+k,100)<40?p.likes:(Roll(19,5)+k*3)%5;
@@ -92,8 +95,7 @@ public partial class RunState {
   int k=served++,i=Wants(k),id=Shopper(k);var p=sim.people[id];string reason=Reason(k);p.visits++;
   if(reason!="Ready"){
    missed++;p.satisfaction=Math.Max(0,p.satisfaction-5);p.complaints++;
-   var r=sim.rival;
-   if(r.stock>0&&Bid(i)<=Limit(k)){r.stock--;r.sales++;r.cash+=Bid(i);r.revenue+=Bid(i);r.cost+=Index(10);}
+   if(reason!="Skipped")RivalSale(k);
    return Products[i]+" / "+reason;
   }
   int amount=Ask(i);var b=sim.lots.Find(a=>a.sku==i&&a.arrival==0);
@@ -101,7 +103,7 @@ public partial class RunState {
   if(--b.count==0)sim.lots.Remove(b);
   Post(1,"Sale "+p.name+" • "+Products[i],amount,goods:-b.price,earn:amount,cost:b.price);
   p.satisfaction=Math.Min(100,p.satisfaction+4);p.loyalty=Math.Min(12,p.loyalty+1);
-  if(sim.marketingUntil>=day&&k>=3){sim.marketingHits++;sim.marketingGross+=amount-b.price;}
+  if(sim.marketingUntil>=day&&p.called>=day-2&&p.origin>0){sim.marketingHits++;sim.marketingGross+=amount-b.price;}
   Contact(id,amount);rack[i]--;stock--;sold[i]++;sales++;units++;sim.customerSales++;
   sim.stockSpent[i]+=b.price;income[i]+=amount;gross+=amount;cogs+=b.price;profit=gross-cogs-Overhead;
   return Products[i]+"  +$"+amount;
@@ -116,7 +118,7 @@ public partial class RunState {
   if(Home&&a==21){phase=0;x=512;y=675;intro=true;return "Welcome to Market Street";}
   if(Home)return "";
   if(Own&&(a==22||a==7)){
-   if(phase==6){missed+=Forecast;served=Visitors;rep=Math.Clamp(rep+(units>=4?1:missed>=3?-1:0),0,12);}
+   if(phase==6){for(int k=served;k<Visitors;k++)RivalSale(k);missed+=Forecast;served=Visitors;rep=Math.Clamp(rep+(units>=4?1:missed>=3?-1:0),0,12);}
    phase=0;x=698;y=670;profit=gross-cogs-Overhead;return "Shop closed";
   }
   if(phase==5&&a==2){if(sim.minute>=ShopHour)return "Closed • return tomorrow";if(!OpenNow)Advance(rules.shopStart-sim.minute);phase=6;StartLedger();return "Shop open";}

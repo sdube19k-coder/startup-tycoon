@@ -1,0 +1,21 @@
+{
+  "dayStart": 420,
+  "dayEnd": 1320,
+  "shopStart": 540,
+  "shopEnd": 1200,
+  "offlineHours": 8,
+  "realMinutesPerHour": 60,
+  "living": 3,
+  "taxPct": 10,
+  "capacity": 60,
+  "marketingCost": 12,
+  "loan": 100,
+  "lease": 200,
+  "shelfLife": [
+    3,
+    4,
+    7,
+    90,
+    180
+  ]
+}

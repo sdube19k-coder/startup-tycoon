@@ -4,6 +4,10 @@ using UnityEngine;
 
 [Serializable]
 public partial class RunState {
+ public static void LoadRules(){
+  var file=Resources.Load<TextAsset>("Economy");
+  if(file)rules=JsonUtility.FromJson<Rules>(file.text);
+ }
  public int version=1,cash=100,day=1,phase,stock,level,debt,due,sales,shifts;
  public bool leased;
  public float x=512,y=675;
@@ -49,7 +53,7 @@ public partial class RunState {
   if(Read(p+".tmp")==null)throw new IOException("Invalid save");
   if(File.Exists(p)){
    if(Read(p)!=null)File.Replace(p+".tmp",p,p+".bak");
-   else {File.Delete(p);File.Move(p+".tmp",p);}
+   else {File.Move(p,p+".invalid-"+Guid.NewGuid().ToString("N"));File.Move(p+".tmp",p);}
   }else File.Move(p+".tmp",p);
  }
 }

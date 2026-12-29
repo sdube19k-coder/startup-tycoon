@@ -16,7 +16,7 @@ public partial class RunState {
   while(minutes>0){
    int dt=Math.Min(minutes,Math.Min(60-sim.minute%60,rules.dayEnd-sim.minute));
    if(dt<=0)throw new InvalidOperationException("Invalid clock");
-   sim.minute+=dt;minutes-=dt;
+   sim.minute+=dt;minutes-=dt;Deliver();
    if(sim.minute%60==0){
     sim.hunger=Math.Min(100,sim.hunger+5);
     sim.energy=Math.Max(0,sim.energy-4);
@@ -26,12 +26,15 @@ public partial class RunState {
    if(sim.minute==rules.dayEnd)Night();
   }
  }
- void ProcessHour(bool away){
+ void Deliver(){
   var m=sim;
   foreach(var b in m.lots)if(b.arrival!=0&&b.arrival<=Now){
    b.arrival=0;reserve[b.sku]+=b.count;stock+=b.count;m.alert="Delivery arrived • "+Products[b.sku];
   }
   for(int i=0;i<3;i++)if(m.transit[i]>0&&Now>=m.dueAt[i]){lots[i]+=m.transit[i];m.transit[i]=0;}
+ }
+ void ProcessHour(bool away){
+  var m=sim;
   if(m.nextPayment>0&&day>=m.nextPayment&&Hour>=10){
    int a=m.ar[2];Post(2,"Invoice paid",a,ar:-a);Contact(m.invoiceClient,a);m.nextPayment=0;m.buildStage=8;m.alert="Client paid $"+a;
   }
@@ -85,7 +88,7 @@ public partial class RunState {
   Competition();LogDay();closing=cash;day++;
   if(day>7&&!week){week=true;won=Effort>=10&&VentureProfit>=40;}
   if(week&&!won&&Effort>=10&&VentureProfit>=40)recovered=true;
-  m.minute=rules.dayStart;Economy(true);
+  m.minute=rules.dayStart;Deliver();Economy(true);
   served=missed=0;openedDay=0;StartLedger();
  }
  string Finish(string title,int pay,int minutes,int skill){
@@ -98,19 +101,27 @@ public partial class RunState {
  public string Offline(long now){
   Init();long elapsed=lastUtc<=0||now<=lastUtc?0:now-lastUtc;
   lastUtc=Math.Max(now,lastUtc);
-  if(Inside||sim.team.Count==0)return "";
+  if(Inside)return "";
   int h=(int)Math.Min(rules.offlineHours,elapsed/TimeSpan.FromMinutes(rules.realMinutesPerHour).Ticks);
   if(h<1)return "";
   int before=cash,n=sim.autoCount;Advance(h*60,true);
   return "Away "+h+"h • "+(sim.autoCount-n)+" orders • cash change "+(cash-before);
  }
+ void RivalSale(int k){
+  var r=sim.rival;int price=Bid(Wants(k));
+  if(r.stock<=0||price>Limit(k))return;
+  int basis=r.book/r.stock;r.book-=basis;r.cost+=basis;
+  r.stock--;r.sales++;r.cash+=price;r.revenue+=price;
+ }
  void Competition(){
+  // Buyers the player never reached still have a chance to shop across town.
+  for(int k=served;k<Visitors;k++)if(Roll(798+k,100)<70)RivalSale(k);
   var r=sim.rival;if(r.cash<=0&&r.stock<=0)return;
   r.markup=Math.Clamp(r.markup+(r.sales==r.previous?-1:r.sales-r.previous>=3?1:0),2,13);
   r.previous=r.sales;
   r.ad=r.cash>=80&&Roll(608,3)==0?7:0;
   int expense=Math.Min(r.cash,4*r.branches+6*r.staff+r.ad);r.cost+=expense;r.cash-=expense;
-  int count=Math.Max(0,Math.Min(14*r.branches-r.stock,r.cash/Index(10)));r.cash-=count*Index(10);r.stock+=count;
+  int count=Math.Max(0,Math.Min(14*r.branches-r.stock,r.cash/Index(10)));r.cash-=count*Index(10);r.stock+=count;r.book+=count*Index(10);
   if(r.cash>420&&r.branches<3){r.cash-=180;r.branches++;r.staff++;sim.alert="Eastside opened a branch";}
   if(r.cash==0&&r.stock==0)r.staff=0;
  }
