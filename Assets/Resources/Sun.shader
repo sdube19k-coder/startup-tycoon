@@ -29,6 +29,21 @@ Shader "Town/Sun" {
  shade=lerp(shade,.34+shade*.71,_CloseUp);
  shade+=rim*float3(.28,.21,.16)*saturate(light+.6);
 
+ // Workrooms use local lamp pools and window bounce on top of the directional pass.
+ if(i.world.x>100){
+  float2 pos=float2(abs(i.world.x-110),i.world.z);
+  float lamp=length(float2(pos.x-3.55,pos.y-3.25*round(pos.y/3.25)));
+  float warm=saturate(1-lamp*.56)*saturate(2.5-i.world.y);
+  float window=saturate(1-length(float2(pos.x-3.1,pos.y-4.6))*.28);
+  shade*=.84+.12*saturate(1-abs(pos.y)*.19);
+  shade+=float3(.27,.12,.025)*warm*warm+float3(.09,.15,.18)*window;
+  if(i.world.y<.1){
+   float d=length(max(0,float2(abs(pos.x-2.78)-.47,abs(abs(pos.y)-1.58)-.91)));
+   float counter=length(max(0,float2(pos.x-1.21,abs(pos.y-2.72)-.43)));
+   shade*=.61+.39*smoothstep(0,.64,min(counter,d));
+   shade*=.63+.37*smoothstep(0,.72,min(4.14-pos.x,4.94-pos.y));
+  }
+ }
  float3 color=lerp(i.c.rgb,tex*lerp(float3(1,1,1),i.c.rgb,step(.999,i.c.a)),i.c.a)*shade;
  if(i.uv.x>=2.9 && i.uv.x<4.1){
   float theta=6.2831853*i.uv.x;

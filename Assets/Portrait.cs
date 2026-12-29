@@ -21,10 +21,11 @@ public sealed class Portrait {
  }
  public Portrait(Transform head,int id,float width,string tex,Rect crop){
   identity=id;
-  bool female=id is 1 or 3 or 10 or 12;
+  bool female=id is 1 or 3 or 6 or 10 or 12;
   float eye=.56f,mouth=.252f;
   var sheet=Resources.Load<Texture2D>(tex);
   float halfWidth=id is 7 or 5?148:id==-1?129:id==0?136:134;
+  if(tex!="PortraitAtlas")halfWidth=id switch{2=>26,4=>27,6=>23,11=>46,14=>46,_=>40};
   int count=(R+1)*(S+1);
   rest=new Vector3[count];posed=new Vector3[count];blink=new Vector3[count];brow=new Vector3[count];jaw=new Vector3[count];smile=new Vector3[count];
   var uv=new Vector2[count];var landmarks=new Vector2[count];var weights=new float[count];var tris=new List<int>();
@@ -41,7 +42,7 @@ public sealed class Portrait {
    relief+=.012f*G(x,.41f)*G(t-mouth,.092f)+.017f*G(x,.49f)*G(t-.115f,.117f);
    rest[k]=new(x*r*width*.5f,.441f*t-.016f,-.026f-.183f*r*z-relief*front);
    float aspect=Lerp(.855f,1,SmoothStep(0,1,InverseLerp(.24f,.55f,t)));
-   float pixelY=t<mouth?Lerp(crop.height,crop.width,t/mouth):t<eye?Lerp(crop.width,crop.y,(t-mouth)/(eye-mouth)):crop.y-(t-eye)*370;
+   float pixelY=t<mouth?Lerp(crop.height,crop.width,t/mouth):t<eye?Lerp(crop.width,crop.y,(t-mouth)/(eye-mouth)):crop.y-(t-eye)*(tex=="PortraitAtlas"?370:(crop.height-crop.y)*1.93f);
    aspect*=Lerp(.32f,1,SmoothStep(0,1,InverseLerp(0,.235f,t)));
    uv[k]=new((crop.x+x*aspect*halfWidth)/sheet.width,1-pixelY/sheet.height);
    weights[k]=front*SmoothStep(0,1,InverseLerp(.415f,.713f,z+.35f*SmoothStep(0,1,InverseLerp(.29f,.56f,t))));

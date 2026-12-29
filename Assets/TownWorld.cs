@@ -46,6 +46,7 @@ public partial class Town {
  }
  void Labels(){
   if(handling!=0)return;
+  if(destination>0){var q=ScreenAt(World(Door(destination))+Vector3.up*1.8f);Marker(Mathf.Clamp(q.x,130,590),Mathf.Clamp(q.y,227,860),"Enter "+RoomName(destination),true);}
   for(int i=0;i<10;i++)if(Visible(i)){
    var point=ScreenAt(World(stops[i])+Vector3.up*(ids[i]<0?1.47f:1.99f));
    string label=i==5&&s.leased?"My stall Lv. "+(s.level+1):names[i];
@@ -63,6 +64,7 @@ public partial class Town {
  }
 
  void LateUpdate(){
+  if(room!=null){RoomScene();return;}
   city.Show(s);sun.intensity=s.Inside?1.1f:Mathf.Lerp(.28f,1.15f,Mathf.Clamp01(Mathf.Sin((s.Hour-6)*Mathf.PI/15f)));sun.transform.rotation=Quaternion.Euler(Mathf.Clamp(70-Mathf.Abs(s.Hour-13)*7,10,70),48+s.day%7*4,0);
   sun.shadowStrength=Talking?.28f:s.Inside?.36f:.72f;
   Shader.SetGlobalFloat("_CloseUp",Talking?1:0);

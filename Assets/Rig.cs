@@ -83,7 +83,7 @@ public sealed partial class Citizen {
   }
  }
  void Limbs(int i,int id,float width,string shirt,string pants,string skin){
-  bool shortSleeve=id is -1 or 1 or 7 or 5 or 10;
+  bool shortSleeve=id is -1 or 1 or 7 or 5 or 10 or 6 or 2 or 4;
   float[] arm={.53f,.65f,.69f,.71f,.74f,.77f,.8f,.82f,.84f,.88f,.86f,.85f,.81f,.86f,.96f,.98f,.95f,.98f,.95f,.96f,.99f,1,.995f,.985f,.963f,.881f,.676f,.05f};
   var sleeve=Form(upper[i],0,-.499f,0,.17f,.584f,.181f,shirt,arm);
   var mesh=sleeve.GetComponent<MeshFilter>().sharedMesh;
@@ -105,7 +105,7 @@ public sealed partial class Citizen {
    if(d>.411f)return Pair(2,3,(d-.433f)/.077f);
    return Pair(1,2,(d-.198f)/.146f);
   });
-  string hue=id==0?"352D31":skin;
+  string hue=id is 0 or 2 or 11?"352D31":skin;
   O(wrists[i],0,-.047f,0,.094f,.128f,.115f,hue);
   float[] outline={.59f,.79f,.81f,.78f,.83f,.78f,.81f,.84f,.87f,.85f,.82f,.79f,.79f,.83f,.84f,.8f,.82f,.84f,.86f,.89f,.93f,.96f,.98f,.99f,1,1,.99f,.9f,.32f};
   var leg=Form(thigh[i],0,-.697f,0,width*.429f,.765f,.227f,pants,outline);

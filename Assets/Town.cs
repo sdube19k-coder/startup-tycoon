@@ -28,12 +28,12 @@ public partial class Town:MonoBehaviour {
  void Start(){
   Application.runInBackground=testing;Application.targetFrameRate=60;
   RunState.LoadRules();CreateWorld();s=testing?new RunState():RunState.Load();SetupWeek();Snap();
-  if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-townTest")>=0)StartCoroutine(Verify());
+  if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-townTest")>=0)StartCoroutine(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-venueTest")>=0?VerifyVenues():Verify());
  }
  void Snap(){goal=Pos;walk=-1;yaw=180;manual=false;}
  void OnApplicationPause(bool pause){if(s==null||testing)return;if(pause)s.Save();else Settle();}
  void OnApplicationQuit(){if(s!=null)s.Save();}
- void Open(int i){pace=0;goal=Pos;walk=-1;drag=false;stick=Vector2.zero;panel=i;opened=clock;manual=false;}
+ void Open(int i){destination=0;pace=0;goal=Pos;walk=-1;drag=false;stick=Vector2.zero;panel=i;opened=clock;manual=false;}
  void Go(int i){Open(-1);walk=i;goal=stops[i];}
  void Act(int a){
   bool inside=s.Inside;
@@ -52,12 +52,16 @@ public partial class Town:MonoBehaviour {
  }
  void Update(){
   travel=Vector2.zero;clock+=Time.deltaTime;
+  if(room!=null){RoomInput();return;}
   if(handling!=0){if(clock-started>.72f){int done=handling;handling=0;Act(done);}return;}
   if(s.Home)return;
+  if(destination>0&&panel<0&&Vector2.Distance(Pos,Door(destination))<24){EnterRoom(destination);return;}
   if(Input.GetKeyDown(KeyCode.Escape)){Open(panel<0?10:-1);return;}
   if(panel>=0||s.Home)return;
   Vector2 p=(new Vector2(Input.mousePosition.x,Screen.height-Input.mousePosition.y)-Offset)/Scale;
   var center=new Vector2(127,1100);
+  if(Input.GetMouseButtonDown(0)&&panel<0&&!s.Inside&&p.y>1194&&p.x<164){Open(70);return;}
+  if(Input.GetMouseButtonDown(0)&&p.y>220)destination=0;
   if(Input.GetMouseButtonDown(0)&&p.x>=0&&p.x<=720&&p.y>=0&&p.y<=1280){
    if(p.y>1184){Open(10);return;}
    if(p.y<112){Open(10);return;}
@@ -72,7 +76,7 @@ public partial class Town:MonoBehaviour {
   if(!Input.GetMouseButton(0)&&drag){drag=false;goal=Pos;}
   stick=drag?Vector2.ClampMagnitude((p-center)/70,1):Vector2.zero;
   var dir=stick+new Vector2((Input.GetKey(KeyCode.D)?1:0)-(Input.GetKey(KeyCode.A)?1:0),(Input.GetKey(KeyCode.S)?1:0)-(Input.GetKey(KeyCode.W)?1:0));
-  if(dir.magnitude>.1f){walk=-1;var axis=Quaternion.Euler(0,eye.transform.eulerAngles.y,0)*new Vector3(dir.x,0,-dir.y);goal=Pos+new Vector2(axis.x,-axis.z).normalized*120;}
+  if(dir.magnitude>.1f){destination=0;walk=-1;var axis=Quaternion.Euler(0,eye.transform.eulerAngles.y,0)*new Vector3(dir.x,0,-dir.y);goal=Pos+new Vector2(axis.x,-axis.z).normalized*120;}
   else if(drag||manual)goal=Pos;
   manual=dir.magnitude>.1f;
   if(Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.Space)){if(Near()>=0)Talk(Near());else Go(Objective);return;}
@@ -115,6 +119,7 @@ public partial class Town:MonoBehaviour {
  void OnGUI(){
   GUI.matrix=Matrix4x4.TRS(Offset,Quaternion.identity,Vector3.one*Scale);
   GUI.BeginGroup(new Rect(0,0,720,1280));
+  if(room!=null){RoomHUD();GUI.EndGroup();return;}
   if(s.Home){HomeScreen();GUI.EndGroup();return;}
   if(!Talking)Labels();
   if(!Talking){
@@ -132,6 +137,7 @@ public partial class Town:MonoBehaviour {
   Card(447,1048,245,105,true);
   Txt(handling!=0?"Working...":Near()<0?"Go to task":Near()==1?"Pick up":Near()==2?"Stock":"Talk",447,1048,245,105,32,"101A32");
   if(until>clock&&toast!=""){Box(60,876,600,70,"0F213DF0");Txt(toast,60,876,600,70);}
+  if(!s.Inside){Card(12,1196,152,68,true);Txt("Places",12,1196,152,68,25,"15213B");}
   Card(172,1196,376,68);Txt(L("Phone   /   Map","Móvil   /   Mapa"),172,1196,376,68,25);
   } if(panel>=0)Popup();
   GUI.EndGroup();
@@ -143,6 +149,7 @@ public partial class Town:MonoBehaviour {
  }
  void Popup(){
   if(!Talking)Box(0,0,720,1280,"050C21CA",0);
+  if(panel==70){DirectoryPanel();return;}
   if(panel>=50){Operations();return;}
   if(panel>=40){Portfolio();return;}
   if(panel==16){Receipt();return;}

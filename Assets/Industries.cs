@@ -27,11 +27,16 @@ public partial class RunState {
    if(cash<n)return false;Post(u,title,-n,cost:n);return true;
   }
   string End(string msg,int minutes=60){o.quality=Math.Clamp(o.quality,0,100);Advance(minutes);return msg;}
-  bool Buyer(){o.visits++;return Roll(3000+u*117+o.kind*8191+o.visits,100)<Chance(o);}
+  bool Buyer(){
+   o.visits++;int id=visitingCustomer>=0?visitingCustomer:GuestFor(kind,o.visits);
+   var p=sim.people[id];int premium=Math.Max(0,o.price-Index(QuotesLocal[kind]));
+   return Roll(3000+u*117+o.kind*8191+o.visits*o.visits*107+day*day*37,100)<Math.Clamp(Chance(o)+guestLoyalty[id]+(follow[id]>=day?5:0)-premium*p.sensitivity/2,2,98);
+  }
   string Lost(){o.missed++;return End("No conversion • review price and quality",45);}
   void Sale(int amount,string label){
    Post(u,label,amount,earn:amount);o.sold++;o.reputation=Math.Min(100,o.reputation+1);
-   int id=kind==2||kind==4||kind==5||kind==9?8+Roll(u+o.sold,2):Roll(u+o.sold,5);
+   int id=visitingCustomer>=0?visitingCustomer:GuestFor(kind,o.visits);
+   if(lastGuestDay[id]!=day){lastGuestDay[id]=day;guestLoyalty[id]=Math.Min(6,guestLoyalty[id]+1);}
    Contact(id,amount,u,label);
   }
   switch(kind){

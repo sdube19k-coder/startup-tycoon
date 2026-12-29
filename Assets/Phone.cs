@@ -80,6 +80,7 @@ public partial class Town{
     for(int i=0;i<5;i++)if(Button(places[i],220+105*i,i==0)){Go(new[]{0,5,6,7,9}[i]);return;}
     if(Button("Fountain Square",752,false)){VisitSquare();return;}
     if(Button("Home   /   Replay tutorial",860,false)){Act(20);return;}
+    if(Button("Business interiors",954,false))Visit(70);
    }
   }else if(panel==15){
    string[] opts={"Large text","Reduced motion","Battery saver   /   30 fps","Sound effects","Vibration"};

@@ -71,6 +71,20 @@ public static class SimulationTests {
   for(int i=0;i<365;i++){mixed.Rest();Audit(mixed);}
   Check(mixed.sim.funds.Length==15&&mixed.sim.journal.Count>4000,"mixed portfolio");
   Debug.Log("Mixed 15 account year passed • cash "+mixed.cash+" • entries "+mixed.sim.journal.Count);
+  var venues=New(777,9000);venues.Launch(1);
+  int paid=0;
+  for(int i=0;i<14;i++){
+   venues.Rest();venues.Advance(180);
+   venues.AtStation(1,4,0,0,-1);int beforeTrust=venues.hostTrust[1];venues.AtStation(1,4,0,0,-1);
+   Check(venues.hostTrust[1]==beforeTrust,"duplicate meeting");
+   if(i==0){venues.outlets[0].quality=25;venues.AtStation(1,0,0,0,-1);venues.AtStation(1,1,0,0,-1);Check(venues.outlets[0].work==0,"unsafe kitchen");}
+   venues.AtStation(1,3,0,0,-1);
+   venues.AtStation(1,0,0,0,-1);venues.AtStation(1,1,0,0,-1);
+   int n=venues.orders[3],openingGuest=venues.cash;venues.AtStation(1,2,0,0,3);
+   if(venues.orders[3]>n){paid++;Check(venues.cash-openingGuest==venues.outlets[0].price,"guest charge");}
+   else Check(venues.cash==openingGuest,"no charge on rejection");Audit(venues);
+  }
+  Debug.Log("Venue purchases "+paid+" of "+venues.outlets[0].visits);Check(venues.outlets[0].visits==14&&paid>0&&paid<14,"customer choices");
   var holding=New(104,8000);holding.Launch(2);holding.Launch(9);holding.Group(0,0);holding.Group(2,0);
   var worth=holding.NetWorth;var beforeGroup=holding.GroupResult(30);int beforeHQ=holding.sim.funds[6];holding.Group(3,0);var afterGroup=holding.GroupResult(30);Check(holding.sim.funds[6]==beforeHQ+50&&holding.NetWorth==worth&&afterGroup[2]==beforeGroup[2]&&beforeGroup[0]==afterGroup[0]&&beforeGroup[1]==afterGroup[1]&&beforeGroup[3]==afterGroup[3],"intercompany elimination");
   holding.Group(1,0);holding.Group(1,0);Check(holding.outlets.Count==4&&holding.outlets[3].parent==6,"acquisition");Audit(holding);
