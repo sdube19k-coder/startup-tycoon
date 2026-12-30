@@ -69,7 +69,7 @@ public partial class Town{
    else if(routeLeg>=5)routeLeg++;
    else if(routeLeg==2){
     if(confirm<0&&acting<0)guestWait-=Time.deltaTime;
-    if(guestWait<=0){if(venue<=10&&s.Site(venue)>=0){var p=s.sim.people[guest];p.satisfaction=Max(0,p.satisfaction-2);p.complaints++;s.LogClient(guest,s.outlets[s.Site(venue)].id,"Queue timeout");}routeLeg=3;result=RunState.Accounts[guest]+" left the queue";}
+    if(guestWait<=0){if(venue<=10&&s.Site(venue)>=0){var p=s.sim.people[guest];p.satisfaction=Max(0,p.satisfaction-2);s.OpenCase(guest,s.outlets[s.Site(venue)].id,"Queue timeout");}routeLeg=3;result=RunState.Accounts[guest]+" left the queue";}
    }else if(routeLeg>=4){visitorActive=false;person.root.gameObject.SetActive(false);nextVisitor=clock+(lineWalk==null?2.6f:.12f);}
    else routeLeg++;
   }

@@ -58,3 +58,7 @@ See [acceptance checks](Reports/AcceptanceQA.md) for Verification, BusinessDay, 
 ## Shipments, reviews and marketing
 
 DeskChecks and CampaignChecks run with SimulationTests. RestartChecks now includes live cargo and marketing. See [market QA](Reports/MarketQA.md).
+
+## Client records and pipeline
+
+ClientChecks, StudioChecks and RestartChecks cover client records and recovery. See [test evidence](Reports/ClientQA.md).

@@ -34,3 +34,7 @@ A purchase on credit adds stock in transit and a payable. Settlement removes the
 ## Shipments, reviews and marketing
 
 Freight is part of shipment cost. Storage posts nightly and is shown in shipment margin without a second journal expense. Advertising return uses attributed merchandise margin less campaign spend divided by spend.
+
+## Client records and pipeline
+
+Weighted potential sales exclude unpaid invoices. Lifetime receipts include the retained advance at final collection. This CRM update does not post revenue twice.

@@ -87,7 +87,8 @@ public partial class Town {
    if(Tap("Buy fund "+Money(s.sim.fundPrice),55,796,290))Execute(12);
    if(Tap("Sell 1 of "+s.sim.fundUnits,360,796,303))Execute(13);
   }
-  if(panel!=40&&panel!=43){
+  if(panel==44){if(Button("Sales pipeline   /   "+s.DueCalls+" calls due",934))Visit(85);}
+  else if(panel!=40&&panel!=43){
    string hint=panel==44?"A warm reply may improve the next offer.":panel==45?"Fund prices can fall. Tools cut block costs by $4.":panel==42?Dealers[s.supplier]+" • "+s.TransitTime/60+"h transit. Storage $1 per lot per night.":"Late delivery costs $10 per day. QA may require retests.";
    Txt(info==""?hint:info,62,panel==41?990:929,596,panel==41?81:108,21,"FFDB52");
   }

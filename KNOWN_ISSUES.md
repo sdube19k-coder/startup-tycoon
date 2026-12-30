@@ -21,3 +21,7 @@ The studio has three concurrent briefs and one subscription product. Statements 
 ## Shipments, reviews and marketing
 
 Legacy aggregate inventories preserve total book and grade but lack historic vendor detail. Marketing targets five existing retail contacts. Full team reviews are limited to the three core roles. See [market QA](Reports/MarketQA.md).
+
+## Client records and pipeline
+
+Pre-existing saves lack historical contract detail and may lack complaint origin. CRM still uses ten contacts. See [client QA](Reports/ClientQA.md).

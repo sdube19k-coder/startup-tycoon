@@ -47,3 +47,7 @@ Procurement and TradeCredit manage orders and bills on RunState. StudioDeals han
 ## Shipments, reviews and marketing
 
 Cargo is a FIFO subledger reconciled to quantity, grade and book value. Employee records retain shift snapshots. Campaigns maintain unique retail contact masks and track checkout margins.
+
+## Client records and pipeline
+
+ClientBook projects retail, software and wholesale opportunities from existing simulation data. Agreements, referrals and cases persist in RunState.

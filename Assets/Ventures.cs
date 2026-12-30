@@ -27,6 +27,8 @@ public partial class RunState{
  public int Exposure{get{int n=0;for(int i=0;i<3;i++)n+=Mark(i);return n;}}
  public void Contact(int i,int amount,int unit=-1,string memo="Payment"){
   LogClient(i,unit<0?(i<5?1:i<8?2:3):unit,memo,amount);
+  if(amount<=0)return;
+  if(sponsor[i]>0){if(follow[i]>=day)converted[sponsor[i]-1]++;sponsor[i]=0;}
   if(lastSeen[i]!=day)clientDay++;
   lastSeen[i]=day;orders[i]++;spent[i]+=amount;
  }
@@ -77,11 +79,12 @@ public partial class RunState{
     if(i>=8||cash<5||follow[i]>=day||(i>=5&&project==i-5))break;
     Post(i<5?1:2,"Follow up "+Accounts[i],-5,cost:5);m.people[i].called=day;
     m.skill[8]++;Advance(30);
-    if(Roll(145+i,100)>m.people[i].satisfaction+m.skill[8]/2){follow[i]=day;return "No reply • try another day";}
+    if(Roll(145+i,100)>Relationship(i)+m.skill[8]/2){follow[i]=day;return "No reply • try another day";}
     follow[i]=day+2;return "Warm lead through day "+follow[i];
    case 10:if(m.buildStage==2){m.priceOffer+=5;if(m.priceOffer>m.clientBudget+35)m.priceOffer=Math.Max(10,m.clientBudget-30);return "Quote adjusted";}break;
    case 11:
     if(m.buildStage==7)break;
+    if(m.buildStage>=4)FinishAgreement(5+m.lead,ProductsIT[scopes[m.lead].type],"Cancelled",0);
     Refund(m.lead);project=-1;m.buildStage=0;progress=0;Advance(30);return "Contract closed";
    case 12:
     if(cash<m.fundPrice)break;Post(0,"Fund purchase",-m.fundPrice,goods:m.fundPrice);m.marketFund+=m.fundPrice;m.fundUnits++;return "Unit purchased";
@@ -104,7 +107,7 @@ public partial class RunState{
     if(m.priceOffer>m.clientBudget){m.buildStage=3;m.priceOffer=m.clientBudget;Advance(45);return "Client countered";}
     goto case 3;
    case 3:
-    LogClient(i+5,2,"Signed",m.priceOffer);project=i;projectFee=m.priceOffer;scope.blocks=scope.revision=scope.demonstrated=scope.review=0;if(scope.billing==3)Prepayment(i,projectFee/4);progress=0;m.quality=0;m.buildStage=4;Advance(30);return "Agreement signed";
+    Sign(i+5,2,ProductsIT[scope.type],m.priceOffer);LogClient(i+5,2,"Signed",m.priceOffer);project=i;projectFee=m.priceOffer;scope.blocks=scope.revision=scope.demonstrated=scope.review=0;if(scope.billing==3)Prepayment(i,projectFee/4);progress=0;m.quality=0;m.buildStage=4;Advance(30);return "Agreement signed";
    case 4:
     if(cash<DevCost)return "Need funds to build";
     Post(2,"Development",-DevCost,cost:DevCost);
@@ -125,6 +128,8 @@ public partial class RunState{
     int fee=Math.Max(0,billed-10*delay);
     if(delay>0)m.people[i+5].satisfaction=Math.Max(0,m.people[i+5].satisfaction-5*delay);
     if(scope.prepaid>fee){int diff=scope.prepaid-fee;Post(2,"Advance refund",-diff,owed:-diff);scope.prepaid=fee;}
+    FinishAgreement(i+5,ProductsIT[scope.type],"Delivered",fee);
+    retainedAdvance[i]=scope.prepaid;
     if(scope.prepaid>0){Post(2,"Earned advance",0,owed:-scope.prepaid,earn:scope.prepaid);fee-=scope.prepaid;scope.prepaid=0;}
     libraries[scope.type]++;delivered++;m.buildStage=7;
     activeInvoice=fee;LogClient(i+5,2,"Invoice",fee);m.invoiceClient=i+5;m.nextPayment=day+1+Roll(409,3);Post(2,"Invoice",0,ar:fee,earn:fee);
@@ -133,7 +138,7 @@ public partial class RunState{
    case 8:
     if(cash<5)return "Support needs $5";
     Post(2,"Support labour",-5,cost:5);int value=m.quality>=15?21:0;
-    Post(2,"Support fee",value,earn:value);m.buildStage=0;m.maintenance++;scope.nextService=day+7;scope.retainerUntil=day+28;Advance(90);return "Support complete";
+    Post(2,"Support fee",value,earn:value);if(value>0)Contact(i+5,value,2,"Support fee");m.buildStage=0;m.maintenance++;scope.nextService=day+7;scope.retainerUntil=day+28;Advance(90);return "Support complete";
   }
   return "Select a client";
  }

@@ -36,3 +36,7 @@ Supplier lead times are 1, 3 or 6 hours. Credit is due in three days. Late bills
 ## Shipments, reviews and marketing
 
 Storage costs $1 per lot each night including transit. Reviews take one hour per employee every seven days. Coaching costs $18. Campaigns run one to seven days at one of three budget levels.
+
+## Client records and pipeline
+
+CRM calls cost $5. Case resolution costs the originating business $6. A reminder defaults to two days. Forecast weights respond to relationship scores.

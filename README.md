@@ -2,6 +2,16 @@
 
 Start with $100 in Market Quarter. Earn a wage at SuperMart, then decide how much cash to keep for stock, payroll and living costs. You can run a shop, take software projects and trade wholesale goods at the same time.
 
+## Following a sale
+
+Open **CRM → Customer directory → Sales pipeline** to filter open deals, unpaid invoices, repeat buyers, complaints or due calls. Select a client for contract history, referrals and follow-up actions. Weighted sales are estimates. Invoiced balances appear separately.
+
+| Sales pipeline | Client profile |
+|---|---|
+| ![Pipeline](docs/simulation/Operations85.png) | ![Profile](docs/simulation/Operations86.png) |
+
+[CRM test results and limitations](Reports/ClientQA.md)
+
 ## Shipments, people and advertising
 
 In **Wholesale**, open **Shipment ledger** to compare the next sale with its freight-inclusive cost and accumulated storage. The screenshot shows why a $33 sale loses $6 on a $37 shipment after two nights in storage.

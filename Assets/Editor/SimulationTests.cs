@@ -17,6 +17,7 @@ public static class SimulationTests {
  }
  public static void Run(){
   RunState.LoadRules();
+  ClientChecks.Run();
   CampaignChecks.Run();
   DeskChecks.Run();
   Verification.Retail();

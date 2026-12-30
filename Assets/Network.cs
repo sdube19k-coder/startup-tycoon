@@ -34,14 +34,18 @@ public partial class RunState {
   if(command==0){reminders[i]=day+2;LogClient(i,0,"Reminder set");return "Follow up on day "+reminders[i];}
   if(command==1){
    if(p.complaints<=resolved[i]||cash<6)return "No open case or insufficient funds";
-   Post(1,"Service recovery",-6,cost:6);resolved[i]++;p.satisfaction=Math.Min(100,p.satisfaction+12);
-   LogClient(i,1,"Complaint resolved",-6);Advance(30);return "Customer contacted";
+   var ticket=cases.Find(x=>x.client==i&&x.closed==0);int unit=ticket?.unit??1;
+   if(ticket!=null)ticket.closed=day;
+   Post(unit,"Service recovery",-6,cost:6);resolved[i]++;p.satisfaction=Math.Min(100,p.satisfaction+12);
+   LogClient(i,unit,"Complaint resolved",-6);Advance(30);return "Customer contacted";
   }
   if(command==2){
    if(p.satisfaction<70||orders[i]<2||referrals[i]>=day)return "Needs a happy repeat buyer";
    int other=(i+1+Roll(610+i,4))%5;if(other==i)other=(other+1)%5;
-   referrals[i]=day+7;follow[other]=day+2;LogClient(other,1,"Referred by "+Accounts[i]);Advance(30);return Accounts[other]+" referred";
+   referrals[i]=day+7;follow[other]=Math.Max(follow[other],day+2);
+   introduced[i]++;sponsor[other]=i+1;LogClient(i,1,"Referred "+Accounts[other]);LogClient(other,1,"Referred by "+Accounts[i]);Advance(30);return Accounts[other]+" referred";
   }
+  if(i>=5&&i<8&&PipelineStage(i-5)>=4&&PipelineStage(i-5)<=7)return "Check the active project";
   if(follow[i]>=day||cash<5)return "Check funds or active offer";
   reminders[i]=0;
   string result;

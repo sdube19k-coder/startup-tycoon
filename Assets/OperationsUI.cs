@@ -9,6 +9,8 @@ public partial class Town {
   info=s.Operation(a,i);s.Save();Chime(false);
  }
  void Operations(){
+  if(panel==85){ClientBoard();return;}
+  if(panel==86){ProfileCard();return;}
   if(panel==84){CampaignPanel();return;}
   if(panel==83){ShiftPanel();return;}
   if(panel==82){CargoPanel();return;}

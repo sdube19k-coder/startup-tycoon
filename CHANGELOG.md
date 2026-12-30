@@ -31,3 +31,7 @@ Added product ordering rules, vendor invoices, stock damage, statements, softwar
 ## Shipments, reviews and marketing
 
 Added shipment-level expense tracking, corrected mixed grades, introduced weekly reviews and expanded local marketing to eleven channels.
+
+## Client records and pipeline
+
+Added the sales pipeline, client profiles, contracts and referral outcomes. Corrected advance attribution and the business charged for complaint recovery.

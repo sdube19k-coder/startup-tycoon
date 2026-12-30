@@ -283,6 +283,11 @@ public partial class Town:MonoBehaviour {
   foreach(int screen in new[]{82,83,84}){
    Visit(screen);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Operations"+screen);
   }
+  s.Venture(0);s.Venture(2);s.Venture(3);s.sim.priceOffer=s.sim.clientBudget;s.Venture(3);
+  s.Tender(1,1);s.CRM(4,0);s.CRM(8,0);client=5;
+  foreach(int screen in new[]{85,86}){
+   Visit(screen);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Operations"+screen);
+  }
   Debug.Log("Owned shop test passed");
   s=original;Snap();Application.Quit();
  }

@@ -1,6 +1,6 @@
 # Requirement register
 
-The baseline column records the provisional audit at 72281f7. Use the current column for scope. Source names refer to Assets/*.cs unless a document is named. Tests refer to [the QA report](Reports/SimulationQA.md). [Expansion evidence](Reports/ExpansionQA.md) covers the newer tests. [Interior checks](Reports/InteriorsQA.md) cover station and venue changes. A related test on a partial row covers only the listed system. Treat any behavior outside its assertions as unverified. Missing rows identify the nearest extension point. See [acceptance checks](Reports/AcceptanceQA.md) for the workday, retail, studio and restart suites. [Market checks](Reports/MarketQA.md) cover shipments, shifts and campaigns. No device results are inferred from builds.
+The baseline column records the provisional audit at 72281f7. Use the current column for scope. Source names refer to Assets/*.cs unless a document is named. Tests refer to [the QA report](Reports/SimulationQA.md). [Expansion evidence](Reports/ExpansionQA.md) covers the newer tests. [Interior checks](Reports/InteriorsQA.md) cover station and venue changes. A related test on a partial row covers only the listed system. Treat any behavior outside its assertions as unverified. Missing rows identify the nearest extension point. See [acceptance checks](Reports/AcceptanceQA.md) for the workday, retail, studio and restart suites. [Market checks](Reports/MarketQA.md) cover shipments, shifts and campaigns. [CRM checks](Reports/ClientQA.md) cover profiles, sales estimates and balances. No device results are inferred from builds.
 
 
 ## 1. Primary objective
@@ -305,32 +305,32 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 9.3 | Store: | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 | 9.4 | Customer ID | Partially implemented | Implemented and verified | Simulation + Week | Verification | Ten seeded contacts, retail preference and spending checks |
 | 9.5 | Name | Partially implemented | Implemented and verified | Simulation + Week | Verification | Ten seeded contacts, retail preference and spending checks |
-| 9.6 | Company | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.7 | Contact details | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.8 | Industry | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.6 | Company | Partially implemented | Implemented and verified | ClientBook + Simulation | ClientChecks | Fictional profile data for ten named contacts |
+| 9.7 | Contact details | Partially implemented | Implemented and verified | ClientBook + Simulation | ClientChecks | Fictional profile data for ten named contacts |
+| 9.8 | Industry | Partially implemented | Implemented and verified | ClientBook + Simulation | ClientChecks | Fictional profile data for ten named contacts |
 | 9.9 | Budget | Partially implemented | Implemented and verified | Simulation + Week | Verification | Ten seeded contacts, retail preference and spending checks |
 | 9.10 | Preferences | Partially implemented | Implemented and verified | Simulation + Week | Verification | Ten seeded contacts, retail preference and spending checks |
-| 9.11 | Relationship score | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.11 | Relationship score | Partially implemented | Implemented and verified | ClientBook + Network | ClientChecks | Ten contacts, case and reminder tests |
 | 9.12 | Purchase history | Partially implemented | Implemented and verified | Campaigns + Network | CampaignChecks / SimulationTests | Retail receipts and lead events, scheduled CRM contacts |
 | 9.13 | Communication history | Partially implemented | Implemented and verified | Campaigns + Network | CampaignChecks / SimulationTests | Retail receipts and lead events, scheduled CRM contacts |
-| 9.14 | Active opportunities | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.15 | Previous contracts | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.16 | Outstanding payments | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.17 | Complaints | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.14 | Active opportunities | Partially implemented | Implemented and verified | ClientBook + Pipeline + Ventures | ClientChecks and StudioChecks | Stage-weighted estimates, seeded projects and wholesale orders |
+| 9.15 | Previous contracts | Partially implemented | Implemented and verified | ClientBook + Pipeline + Ventures | ClientChecks and StudioChecks | Stage-weighted estimates, seeded projects and wholesale orders |
+| 9.16 | Outstanding payments | Partially implemented | Implemented and verified | ClientBook + Pipeline + Ventures | ClientChecks and StudioChecks | Stage-weighted estimates, seeded projects and wholesale orders |
+| 9.17 | Complaints | Partially implemented | Implemented and verified | ClientBook + Network | ClientChecks | Ten contacts, case and reminder tests |
 | 9.18 | Follow-up schedules | Partially implemented | Implemented and verified | Campaigns + Network | CampaignChecks / SimulationTests | Retail receipts and lead events, scheduled CRM contacts |
 | 9.19 | Implement: | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.20 | Lead management | Missing | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.20 | Lead management | Missing | Implemented and verified | ClientBook + Network | ClientChecks | Ten contacts, case and reminder tests |
 | 9.21 | Customer segmentation | Partially implemented | Implemented and verified | Campaigns + Network | CampaignChecks / SimulationTests | Retail receipts and lead events, scheduled CRM contacts |
-| 9.22 | Sales pipeline | Missing | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.23 | Follow-up reminders | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.22 | Sales pipeline | Missing | Implemented and verified | ClientBook + Pipeline + Ventures | ClientChecks and StudioChecks | Stage-weighted estimates, seeded projects and wholesale orders |
+| 9.23 | Follow-up reminders | Partially implemented | Implemented and verified | ClientBook + Network | ClientChecks | Ten contacts, case and reminder tests |
 | 9.24 | Conversion tracking | Partially implemented | Implemented and verified | Campaigns + Network | CampaignChecks / SimulationTests | Retail receipts and lead events, scheduled CRM contacts |
 | 9.25 | Customer retention | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.26 | Repeat purchases | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.27 | Referral tracking | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.28 | Customer lifetime value | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.29 | Sales forecasting | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.26 | Repeat purchases | Partially implemented | Implemented and verified | ClientBook + Ventures | ClientChecks and StudioChecks | Cumulative receipts, synthetic repeat and referral fixtures |
+| 9.27 | Referral tracking | Partially implemented | Implemented and verified | ClientBook + Ventures | ClientChecks and StudioChecks | Cumulative receipts, synthetic repeat and referral fixtures |
+| 9.28 | Customer lifetime value | Partially implemented | Implemented and verified | ClientBook + Ventures | ClientChecks and StudioChecks | Cumulative receipts, synthetic repeat and referral fixtures |
+| 9.29 | Sales forecasting | Partially implemented | Implemented and verified | ClientBook + Pipeline + Ventures | ClientChecks and StudioChecks | Stage-weighted estimates, seeded projects and wholesale orders |
 | 9.30 | CRM actions should have meaningful outcomes based on customer relationships, communication quality, pricing and service history. | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.31 | A follow-up must not automatically guarantee a sale. | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.31 | A follow-up must not automatically guarantee a sale. | Partially implemented | Implemented and verified | ClientBook + Network | ClientChecks | Ten contacts, case and reminder tests |
 
 ## 10. Marketing and customer acquisition
 

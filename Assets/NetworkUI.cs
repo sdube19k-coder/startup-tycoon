@@ -52,7 +52,8 @@ public partial class Town {
    if(Tap("Call   $5",365,1065,298))Managed(s.CRM(client,3));
    if(Tap("Back",55,1065,298))Visit(44);
   }
-  Txt(info,60,913,600,128,23,"FFDC61");
+  if(panel==60&&info==""){if(Button("Profile & contracts",929,false))Visit(86);}
+  else Txt(info,60,913,600,128,23,"FFDC61");
   if(panel==59){
    if(Tap(confirmClosure?"Confirm closure":"Close branch",55,1065,298)){
     if(confirmClosure)Managed(s.WindDown(branch));

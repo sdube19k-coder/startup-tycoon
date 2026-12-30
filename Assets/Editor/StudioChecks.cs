@@ -31,13 +31,14 @@ public static class StudioChecks{
    billed=Math.Max(0,billed-10*Math.Max(0,a.day-a.sim.deadline));
    a.Venture(3);
    Verify(a.sim.buildStage==7&&a.Summary(30,2)[0]==billed&&a.sim.owed[2]==0&&a.libraries[type]==1,"invoice once "+type);
+   Verify(a.DueFor(5)>a.day&&a.Receivable(5)==a.activeInvoice&&a.WeightedSales(5)==0&&a.agreements[0].earned==billed,"CRM invoice");
    for(int d=0;d<5&&a.sim.buildStage==7;d++)a.Rest();
-   Verify(a.sim.ar[2]==0&&a.Summary(30,2)[0]==billed,"collection once");
+   Verify(a.spent[5]==billed&&a.orders[5]==1&&a.DueFor(5)==0&&a.sim.ar[2]==0&&a.Summary(30,2)[0]==billed,"collection once");
    a.Venture(3);Verify(p.nextService>0&&a.Balanced(),"support");
   }
   var cancel=Fresh(121);cancel.scopes[0].billing=3;cancel.Venture(2);cancel.Venture(3);cancel.sim.priceOffer=cancel.sim.clientBudget;
   int wallet=cancel.cash;cancel.Venture(3);cancel.Venture(11);
-  Verify(cancel.cash==wallet&&cancel.sim.owed[2]==0&&cancel.Balanced(),"refund");
+  Verify(cancel.agreements[0].status=="Cancelled"&&cancel.cash==wallet&&cancel.sim.owed[2]==0&&cancel.Balanced(),"refund");
   var product=Fresh(65);product.Cloud(0);Verify(product.release==0,"launch gate");
   product.delivered=1;product.Cloud(0);product.Cloud(2);
   Verify(product.subscribers>0&&product.subGross==0,"no upfront earnings");

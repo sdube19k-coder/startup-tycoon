@@ -38,3 +38,7 @@ The current register has 119 verified rows, 724 partial and 14 blocked. Of the f
 ## Shipments, reviews and marketing
 
 72 more rows passed scoped checks, including six deliverables. Totals are 191 verified, 652 partial and 14 blocked. See [market QA](Reports/MarketQA.md).
+
+## Client records and pipeline
+
+207 verified, 636 partial and 14 blocked rows. See [client QA](Reports/ClientQA.md).

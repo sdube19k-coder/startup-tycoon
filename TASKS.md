@@ -27,3 +27,7 @@ Completed the seeded workday, supplier settlement, studio billing and offline re
 ## Shipments, reviews and marketing
 
 Next checks include seller-side commodity negotiation, branch-level campaign attribution, broader role coverage and on-device testing. See [market QA](Reports/MarketQA.md).
+
+## Client records and pipeline
+
+Open CRM work includes retention testing, industry-specific opportunities and more named customers. See [client QA](Reports/ClientQA.md).

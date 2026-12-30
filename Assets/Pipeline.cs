@@ -29,6 +29,7 @@ public partial class RunState {
   }
  }
  void Collect(int client,int amount){
-  Post(2,"Invoice paid",amount,ar:-amount);Contact(client,amount,2,"Collected");sim.alert=Accounts[client]+" paid $"+amount;
+  Post(2,"Invoice paid",amount,ar:-amount);int prepaid=retainedAdvance[client-5];retainedAdvance[client-5]=0;
+  Contact(client,amount+prepaid,2,prepaid>0?"Paid incl. advance":"Collected");sim.alert=Accounts[client]+" paid $"+amount;
  }
 }

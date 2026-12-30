@@ -91,6 +91,7 @@ public partial class RunState {
   if(day>7&&!week){week=true;won=Effort>=10&&VentureProfit>=40;}
   if(week&&!won&&Effort>=10&&VentureProfit>=40)recovered=true;
   m.minute=rules.dayStart;Deliver();Economy(true);ReachCustomers();
+  if(DueCalls>0)m.alert=DueCalls+" CRM calls due";
   served=missed=0;openedDay=0;StartLedger();
  }
  string Finish(string title,int pay,int minutes,int skill,int errors=0){

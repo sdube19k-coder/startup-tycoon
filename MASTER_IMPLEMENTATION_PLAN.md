@@ -40,3 +40,7 @@ Use the current column of the [register](REQUIREMENTS_TRACEABILITY.md). Keep the
 ## Shipments, reviews and marketing
 
 Extend the original retail campaign and core payroll checks to branches. Keep visual acceptance and hardware checks separate from simulation verification.
+
+## Client records and pipeline
+
+Extend opportunity generation beyond the three core sectors. Validate retention and contacts across branches before closing CRM scope.
