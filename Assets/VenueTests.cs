@@ -26,6 +26,13 @@ public partial class Town{
   var cafe=s.outlets[s.Site(1)];
   if(cafe.resource!=2||cafe.visits!=1||s.hostTrust[1]!=8||cafe.work!=2-cafe.sold)throw new System.Exception("Café mismatch");
   yield return new WaitForEndOfFrame();Capture("CafeResult");
+  int previousGuest=guest;
+  s.Staffing(s.Site(1),0);
+  end=clock+19;
+  while(clock<end&&(previousGuest==guest||routeLeg!=2||lineWalk==null||workerWalk==null||Vector3.Distance(lineWalk.point,lineWalk.goal)>.12f))yield return null;
+  if(guest==previousGuest||workerWalk==null||lineWalk==null||routeLeg!=2||Vector3.Distance(lineWalk.point,lineWalk.goal)>.13f)throw new System.Exception("Queue or employee blocked");
+  yield return new WaitForEndOfFrame();Capture("CafeTeam");
+  Debug.Log("Staff and waiting line passed");
   if(record){filming=false;yield return null;}
   ExitRoom();yield return null;
   foreach(int k in new[]{11,12,13,2,3,4,5,6,7,8,9,10,14,15}){

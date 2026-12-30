@@ -28,6 +28,7 @@ public sealed class FloorPlan {
  public int Heading(int i)=>turns[i];
  public Vector3 Host=>centres[4]+Vector3.forward*.85f;
  public Vector3 Queue=>stands[4]+Vector3.right*(centres[4].x>0?-.74f:.74f);
+ public Vector3 SecondQueue=>Cell(Nearest(Queue+Vector3.back*.98f));
  const int W=39,H=46;
  readonly bool[] pass=new bool[W*H];
  readonly int[] parent=new int[W*H],open=new int[W*H];

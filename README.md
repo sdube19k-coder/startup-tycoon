@@ -6,6 +6,16 @@ Start with $100 in Market Quarter. Earn a wage at SuperMart, then decide how muc
 |---|---|---|
 | ![Market Quarter](docs/simulation/Plaza.png) | ![Accounts](docs/simulation/Operations52.png) | ![Journal](docs/simulation/Operations57.png) |
 
+## Staff, competition and recovery
+
+| Café service | Local competitors | Site recovery |
+|---|---|---|
+| ![Cook and two guests](docs/venues/CafeTeam.png) | ![Rival orders and results](docs/simulation/Operations54.png) | ![Recovery options](docs/simulation/Operations76.png) |
+
+Hire a specialist, then visit during their scheduled hours to see them walk between stations. The second guest waits while the first is served. Use **Operations → Competition** to compare retail orders, stock, advertising and cash. A distressed site shows **Review insolvency options** under **Site accounts**. Read the estimated personal exposure before confirming closure.
+
+See [market and recovery results](Reports/MarketQA.md) for the 365-day pricing tests and feature limits.
+
 ## Hire a specialist and finance a site
 
 Open **Business → Other industries**, choose an operating company and select **Site staff**. A café cook uses operating funds to buy ingredients and prepare meals. The cook can attempt sales during service hours, and payroll continues on quiet days. Use **Accounts** to add capital, review debt or renew a license.

@@ -9,9 +9,9 @@
 | Customer decisions | In an independent 14-day fixture, low hygiene prevented preparation. Cleaning restored service. 13 purchases and one refusal. The suite checks guest balances on payment and no revenue on rejection. | One repeat buyer and one price. No claim of general balance. |
 | Desk operations | Registered a studio, hired its developer, prevented a duplicate daily supplier negotiation, borrowed at the bank. | Simulation handlers. No device UI automation. |
 | Venue save | Reloaded venue 11, selected item 2 and rapport 8 from a generated envelope. Existing v1, portfolio and offline fixtures retained. | Room positions, active visitors and unfinished gestures restart on load. |
-| Performance | After visiting all locations the Windows player reported 8,265,728 managed bytes and 175,218,168 Unity allocated bytes.  | Different memory measures. The recording uses a 24 fps capture clock. No measured sustained fps or Android performance result. |
+| Performance | After visiting all locations the Windows player reported 8,531,968 managed bytes and 178,334,320 Unity allocated bytes.  | Different memory measures. The recording uses a 24 fps capture clock. No measured sustained fps or Android performance result. |
 
-The simulation tests live in Assets/Editor/SimulationTests.cs. BuildTown.Windows and BuildTown.Android run them before packaging. For the player walkthrough prepare Build/Sim/WalkFrames and run the Windows executable with -townTest -venueTest -townClip -screen-fullscreen 0 -screen-width 504 -screen-height 896. Test mode suppresses user saves. Build/Sim/Interiors.mp4 encodes the 519 captured frames at 24 fps. The graphics backend logged D3D12 timing and diagnostics warnings.
+The simulation tests live in Assets/Editor/SimulationTests.cs. BuildTown.Windows and BuildTown.Android run them before packaging. For the player walkthrough prepare Build/Sim/MarketFrames and run the Windows executable with -townTest -venueTest -townClip -screen-fullscreen 0 -screen-width 504 -screen-height 896. Test mode suppresses user saves. Build/Sim/MarketShift.mp4 encodes the 874 captured frames at 24 fps. The graphics backend logged D3D12 timing and diagnostics warnings.
 
 ## Routes and routines
 
@@ -28,7 +28,7 @@ The editor checked 75 station approaches from the entrance, all 375 ordered pair
 ## Implementation boundaries
 
 - The directory navigates to defined street points. The Enter shortcut appears within walking range. Some points share an existing block. There is no seamless door animation or distinct street facade for every tenant.
-- Staff availability follows business hours. Guests enter, approach, wait, leave or dine. One guest is active in a room. These actors do not maintain independent city-wide households, commutes or long-term goals. Adjacent characters may overlap in tight turns.
+- Staff availability follows business hours. Guests enter, approach, wait, leave or dine. One active guest and a second waiting guest can share the room with a specialist. These actors do not maintain independent city-wide households, commutes or long-term goals. Adjacent characters may overlap in tight turns.
 - The route planner checks station footprints with pedestrian clearance. The last step to a café chair uses a dedicated seating path. No full navigation mesh, dynamic crowd solver or seated animation for every role.
 - The café, office, bank and depot have direct economic tests. Other businesses share the sector-specific simulation commands. Full recruiting, advanced contract and investment controls remain in the phone. Price and purchase decisions remain actionable through dashboards.
 - Physical Android scenario J is still blocked until an authorized device appears in ADB.

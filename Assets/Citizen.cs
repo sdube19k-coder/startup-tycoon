@@ -6,10 +6,11 @@ public sealed partial class Citizen {
  Transform[] thigh=new Transform[2],shin=new Transform[2],foot=new Transform[2],upper=new Transform[2],lower=new Transform[2];
  float cycle,blend;
  static readonly float[] tube={.05f,.91f,1,.98f,.91f,.85f,.82f,.76f,.08f};
- public Citizen(int id){
+ public Citizen(int id,bool uniform=false){
   bool hero=id==-1,woman=id is 1 or 3 or 6 or 10 or 12,large=id==5||id==7;
   string key="GarmentAtlas";
   string shirt=id switch{-1=>"B62320",2=>"F07E20",4=>"94BAF5",6=>"241E2C",11=>"F67323",14=>"2257A6",15=>"242747",0=>"FFBF15",1=>"F6E1CC",3=>"272944",5=>"FFF0CF",7=>"DFBEA8",10=>"92B5ED",_=>"FC8798"};
+  if(uniform)shirt=id switch{12=>"13786F",4=>"305D91",11=>"734C2F",_=>"256469"};
   string pants=id switch{-1=>"403936",5=>"625158",1=>"35496D",12=>"EBCBAC",_=>"23253B"};
   if(id==2)pants="ED7621";
   string skin="ED985D",hair="27191D",shoe=hero?"F6EAE1":id is 0 or 1?"FFEED3":"282028";

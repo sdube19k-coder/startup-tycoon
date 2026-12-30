@@ -26,3 +26,7 @@ Five previously missing audit entries now have partial implementations. Both tar
 ## Company operations and markets
 
 The ten industry shift fixtures passed. The Windows walkthrough exercised the shop, crossed the square and captured the staffing, account and securities screens. See [company QA](Reports/CompanyQA.md).
+
+## Competition, shifts and recovery
+
+The three-store market and recovery tests are documented in [Market QA](Reports/MarketQA.md). The fixture uses three rival businesses in addition to the player.

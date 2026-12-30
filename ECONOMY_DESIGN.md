@@ -22,3 +22,7 @@ Eligible customers take an affordable in-stock companion item at a $2 reduction 
 ## Company operations and markets
 
 Site principal is due after seven days. Reputation sets daily interest at 1% or 2%, rounded up. Monthly retail tax takes 5/105 of qualifying gross sales before profit tax. Sector permits last 90 days and cost $12 to renew. The city bond pays $5 at 30 days on $100 face value. Economy.json holds the configurable terms.
+
+## Competition, shifts and recovery
+
+Shoppers compare available offers, distance, price, service, quality, reputation and loyalty. Rival stock is purchased with finite cash and sold at average cost basis. The site recovery path sells assets at half book and attaches unpaid principal to the player. No automatic profit is credited on closure.

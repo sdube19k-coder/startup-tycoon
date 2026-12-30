@@ -24,9 +24,10 @@ public partial class Town{
    browseStation=interest[venue];
    if(venue is 6 or 14)browseStation=(ordinal+guest)%4;
    routeLeg=browseStation<0?1:0;
-   visitor=guest>=8?courier:guest switch{0=>locals[3],1=>locals[5],2=>locals[8],3=>locals[0],_=>commuter};
-   if(visitor==hostActor)visitor=commuter;
-   sit=0;walker=new(-.42f,0,-4.5f);visitorSpeed=0;
+   if(lineWalk!=null){
+    guest=nextGuest;visitor=lineWalk.actor;walker=lineWalk.point;routeLeg=1;lineWalk=null;
+   }else{visitor=GuestActor(guest,null);walker=new(-.42f,0,-4.5f);}
+   joinAt=clock+4;sit=0;visitorSpeed=0;
    guestWait=14+s.sim.people[guest].patience*.38f;
   }
   var person=visitor;if(person==null)return;
@@ -69,7 +70,7 @@ public partial class Town{
    else if(routeLeg==2){
     if(confirm<0&&acting<0)guestWait-=Time.deltaTime;
     if(guestWait<=0){if(venue<=10&&s.Site(venue)>=0){var p=s.sim.people[guest];p.satisfaction=Max(0,p.satisfaction-2);p.complaints++;s.LogClient(guest,s.outlets[s.Site(venue)].id,"Queue timeout");}routeLeg=3;result=RunState.Accounts[guest]+" left the queue";}
-   }else if(routeLeg>=4){visitorActive=false;nextVisitor=clock+2.6f;}
+   }else if(routeLeg>=4){visitorActive=false;person.root.gameObject.SetActive(false);nextVisitor=clock+(lineWalk==null?2.6f:.12f);}
    else routeLeg++;
   }
   sit=MoveTowards(sit,routeLeg==7&&guestWait>.52f?1:0,Time.deltaTime*2.4f);
@@ -116,7 +117,7 @@ public partial class Town{
    host.Expression(clock+1.2f,replying);host.Pose(stride,false,replying,clock+1.2f);
    if(!speak&&!replying&&stride<.001f&&hostTask!=0)host.Reach(Clamp01((hostClock-clock)/1.95f),hostTask==1?4:2);
   }
-  Visitors();
+  Visitors();Crew();
   int a=0,b=0;
   if(venue<=10&&s.Site(venue)>=0){var o=s.outlets[s.Site(venue)];a=o.resource;b=o.work;}
   if(venue==12){a=s.stock;b=s.lots[selection];}

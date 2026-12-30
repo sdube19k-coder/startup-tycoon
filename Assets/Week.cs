@@ -22,10 +22,9 @@ public partial class RunState {
  public int StockValue(int i){int v=0;foreach(var b in sim.lots)if(b.sku==i)v+=b.count*b.price;return v;}
  public int Value=>sim.book[1];
  public int ShelfCount=>Sum(rack);
- public int Bid(int i)=>Math.Max(1,Index(Cost[i])+sim.rival.markup-(sim.rival.ad>0?2:0));
  public bool indexedPrices;
  public int ListPrice(int i)=>indexedPrices?Index(Standard[i]):tags[i];
- public int Ask(int i)=>Math.Max(1,(match&&sim.rival.stock>0?Math.Min(ListPrice(i),Bid(i)):ListPrice(i))-(sim.discount?2:0));
+ public int Ask(int i)=>Math.Max(1,(match?Math.Min(ListPrice(i),Bid(i)):ListPrice(i))-(sim.discount?2:0));
  public int Shopper(int k)=>(Roll(31,5)+k*3)%5;
  public int Wants(int k){
   var p=sim.people[Shopper(k)];return Roll(45+k,100)<40?p.likes:(Roll(19,5)+k*3)%5;
@@ -39,11 +38,12 @@ public partial class RunState {
  public void Init(){
   if(demandHistory==null||demandHistory.Length!=35){demandHistory=new int[35];demandDays=0;}
   foreach(var site in outlets)if(site.permitUntil==0)site.permitUntil=day+rules.permitDays-1;
-  InitFirms();if(catalog>0){Bootstrap();UpgradeBooks();return;}
+  foreach(var site in outlets)if(site.wage>0&&site.tenure==0&&site.morale==0){site.morale=80;site.stamina=100;site.outputAtDawn=site.output;}
+  InitFirms();if(catalog>0){Bootstrap();UpgradeBooks();OpenMarket();return;}
 
   reserve=new int[5];rack=new int[5];tags=(int[])Standard.Clone();sold=new int[5];income=new int[5];
   for(int i=0;i<stock;i++)reserve[i%5]++;
-  catalog=1;reportDay=0;Bootstrap();UpgradeBooks();if(phase==6){FillAll();StartLedger();}
+  catalog=1;reportDay=0;Bootstrap();UpgradeBooks();OpenMarket();if(phase==6){FillAll();StartLedger();}
  }
 
  public int UnitCost(int i,bool delayed=false)=>Math.Max(2,Index(Cost[i])+(sim.supply<80?2:0)-(delayed?(SupplierTerms?2:1):0)-(sim.skill[1]>=8?1:0));
@@ -89,9 +89,7 @@ public partial class RunState {
   if(rack[i]==0)return "Empty";
   if(QuoteRetail(k)>Limit(k))return "Too high";
   if(k*3>p.patience+staff*10+(Worker(0)?.communication??0)+sim.skill[0]/4)return "Left";
-  var r=sim.rival;
-  int edge=(QuoteRetail(k)-Bid(i))*p.sensitivity+r.reputation+Roll(350+k,6)+r.ad/2-rep-level*2-p.loyalty-p.satisfaction/12-sim.skill[6]/12;
-  return r.stock>0&&Bid(i)<=Limit(k)&&edge>10?"Rival":"Ready";
+  return BestAlternative(k,out int edge)>=0&&edge>10?"Rival":"Ready";
  }
  string Serve(){
   int k=served++,i=Wants(k),id=Shopper(k);var p=sim.people[id];string reason=Reason(k);p.visits++;

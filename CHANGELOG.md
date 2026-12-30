@@ -19,3 +19,7 @@ Added the retail stock planner, optional paired sales, reward stamps, timed clie
 ## Company operations and markets
 
 Added control dates, site credit and transfers, specialist shifts, license renewals, retail sales tax, fictional Harbor shares and city bonds.
+
+## Competition, shifts and recovery
+
+Added a second customer in line, visible specialists, morale and attendance, retail competitors with separate ledgers and site bankruptcy with personal guarantees.

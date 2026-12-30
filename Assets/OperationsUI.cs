@@ -9,6 +9,7 @@ public partial class Town {
   info=s.Operation(a,i);s.Save();Chime(false);
  }
  void Operations(){
+  if(panel==76){RecoveryPanel();return;}
   if(panel==75){Markets();return;}
   if(panel==74){TeamPanel();return;}
   if(panel==73){SitePanel();return;}
@@ -77,17 +78,21 @@ public partial class Town {
    if(Tap("Calendar",365,395,300))Visit(72);
    if(Button(m.discount?"Remove discount":"Reduce shelf prices by $2",819))Command(13);
   }else if(panel==54){
-   var r=m.rival;
-   Sheet("Competition",s.News+"   /   Demand "+m.mood);
-   Row(-1,218,60,"Shop","Sales","Stock","Staff");
-   Row(0,279,68,"Mine",""+m.customerSales,""+s.stock,""+s.staff);
-   Row(1,348,68,"Eastside",""+r.sales,""+r.stock,""+r.staff);
-   int share=m.customerSales*100/Mathf.Max(1,m.customerSales+r.sales);
-   Txt("Local sales share   "+share+"%",55,442,610,60);
-   Box(70,516,580,29,"0A1630");if(share>0)Box(70,516,5.8f*share,29,"36D89C");
-   Row(-1,573,60,"Index","Supply","Rate","Rival ads");
-   Row(1,634,70,(m.priceIndex/10f).ToString("0.0"),m.supply+"%",m.rate+"%",Money(r.ad));
-   Txt("Eastside has "+r.branches+" outlets and "+Money(r.cash)+" cash. Rival prices appear in your shop price list.",71,742,574,130,25);
+   Sheet("Competition",s.News+"    /    Lifetime retail orders");
+   Row(-1,210,56,"Shop","Orders","Stock","Staff","Sites");
+   Row(0,268,60,"Mine",""+m.customerSales,""+s.stock,""+s.staff,""+(s.leased?1:0));
+   for(int j=0;j<3;j++){
+    var r=s.Competitor(j);
+    Row(j+1,329+j*61,61,r.name.Split(' ')[0],""+r.sales,""+r.stock,""+r.staff,r.closed?"Closed":""+r.branches);
+   }
+   int share=m.customerSales*100/Mathf.Max(1,m.customerSales+s.RivalOrders);
+   Txt("Home shop share   "+share+"%",55,520,610,60);
+   Box(70,592,580,24,"0A1630");if(share>0)Box(70,592,5.8f*share,24,"36D89C");
+   Row(-1,641,56,"Shop","Cash","Net","Ads","Quality");
+   for(int j=0;j<3;j++){
+    var r=s.Competitor(j);
+    Row(j,699+j*60,60,r.name.Split(' ')[0],Money(r.cash),Money(r.revenue-r.cost),Money(r.ad),r.quality+" / 6");
+   }
   }else if(panel==55){
    Sheet("Skills","Select a skill to train");
    for(int i=0;i<10;i++)if(Tap(skills[i]+"  "+m.skill[i],52+i%2*311,240+i/2*98,302,i==skillPick))skillPick=i;

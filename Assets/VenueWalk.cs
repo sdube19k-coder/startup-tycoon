@@ -43,7 +43,7 @@ public partial class Town {
  void EnterRoom(int k,bool resume=false){
   Open(-1);venue=k;room=RoomFor(k);roomStart=clock;
   path.Clear();pathIndex=0;here=aim=new(0,0,-3.62f);angle=180;selection=0;station=acting=confirm=-1;result="";
-  hostTask=0;hostPace=0;hostClock=clock+1.1f;hostActor=StaffMember(k);visitor=null;slot=k==14?s.outlets.FindIndex(o=>!o.closed&&o.kind==0):s.outlets.FindIndex(o=>o.kind!=11&&!o.closed);
+  ClearCrew();hostTask=0;hostPace=0;hostClock=clock+1.1f;hostActor=StaffMember(k);visitor=null;slot=k==14?s.outlets.FindIndex(o=>!o.closed&&o.kind==0):s.outlets.FindIndex(o=>o.kind!=11&&!o.closed);
   if(resume){
    selection=Clamp(s.venueItem,0,2);
    if(s.venueSlot>=0&&s.venueSlot<s.outlets.Count&&!s.outlets[s.venueSlot].closed)slot=s.venueSlot;
@@ -54,6 +54,7 @@ public partial class Town {
   s.Save();
  }
  void ExitRoom(){
+  ClearCrew();
   if(visitor!=null)visitor.root.gameObject.SetActive(false);
   hostActor.root.gameObject.SetActive(false);
   room.root.gameObject.SetActive(false);pool.Add(room);
@@ -183,7 +184,10 @@ public partial class Town {
    else if(venue>=14&&slot>=0){for(int i=0;i<s.outlets.Count;i++){slot=(slot+1)%s.outlets.Count;var o=s.outlets[slot];if(!o.closed&&(venue==14?o.kind==0:o.kind!=11))break;}s.venueSlot=slot;result=ContextLine();}
    else result=venue<=10?tips[venue]:"Bank services available from 09:00 to 17:00";
   }
-  if(room!=null)Txt("Staff   "+s.StaffStart(venue)+":00 – "+s.StaffEnd(venue)+":00     /     "+(s.Attended(venue)?"On duty":"Off duty"),45,1182,630,63,22);
+  if(room!=null&&OnShift()!=null&&Tap(RunState.TeamNames[venue]+"   /   "+(OnShift().lastTask??"On shift"),45,1182,630,false,63)){
+   var o=OnShift();result=RunState.Roles[venue]+" • "+o.output+" tasks • shift ends "+(o.shiftStart+8)+":00";
+  }
+  else if(room!=null&&OnShift()==null)Txt("Staff   "+s.StaffStart(venue)+":00 – "+s.StaffEnd(venue)+":00     /     "+(s.Attended(venue)?"On duty":"Off duty"),45,1182,630,63,22);
  }
  string DeskLabel(){
   if(venue<=10&&s.Site(venue)<0)return "Open here   "+Money(Setup[venue])+" + $150 reserve";

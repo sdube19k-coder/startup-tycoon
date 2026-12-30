@@ -366,82 +366,82 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 11.1 | Employees must be independent simulated characters. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.2 | Each employee should have: | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.3 | Name and identity | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.4 | Job role | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.5 | Experience | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.6 | Technical skills | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.7 | Communication skills | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.8 | Productivity | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.9 | Salary expectations | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.10 | Loyalty | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.11 | Morale | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.12 | Energy | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.13 | Attendance | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.14 | Performance history | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.15 | Implement: | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.16 | Recruitment | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.17 | Job advertisements | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.18 | Candidate interviews | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.19 | Salary negotiation | Missing | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.20 | Hiring | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.21 | Training | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.22 | Promotions | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.23 | Bonuses | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.24 | Performance reviews | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.25 | Shift scheduling | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.26 | Leave management | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.27 | Resignation | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.28 | Employee termination | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.29 | Replacement hiring | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.30 | Employees should have different skills and personalities. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.31 | Underpaid or overworked employees may become dissatisfied, perform poorly or resign. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.32 | Experienced employees should improve business performance but cost more. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.33 | Retail: | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.34 | Cashiers, salespeople, stock managers, supervisors and store managers. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.35 | Software: | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.36 | Frontend developers, backend developers, mobile developers, AI engineers, designers, QA engineers, DevOps engineers, sales executives and project managers. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.37 | Trading: | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.38 | Purchasing agents, warehouse workers, logistics managers, sales representatives and accountants. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.39 | Management: | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.40 | HR managers, finance managers, operations managers and executives. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
-| 11.41 | Managers should allow the player to delegate operations and manage multiple companies. | Partially implemented | Partially implemented | Recruitment + Operations | Staffing | One core employee per role |
+| 11.1 | Employees must be independent simulated characters. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.2 | Each employee should have: | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.3 | Name and identity | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.4 | Job role | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.5 | Experience | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.6 | Technical skills | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.7 | Communication skills | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.8 | Productivity | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.9 | Salary expectations | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.10 | Loyalty | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.11 | Morale | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.12 | Energy | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.13 | Attendance | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.14 | Performance history | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.15 | Implement: | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.16 | Recruitment | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.17 | Job advertisements | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.18 | Candidate interviews | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.19 | Salary negotiation | Missing | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.20 | Hiring | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.21 | Training | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.22 | Promotions | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.23 | Bonuses | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.24 | Performance reviews | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.25 | Shift scheduling | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.26 | Leave management | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.27 | Resignation | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.28 | Employee termination | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.29 | Replacement hiring | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.30 | Employees should have different skills and personalities. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.31 | Underpaid or overworked employees may become dissatisfied, perform poorly or resign. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.32 | Experienced employees should improve business performance but cost more. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.33 | Retail: | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.34 | Cashiers, salespeople, stock managers, supervisors and store managers. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.35 | Software: | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.36 | Frontend developers, backend developers, mobile developers, AI engineers, designers, QA engineers, DevOps engineers, sales executives and project managers. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.37 | Trading: | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.38 | Purchasing agents, warehouse workers, logistics managers, sales representatives and accountants. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.39 | Management: | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.40 | HR managers, finance managers, operations managers and executives. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.41 | Managers should allow the player to delegate operations and manage multiple companies. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
 
 ## 12. Implement genuine business competition
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 12.1 | Replace simplistic competitor discounts with persistent AI-controlled businesses. | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.2 | Each competitor should have: | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.3 | Company identity | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.4 | Starting capital | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.5 | Business type | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.6 | Location | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.7 | Inventory | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.8 | Employees | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.9 | Pricing strategy | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.10 | Marketing budget | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.11 | Customer base | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.12 | Reputation | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.13 | Revenue | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.14 | Expenses | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.15 | Financial health | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.16 | Competitors should operate under comparable economic constraints to the player. | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.17 | They should: | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.18 | Change prices | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.19 | Launch promotions | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.20 | Hire employees | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.21 | Purchase inventory | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.22 | Acquire customers | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.23 | Expand operations | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.24 | Improve products | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.25 | Lose customers | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.26 | Experience financial difficulties | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.27 | Close businesses | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.28 | Customers must choose between businesses based on price, quality, location, availability, reputation and service. | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.29 | Implement market share tracking. | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
-| 12.30 | Do not give competitors unlimited money or artificial advantages simply to increase difficulty. | Partially implemented | Partially implemented | Week + SimulationClock | G / I | One retail rival |
+| 12.1 | Replace simplistic competitor discounts with persistent AI-controlled businesses. | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.2 | Each competitor should have: | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.3 | Company identity | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.4 | Starting capital | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.5 | Business type | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.6 | Location | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.7 | Inventory | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.8 | Employees | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.9 | Pricing strategy | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.10 | Marketing budget | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.11 | Customer base | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.12 | Reputation | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.13 | Revenue | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.14 | Expenses | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.15 | Financial health | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.16 | Competitors should operate under comparable economic constraints to the player. | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.17 | They should: | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.18 | Change prices | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.19 | Launch promotions | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.20 | Hire employees | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.21 | Purchase inventory | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.22 | Acquire customers | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.23 | Expand operations | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.24 | Improve products | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.25 | Lose customers | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.26 | Experience financial difficulties | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.27 | Close businesses | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.28 | Customers must choose between businesses based on price, quality, location, availability, reputation and service. | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.29 | Implement market share tracking. | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.30 | Do not give competitors unlimited money or artificial advantages simply to increase difficulty. | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
 
 ## 13. Accounting and financial management
 
@@ -530,23 +530,23 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 16.1 | The player must be able to make bad decisions and experience meaningful consequences. | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.2 | Implement: | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.3 | Negative cash flow | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.4 | Excess inventory | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.5 | Unpaid invoices | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.6 | Employee resignation | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.7 | Loan defaults | Missing | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.8 | Declining reputation | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.9 | Loss of customers | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.10 | Business closure | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.11 | Bankruptcy | Missing | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.12 | Debt restructuring | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.13 | Asset liquidation | Missing | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.14 | Recovery opportunities | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.15 | Bankruptcy should not automatically end the entire game. | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.16 | Allow players to recover through employment, freelancing, restructuring, selling assets or starting a smaller business. | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
-| 16.17 | Provide warnings before major financial problems become irreversible. | Partially implemented | Partially implemented | Administration + Lifestyle | Branch / F | No court process or discharge |
+| 16.1 | The player must be able to make bad decisions and experience meaningful consequences. | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.2 | Implement: | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.3 | Negative cash flow | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.4 | Excess inventory | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.5 | Unpaid invoices | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.6 | Employee resignation | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.7 | Loan defaults | Missing | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.8 | Declining reputation | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.9 | Loss of customers | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.10 | Business closure | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.11 | Bankruptcy | Missing | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.12 | Debt restructuring | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.13 | Asset liquidation | Missing | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.14 | Recovery opportunities | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.15 | Bankruptcy should not automatically end the entire game. | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.16 | Allow players to recover through employment, freelancing, restructuring, selling assets or starting a smaller business. | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.17 | Provide warnings before major financial problems become irreversible. | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
 
 ## 17. Business expansion and corporate ownership
 
@@ -679,20 +679,20 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 22.1 | Implement the original NPC roster and their intended gameplay roles. | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
-| 22.2 | NPCs should have: | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
-| 22.3 | Persistent identities | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
-| 22.4 | Daily routines | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
-| 22.5 | Employment | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
-| 22.6 | Business relationships | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
-| 22.7 | Personal preferences | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
-| 22.8 | Reputation | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
-| 22.9 | Relationship history | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
-| 22.10 | Relevant dialogue | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.1 | Implement the original NPC roster and their intended gameplay roles. | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
+| 22.2 | NPCs should have: | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
+| 22.3 | Persistent identities | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
+| 22.4 | Daily routines | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
+| 22.5 | Employment | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
+| 22.6 | Business relationships | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
+| 22.7 | Personal preferences | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
+| 22.8 | Reputation | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
+| 22.9 | Relationship history | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
+| 22.10 | Relevant dialogue | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
 | 22.11 | Individual goals | Partially implemented | Partially implemented | Planning + Week | Call and checkout fixtures | Current customer intentions only, no independent life plans |
-| 22.12 | Connect NPCs to employment, businesses, suppliers, customers, competitors and service providers. | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
-| 22.13 | Existing characters such as Shyamlal, Meera, Arjun and Kavya should have meaningful roles rather than functioning only as static dialogue triggers. | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
-| 22.14 | Relationships should influence referrals, negotiations, employment opportunities and partnerships. | Partially implemented | Partially implemented | VenueScene + VenueEconomy + TownWorld | Guest checkout / Desk operations | One visitor, scheduled staff and two street loops, no full commute |
+| 22.12 | Connect NPCs to employment, businesses, suppliers, customers, competitors and service providers. | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
+| 22.13 | Existing characters such as Shyamlal, Meera, Arjun and Kavya should have meaningful roles rather than functioning only as static dialogue triggers. | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
+| 22.14 | Relationships should influence referrals, negotiations, employment opportunities and partnerships. | Partially implemented | Partially implemented | RoomCrew + VenueScene + TownWorld | Guest checkout / Desk operations | Two visitors and visible specialist shifts, no full commute |
 
 ## 23. City and physical business interaction
 

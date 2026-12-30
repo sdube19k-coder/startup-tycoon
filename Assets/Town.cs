@@ -210,7 +210,7 @@ public partial class Town:MonoBehaviour {
  System.Collections.IEnumerator Record(){
   for(int frame=0;filming&&frame<(roomFilm?1200:720);frame++){
    yield return new WaitForEndOfFrame();
-   Capture((roomFilm?"WalkFrames/Take":"Frames/Take")+""+frame.ToString("D3"));
+   Capture((roomFilm?"MarketFrames/Take":"Frames/Take")+""+frame.ToString("D3"));
   }
   Time.captureFramerate=0;
  }
@@ -269,6 +269,12 @@ public partial class Town:MonoBehaviour {
   }
   groupSite=s.Site(1);s.Staffing(groupSite,0);s.Advance(120);Visit(74);
   yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Operations74");
+  s=new RunState{cash=2000,seed=516};s.Init();s.Launch(1);s.SiteBank(0,2);s.SiteBank(0,0);s.SiteBank(0,0);
+  for(int i=0;i<3;i++)s.SiteBank(0,4);
+  for(int i=0;i<24;i++)s.Rest();
+  groupSite=0;Visit(76);
+  yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Operations76");
+  if(!s.Distressed(s.outlets[0]))throw new System.Exception("No recovery scenario");
   Debug.Log("Owned shop test passed");
   s=original;Snap();Application.Quit();
  }

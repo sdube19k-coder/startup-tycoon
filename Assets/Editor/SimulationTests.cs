@@ -9,6 +9,11 @@ public static class SimulationTests {
  static void Audit(RunState s){
   Check(s.Balanced(),"equity or inventory");
   Check(s.stock>=0&&s.ShelfCount>=0&&s.sim.rival.cash>=0&&s.sim.rival.stock>=0,"quantities");
+  for(int j=0;j<3;j++){
+   var rival=s.Competitor(j);int qty=0,cost=0;
+   for(int n=0;n<5;n++){qty+=rival.inventory[n];cost+=rival.values[n];}
+   Check(qty==rival.stock&&cost==rival.book&&rival.cash>=0,"rival reconciliation");
+  }
  }
  public static void Run(){
   RunState.LoadRules();
@@ -102,6 +107,7 @@ public static class SimulationTests {
      }
     }
    }
+   Check(plan.Clear(plan.SecondQueue)&&Vector3.Distance(plan.SecondQueue,plan.Queue)>.6f&&plan.Path(new Vector3(.65f,0,-4.49f),plan.SecondQueue,route),"waiting line "+k);
    Check(plan.Clear(plan.Queue)&&plan.Path(new Vector3(0,0,-4),plan.Queue,route),"queue "+k);
   }
   Debug.Log("75 stations and 375 station routes passed");
@@ -172,6 +178,28 @@ public static class SimulationTests {
    Check(taxShop.salesTaxPaid>0,"retail tax paid");Audit(taxShop);
    Debug.Log("Markets, licenses and sales tax passed");
   }
+  {
+   var court=New(516,2000);court.Launch(1);court.SiteBank(0,2);court.SiteBank(0,0);court.SiteBank(0,0);
+   for(int n=0;n<3;n++)court.SiteBank(0,4);
+   for(int n=0;n<24;n++)court.Rest();
+   Check(court.outlets[0].arrears>0,"site missed principal");
+   court.Reorganize(0,false);Check(court.restructured==1&&court.sim.owed[4]>0,"site restructuring");
+   for(int n=0;n<15;n++)court.Rest();
+   int prior=court.NetWorth,courtLoss=court.sim.plant[4]-court.Recovery(court.outlets[0]);
+   court.Reorganize(0,true);
+   Check(court.outlets[0].closed&&court.sim.owed[4]==0&&court.sim.funds[4]==0&&court.NetWorth==prior-courtLoss&&court.failures==1,"bankruptcy accounting");
+   Audit(court);int afterCourt=court.cash;Shift(court);Check(court.cash>afterCourt,"employment after bankruptcy");
+   var market=New(891,1500);market.north.cash=0;market.north.markup=300;market.north.staff=0;market.Rest();market.Rest();market.Rest();
+   Check(market.north.closed,"insolvent competitor");Audit(market);
+   Debug.Log("Restructuring, bankruptcy and rival failure passed");
+  }
+  {
+   var roster=New(118,1800);roster.Launch(1);roster.Staffing(0,0);
+   var person=roster.outlets[0];person.morale=30;roster.Staffing(0,5);roster.Staffing(0,5);
+   Check(person.morale==44,"daily bonus cap");
+   roster.SiteBank(0,2);person.morale=16;person.stamina=0;
+   roster.Rest();Check(person.wage==0&&person.lastTask=="Resigned","specialist resignation");Audit(roster);
+  }
   var credit=New(310,2500);credit.Apply(5);credit.FinanceAction(0);Check(credit.line==25,"secured advance");
   credit.Personal(2);credit.Recruit(0,0,0);credit.Recruit(0,1,1);credit.wageOffer=30;credit.Recruit(0,4,1);
   Check(credit.staff==1&&credit.Worker(0).name!=null,"interview hire");
@@ -213,6 +241,10 @@ public static class SimulationTests {
    int first=empty.Shopper(0);empty.sim.people[first].stamps=3;empty.tags[empty.Wants(0)]=100;
    empty.Checkout();Check(empty.stock==10&&empty.sim.people[first].stamps==3&&empty.orders[first]==0,"reward preserved after refusal");Audit(empty);
    Debug.Log("Planner restoration and refusal checks passed");
+   var preserved=New(90,1200);preserved.Rest();preserved.Save();
+   var resumedMarket=RunState.Load();
+   Check(resumedMarket.west.cash==preserved.west.cash&&resumedMarket.north.stock==preserved.north.stock,"market persistence");
+   Audit(resumedMarket);
    holding.Save();var company=RunState.Load();
    Check(company.register.Count>=2&&company.GroupResult(30)[1]==holding.GroupResult(30)[1],"control save");
    office.Save();var resumed=RunState.Load();Check(resumed.currentVenue==11&&resumed.venueItem==2&&resumed.hostTrust[11]==8,"venue restoration");
@@ -248,7 +280,7 @@ public static class SimulationTests {
      if(t.staff==0&&t.cash>150)t.Apply(11);
      if(t.stock<3&&t.cash>100)t.Apply(16);
      t.Rest();Audit(t);Check(t.day==day+1,"I clock");
-     if(day==7||day==30||day==90||day==365)file.WriteLine(string.Join(",",matching?"match":"indexed",timer.ElapsedMilliseconds,seed,day,t.cash,t.NetWorth,t.total,t.sales,t.sim.rival.sales,t.sim.priceIndex,t.sim.stockLoss,t.sim.journal.Count));
+     if(day==7||day==30||day==90||day==365)file.WriteLine(string.Join(",",matching?"match":"indexed",timer.ElapsedMilliseconds,seed,day,t.cash,t.NetWorth,t.total,t.sales,t.RivalOrders,t.sim.priceIndex,t.sim.stockLoss,t.sim.journal.Count));
     }
    }
   }

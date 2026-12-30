@@ -19,6 +19,15 @@ using System.Collections.Generic;
 }
 [Serializable] public class RivalFirm {
  public string name="Eastside Foods";
+ public int region,quality=2,unpaid,slowDays;
+ public int[] inventory,values,relationships;
+ public bool closed;
+ public void Prepare(){
+  if(inventory!=null&&values!=null&&relationships!=null)return;
+  inventory=new int[5];values=new int[5];relationships=new int[5];
+  int left=book;
+  for(int n=stock;n>0;n--){int v=left/n;inventory[(n-1)%5]++;values[(n-1)%5]+=v;left-=v;}
+ }
  public int cash=245,stock=22,book=220,staff=1,markup=7,reputation=5,ad,sales,revenue,cost,branches=1,previous;
 }
 [Serializable] public class Employee {

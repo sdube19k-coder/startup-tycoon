@@ -15,3 +15,7 @@ Backtest demand estimates against seasonal traffic, extend offers to branch inve
 ## Company operations and markets
 
 Test ownership migration against archived saves. Expand specialist staffing into teams. Add distinct employee rigs and workplace routes. Extend permits to all company types. Calibrate retail margins with multiple rivals.
+
+## Competition, shifts and recovery
+
+Verify branches with distressed ownership changes and old loans. Test competitor survival across more seeds and re-entry after failure. Replace shared employee appearances with individually approved rigs. Profile crowded locations on hardware.

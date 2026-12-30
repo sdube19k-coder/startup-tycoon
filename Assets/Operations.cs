@@ -35,7 +35,7 @@ public partial class RunState {
     Post(1,"Campaign",-n,cost:n);m.marketingUntil=day+2;m.marketingSpend=n;m.adType=i;
     m.marketingHits=m.marketingGross=m.adLeads=0;
     for(int k=0;k<5;k++){
-     var p=m.people[k];int chance=15+10*i+rep+m.skill[3]-m.rival.ad+p.satisfaction/5;
+     var p=m.people[k];int chance=15+10*i+rep+m.skill[3]-RivalAds+p.satisfaction/5;
      if(Roll(710+k,100)<chance){p.origin=i+1;p.called=day;follow[k]=day+2;m.adLeads++;}
     }
     m.skill[3]++;Advance(60);return m.adLeads+" leads reached";

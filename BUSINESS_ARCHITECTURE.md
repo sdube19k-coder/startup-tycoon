@@ -35,3 +35,7 @@ Planning stores a rolling 35-value array on RunState. ContactCard stores an abso
 ## Company operations and markets
 
 Record stores the controlling account on each journal entry. GroupResult filters posted ownership. Specialist work calls ProcessSite through the hourly clock without recursively advancing time. Customer demand and resource checks still apply.
+
+## Competition, shifts and recovery
+
+RetailMarket prepares per-product costs and quantities from aggregate balances on first load. RoomCrew uses physical positions for one waiting customer and one assigned employee. Only the simulation posts economic actions. Receivership clears site assets and moves the remaining guaranteed debt to the player.

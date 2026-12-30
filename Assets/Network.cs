@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 [Serializable] public class Outlet {
- public int permitUntil;
+ public int nextReview,station,permitUntil;
+ public int morale,stamina,absences,tenure,bonusDay,outputAtDawn;
+ public bool absent;
  public int wage,shiftStart,nextTask,skill,output;
  public string lastTask;
  public bool paused;
@@ -130,7 +132,7 @@ public partial class RunState {
   foreach(var o in outlets){
    if(o.closed)continue;
    ServiceDebt(o);
-   if(o.kind>0){CloseIndustry(o);continue;}
+   if(o.kind>0){CloseIndustry(o);if(o.wage>0)ReviewShift(o);continue;}
    for(int i=0;i<5;i++)if(o.shelf[i]>0&&day>=o.expires[i]){
     int v=o.shelf[i]*o.cost[i];o.shelf[i]=0;Post(o.id,"Expired "+Products[i],0,goods:-v,cost:v);
    }

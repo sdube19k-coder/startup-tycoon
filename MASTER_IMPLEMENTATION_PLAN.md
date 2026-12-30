@@ -28,3 +28,7 @@ The original shop now has pricing incentives and demand estimates. Extend the fo
 ## Company operations and markets
 
 The corporate checkpoint covers transaction ownership, local borrowing and one specialist per additional industry. Remaining work includes standalone company insolvency, hiring pools, physical staff schedules and licensed multi-site expansion.
+
+## Competition, shifts and recovery
+
+The next release gates include longer queues with collision avoidance, full NPC itineraries, multiple-creditor settlements, character approval and device qualification.

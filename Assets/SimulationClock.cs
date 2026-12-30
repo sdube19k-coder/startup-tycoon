@@ -116,24 +116,6 @@ public partial class RunState {
   int before=cash,n=sim.autoCount;Advance(h*60,true);
   return "Away "+h+"h • "+(sim.autoCount-n)+" orders • cash change "+(cash-before);
  }
- void RivalSale(int k){
-  var r=sim.rival;int price=Bid(Wants(k));
-  if(r.stock<=0||price>Limit(k))return;
-  int basis=r.book/r.stock;r.book-=basis;r.cost+=basis;
-  r.stock--;r.sales++;r.cash+=price;r.revenue+=price;
- }
- void Competition(){
-  // Buyers the player never reached still have a chance to shop across town.
-  for(int k=served;k<Visitors;k++)if(Roll(798+k,100)<70)RivalSale(k);
-  var r=sim.rival;if(r.cash<=0&&r.stock<=0)return;
-  r.markup=Math.Clamp(r.markup+(r.sales==r.previous?-1:r.sales-r.previous>=3?1:0),2,13);
-  r.previous=r.sales;
-  r.ad=r.cash>=80&&Roll(608,3)==0?7:0;
-  int expense=Math.Min(r.cash,4*r.branches+6*r.staff+r.ad);r.cost+=expense;r.cash-=expense;
-  int count=Math.Max(0,Math.Min(14*r.branches-r.stock,r.cash/Index(10)));r.cash-=count*Index(10);r.stock+=count;r.book+=count*Index(10);
-  if(r.cash>420&&r.branches<3){r.cash-=180;r.branches++;r.staff++;sim.alert="Eastside opened a branch";}
-  if(r.cash==0&&r.stock==0)r.staff=0;
- }
  public int Expected(int role)=>Index(new[]{12,22,15}[role])+Math.Max(0,sim.employment-90)/3;
  public string Employ(int role){
   int wage=Expected(role);if(Worker(role)!=null||cash<35+wage||!(role==0?leased:role==1?studio:desk))return "Open company and fund hiring";

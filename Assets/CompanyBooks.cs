@@ -93,7 +93,8 @@ public partial class Town{
   string[] options={"Borrow $25","Repay $25",o.isolated?"Share funding":"Isolate cash","Deposit $50","Withdraw $50","Supply coffee"};
   for(int i=0;i<6;i++)if(Tap(options[i],55+i%2*310,495+i/2*94,298))Managed(s.SiteBank(groupSite,i));
   var eventRow=s.register.FindLast(e=>e.site==id);
-  Txt(eventRow==null?"Independent since opening":"D"+eventRow.day+"   /   "+eventRow.reason+"   /   "+(eventRow.parent==0?"Independent":s.AccountName(eventRow.parent)),55,790,610,70,22);
+  if(s.Distressed(o)){if(Tap("Review insolvency options",55,782,610,true,63)){liquidationCheck=-1;Visit(76);return;}}
+  else Txt(eventRow==null?"Independent since opening":"D"+eventRow.day+"   /   "+eventRow.reason+"   /   "+(eventRow.parent==0?"Independent":s.AccountName(eventRow.parent)),55,790,610,70,22);
   if(o.kind>0&&o.kind<11){
    if(Button("License D"+o.permitUntil+"   /   Renew "+Money(RunState.rules.permitFee),858,false))Managed(s.Renew(groupSite));
   }

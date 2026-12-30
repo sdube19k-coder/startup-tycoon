@@ -46,3 +46,7 @@ SimulationTests covers planner restoration, checkout and refusal, appointment co
 ## Company operations and markets
 
 Company fixtures check ownership changes, transfers, principal, maturity, site closure guards, payroll, leave, inventory cost basis, license renewal, tax and securities. See [results](Reports/CompanyQA.md).
+
+## Competition, shifts and recovery
+
+SimulationTests checks rival totals, persistence, failure, restructuring, personal guarantees and employment after bankruptcy. VenueTests waits for a new customer, a waiting shopper and the hired employee. See [results](Reports/MarketQA.md).

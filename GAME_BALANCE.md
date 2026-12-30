@@ -24,3 +24,7 @@ A combined reward and bundle can cut basket revenue by $5. Review contribution m
 ## Company operations and markets
 
 At day 365 retail profit under price matching ranged from −$3,782 to $55 across four seeds. Indexed pricing returned $4,447 to $9,636. Three matching runs lost money. These scripted policies differ in volume and do not establish general balance.
+
+## Competition, shifts and recovery
+
+The three-rival fixture supersedes the earlier one-rival comparison. All four matching runs earned positive retail profit. All four indexed runs lost money. See the [per-seed figures](Reports/MarketQA.md). Further calibration is needed.
