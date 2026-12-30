@@ -15,3 +15,7 @@ The [register](../REQUIREMENTS_TRACEABILITY.md) defines the scope of each status
 The Windows player passed its opening shift, square round trip and owned shop walkthrough. The README shows Windows captures at 504 × 896. The hotel sample shows two $35 bookings. The subsequent away report shows $70 in hotel sales and $36 in costs.
 
 These checks do not verify the S25 Ultra, production character likeness, natural animation or every remaining gameplay requirement. See [open issues](../KNOWN_ISSUES.md).
+
+Both Unity builds completed. APK signature verification passed with v2. The Win64 and Android editor reports agreed on all 32 scenario rows excluding elapsed time. The three restart sessions matched 151 initial journal entries and 160 after four offline hours, without duplication. See [package hashes](checksums.txt).
+
+The README was checked against the register for exact ID, requirement and status agreement, then fetched from the public repository without credentials. It contains 857 rows in 34 sections. Of 270 verified rows, eleven concern maintaining the project documents. There are 573 partial and 14 blocked rows.
