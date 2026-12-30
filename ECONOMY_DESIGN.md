@@ -26,3 +26,7 @@ Site principal is due after seven days. Reputation sets daily interest at 1% or 
 ## Competition, shifts and recovery
 
 Shoppers compare available offers, distance, price, service, quality, reputation and loyalty. Rival stock is purchased with finite cash and sold at average cost basis. The site recovery path sells assets at half book and attaches unpaid principal to the player. No automatic profit is credited on closure.
+
+## Retail and studio update
+
+A purchase on credit adds stock in transit and a payable. Settlement removes the liability and cash. Damage writes off inventory. Advances and milestones are liabilities until delivery. Subscription projections turn into sales only at billing. Hosting continues even with no subscribers.

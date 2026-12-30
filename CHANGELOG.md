@@ -23,3 +23,7 @@ Added control dates, site credit and transfers, specialist shifts, license renew
 ## Competition, shifts and recovery
 
 Added a second customer in line, visible specialists, morale and attendance, retail competitors with separate ledgers and site bankruptcy with personal guarantees.
+
+## Retail and studio update
+
+Added product ordering rules, vendor invoices, stock damage, statements, software scoping, four payment models and a subscription business. Added isolated restart tests and V5 Blender candidates.

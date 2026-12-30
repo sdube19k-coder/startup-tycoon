@@ -1,6 +1,6 @@
 # Requirement register
 
-The baseline column records the provisional audit at 72281f7. Use the current column for scope. Source names refer to Assets/*.cs unless a document is named. Tests refer to [the QA report](Reports/SimulationQA.md). [Expansion evidence](Reports/ExpansionQA.md) covers the newer tests. [Interior checks](Reports/InteriorsQA.md) cover station and venue changes. A related test on a partial row covers only the listed system. Treat any behavior outside its assertions as unverified. Missing rows identify the nearest extension point. No device results are inferred from builds.
+The baseline column records the provisional audit at 72281f7. Use the current column for scope. Source names refer to Assets/*.cs unless a document is named. Tests refer to [the QA report](Reports/SimulationQA.md). [Expansion evidence](Reports/ExpansionQA.md) covers the newer tests. [Interior checks](Reports/InteriorsQA.md) cover station and venue changes. A related test on a partial row covers only the listed system. Treat any behavior outside its assertions as unverified. Missing rows identify the nearest extension point. See [acceptance checks](Reports/AcceptanceQA.md) for the workday, retail, studio and restart suites. No device results are inferred from builds.
 
 
 ## 1. Primary objective
@@ -120,157 +120,157 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 5.4 | Day and night | Missing | Partially implemented | SimulationClock | A / I | No appointment calendar |
 | 5.5 | Weekdays and weekends | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
 | 5.6 | Monthly cycles | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.7 | Business opening hours | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.8 | Employee shifts | Missing | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.9 | Delivery schedules | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.10 | Appointment schedules | Partially implemented | Partially implemented | Planning + SimulationClock | Calendar overlap, call, miss and restore | One phone booking per contact, hourly slots only |
+| 5.7 | Business opening hours | Partially implemented | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
+| 5.8 | Employee shifts | Missing | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
+| 5.9 | Delivery schedules | Partially implemented | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
+| 5.10 | Appointment schedules | Partially implemented | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
 | 5.11 | Project deadlines | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
 | 5.12 | Loan repayment dates | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.13 | Rent and salary payment dates | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.14 | Allow players to perform multiple activities during a single day. | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
+| 5.13 | Rent and salary payment dates | Partially implemented | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
+| 5.14 | Allow players to perform multiple activities during a single day. | Partially implemented | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
 | 5.15 | For example: | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.16 | 7 AM: Wake up and eat breakfast. | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.17 | 8 AM: Purchase inventory. | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.18 | 9 AM: Open the retail shop. | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.19 | 11 AM: Attend a software client meeting. | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
+| 5.16 | 7 AM: Wake up and eat breakfast. | Partially implemented | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
+| 5.17 | 8 AM: Purchase inventory. | Partially implemented | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
+| 5.18 | 9 AM: Open the retail shop. | Partially implemented | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
+| 5.19 | 11 AM: Attend a software client meeting. | Partially implemented | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
 | 5.20 | 1 PM: Review employee performance. | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.21 | 3 PM: Visit the bank. | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.22 | 5 PM: Negotiate with a supplier. | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.23 | 8 PM: Review company finances. | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
+| 5.21 | 3 PM: Visit the bank. | Partially implemented | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
+| 5.22 | 5 PM: Negotiate with a supplier. | Partially implemented | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
+| 5.23 | 8 PM: Review company finances. | Partially implemented | Implemented and verified | SimulationClock + Week | BusinessDay | Simulated workday via gameplay API |
 | 5.24 | 10 PM: Return home and sleep. | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
-| 5.25 | Businesses should continue operating while the player is elsewhere if sufficient employees and resources are available. | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
+| 5.25 | Businesses should continue operating while the player is elsewhere if sufficient employees and resources are available. | Partially implemented | Partially implemented | SimulationClock + Week | BusinessDay | Staffing tested separately from walking away |
 | 5.26 | Use a configurable time scale. Do not make gameplay unnecessarily slow or repetitive. | Partially implemented | Partially implemented | SimulationClock | A / I | No appointment calendar |
 
 ## 6. Complete the retail business simulation
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 6.1 | Expand the existing retail shop into a complete business management system. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.2 | Implement: | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.3 | Multiple product categories and individual SKUs | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.4 | Wholesale and retail prices | Implemented and verified | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.5 | Supplier-specific purchase prices | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.6 | Stock availability | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.7 | Warehouse capacity | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.8 | Shelf capacity | Implemented and verified | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.9 | Reorder thresholds | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.10 | Purchase orders | Missing | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
+| 6.1 | Expand the existing retail shop into a complete business management system. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.2 | Implement: | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.3 | Multiple product categories and individual SKUs | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.4 | Wholesale and retail prices | Implemented and verified | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.5 | Supplier-specific purchase prices | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.6 | Stock availability | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.7 | Warehouse capacity | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.8 | Shelf capacity | Implemented and verified | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.9 | Reorder thresholds | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.10 | Purchase orders | Missing | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
 | 6.11 | Delivery delays | Missing | Implemented and verified | Week + LedgerUI | Supply | Within documented test scope |
-| 6.12 | Expiry dates for perishable goods | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.13 | Damaged and expired inventory | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.14 | Inventory losses | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
+| 6.12 | Expiry dates for perishable goods | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.13 | Damaged and expired inventory | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.14 | Inventory losses | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
 | 6.15 | Stock forecasting | Partially implemented | Partially implemented | Planning + PlanningUI | Daily demand roll and save | Base retail requests only, excludes add-ons and trend modelling |
-| 6.16 | Automated replenishment | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.17 | Each product must have its own demand, cost, margin, popularity and applicable shelf life. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.18 | Customers must be persistent individual entities, not anonymous product-category counters. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.19 | Each customer should have: | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.20 | Unique ID and name | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.21 | Income and spending budget | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.22 | Product preferences | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.23 | Price sensitivity | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.24 | Brand loyalty | Missing | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.25 | Shopping frequency | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.26 | Satisfaction | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.27 | Purchase history | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.28 | Waiting-time tolerance | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.29 | Customers should browse, queue, purchase, abandon purchases or visit competitors. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.30 | Allow players to configure: | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.31 | Individual product prices | Implemented and verified | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.32 | Discounts | Partially implemented | Implemented but unverified | Week + LedgerUI | B / I | No isolated coverage |
-| 6.33 | Promotional offers | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
+| 6.16 | Automated replenishment | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.17 | Each product must have its own demand, cost, margin, popularity and applicable shelf life. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.18 | Customers must be persistent individual entities, not anonymous product-category counters. | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.19 | Each customer should have: | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.20 | Unique ID and name | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.21 | Income and spending budget | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.22 | Product preferences | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.23 | Price sensitivity | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.24 | Brand loyalty | Missing | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.25 | Shopping frequency | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.26 | Satisfaction | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.27 | Purchase history | Partially implemented | Partially implemented | Week + Procurement | Verification + BusinessDay | CRM restored, individual basket history needs testing |
+| 6.28 | Waiting-time tolerance | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.29 | Customers should browse, queue, purchase, abandon purchases or visit competitors. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.30 | Allow players to configure: | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.31 | Individual product prices | Implemented and verified | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.32 | Discounts | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.33 | Promotional offers | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
 | 6.34 | Bundles | Partially implemented | Partially implemented | Week + Planning | Basket settlement | Preset pairs at original store only |
-| 6.35 | Clearance sales | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
+| 6.35 | Clearance sales | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
 | 6.36 | Loyalty rewards | Partially implemented | Partially implemented | Week + Planning | Redemption and refusal | Only stamps in original store |
-| 6.37 | Higher prices may improve margins but reduce conversion. Lower prices may increase demand but create cash-flow problems. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.38 | Calculate profitability using actual costs and transaction records. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.39 | Allow players to: | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.40 | Rent or purchase commercial space | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.41 | Purchase shelves and equipment | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.42 | Hire cashiers and stock managers | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.43 | Improve store interiors | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.44 | Increase operating hours | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
+| 6.37 | Higher prices may improve margins but reduce conversion. Lower prices may increase demand but create cash-flow problems. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.38 | Calculate profitability using actual costs and transaction records. | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
+| 6.39 | Allow players to: | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.40 | Rent or purchase commercial space | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.41 | Purchase shelves and equipment | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.42 | Hire cashiers and stock managers | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.43 | Improve store interiors | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.44 | Increase operating hours | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
 | 6.45 | Open additional branches | Partially implemented | Partially implemented | Network.Expand + Direct | Mixed portfolio and group fixtures | Shared branch interior, skill rating instead of named manager |
 | 6.46 | Assign branch managers | Partially implemented | Partially implemented | Network.Expand + Direct | Mixed portfolio and group fixtures | Shared branch interior, skill rating instead of named manager |
-| 6.47 | Monitor individual branch performance | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
-| 6.48 | A larger shop must require additional investment, employees, inventory and operating expenses. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | One location and generic supplier |
+| 6.47 | Monitor individual branch performance | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
+| 6.48 | A larger shop must require additional investment, employees, inventory and operating expenses. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
 
 ## 7. Build a complete software development company
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 7.1 | The software company must be a major playable business, not a basic contract completion button. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.2 | Generate potential clients from: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.3 | Referrals | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.4 | Cold outreach | Missing | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.5 | Networking | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.6 | Advertising | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.7 | Online marketplaces | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.8 | Existing customers | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.9 | Business partnerships | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.10 | In-game tenders | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.11 | Clients should have different budgets, industries, requirements, urgency and expectations. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.12 | Implement the complete workflow: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.13 | Lead → Qualified Lead → Discovery Meeting → Proposal → Negotiation → Contract → Development → Testing → Delivery → Payment → Maintenance. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.14 | Allow clients to accept, reject or negotiate proposals. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.15 | Support projects such as: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.16 | Websites | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.17 | Mobile applications | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.18 | E-commerce platforms | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.19 | CRM systems | Implemented but unverified | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.20 | ERP systems | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.21 | Custom software | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.22 | AI solutions | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.23 | Blockchain applications | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.24 | Cloud infrastructure | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.25 | Cybersecurity services | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.26 | Maintenance contracts | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.27 | Each project should have different resource requirements, technical complexity, development duration and profitability. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.28 | Calculate estimated effort based on: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.29 | Project complexity | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.30 | Number of features | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.31 | Employee skill levels | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.32 | Technology expertise | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.33 | Team size | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.34 | Testing requirements | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.35 | Technical debt | Missing | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.36 | Existing reusable components | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.37 | Do not use fixed project prices and durations for every client. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.38 | Implement: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.39 | Requirement gathering | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.40 | Project planning | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.41 | Task assignment | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.42 | Development | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.43 | Code review | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.44 | Quality assurance | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.45 | Bug fixing | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.46 | Client demonstrations | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.47 | Deployment | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.48 | Post-delivery support | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.49 | Poor project planning should create delays, additional costs and dissatisfied clients. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.50 | Support: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.51 | Fixed-price contracts | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.52 | Hourly contracts | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.53 | Milestone payments | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.54 | Advance payments | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.55 | Recurring maintenance contracts | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.56 | Change requests | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.57 | Late-delivery penalties | Missing | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.58 | Delayed client payments | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.59 | Contract cancellation | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.60 | A project can be profitable on paper while creating a cash-flow shortage because payment has not yet been received. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.61 | After sufficient progression, allow players to develop their own SaaS products. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.62 | Include: | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.63 | Development investment | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.64 | Subscription plans | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.65 | Customer acquisition cost | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.66 | Monthly recurring revenue | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.67 | Customer churn | Missing | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.68 | Hosting expenses | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.69 | Support expenses | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.70 | Product updates | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.71 | Marketing | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.72 | Scaling costs | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
-| 7.73 | Software products should require continuous maintenance and should not generate guaranteed passive income. | Partially implemented | Partially implemented | Pipeline + Ventures | Contracts / C | Three concurrent briefs |
+| 7.1 | The software company must be a major playable business, not a basic contract completion button. | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.2 | Generate potential clients from: | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.3 | Referrals | Partially implemented | Implemented and verified | StudioDeals | StudioChecks | Seeded eligible contacts |
+| 7.4 | Cold outreach | Missing | Implemented and verified | StudioDeals | StudioChecks | Seeded eligible contacts |
+| 7.5 | Networking | Partially implemented | Implemented and verified | StudioDeals | StudioChecks | Seeded eligible contacts |
+| 7.6 | Advertising | Partially implemented | Implemented and verified | StudioDeals | StudioChecks | Seeded eligible contacts |
+| 7.7 | Online marketplaces | Partially implemented | Implemented and verified | StudioDeals | StudioChecks | Seeded eligible contacts |
+| 7.8 | Existing customers | Partially implemented | Implemented and verified | StudioDeals | StudioChecks | Seeded eligible contacts |
+| 7.9 | Business partnerships | Partially implemented | Implemented and verified | StudioDeals | StudioChecks | Seeded eligible contacts |
+| 7.10 | In-game tenders | Partially implemented | Implemented and verified | StudioDeals | StudioChecks | Seeded eligible contacts |
+| 7.11 | Clients should have different budgets, industries, requirements, urgency and expectations. | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.12 | Implement the complete workflow: | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.13 | Lead → Qualified Lead → Discovery Meeting → Proposal → Negotiation → Contract → Development → Testing → Delivery → Payment → Maintenance. | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.14 | Allow clients to accept, reject or negotiate proposals. | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.15 | Support projects such as: | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.16 | Websites | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.17 | Mobile applications | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.18 | E-commerce platforms | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.19 | CRM systems | Implemented but unverified | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.20 | ERP systems | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.21 | Custom software | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.22 | AI solutions | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.23 | Blockchain applications | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.24 | Cloud infrastructure | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.25 | Cybersecurity services | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.26 | Maintenance contracts | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.27 | Each project should have different resource requirements, technical complexity, development duration and profitability. | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.28 | Calculate estimated effort based on: | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.29 | Project complexity | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.30 | Number of features | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.31 | Employee skill levels | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.32 | Technology expertise | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.33 | Team size | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.34 | Testing requirements | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.35 | Technical debt | Missing | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.36 | Existing reusable components | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.37 | Do not use fixed project prices and durations for every client. | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.38 | Implement: | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.39 | Requirement gathering | Partially implemented | Partially implemented | StudioDeals + Ventures | StudioChecks | Needs isolated acceptance test |
+| 7.40 | Project planning | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.41 | Task assignment | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.42 | Development | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.43 | Code review | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.44 | Quality assurance | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.45 | Bug fixing | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.46 | Client demonstrations | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.47 | Deployment | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.48 | Post-delivery support | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.49 | Poor project planning should create delays, additional costs and dissatisfied clients. | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.50 | Support: | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.51 | Fixed-price contracts | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.52 | Hourly contracts | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.53 | Milestone payments | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.54 | Advance payments | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.55 | Recurring maintenance contracts | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.56 | Change requests | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.57 | Late-delivery penalties | Missing | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.58 | Delayed client payments | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.59 | Contract cancellation | Partially implemented | Implemented and verified | StudioDeals + Ventures | StudioChecks | Shared lifecycle across ten scope types |
+| 7.60 | A project can be profitable on paper while creating a cash-flow shortage because payment has not yet been received. | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.61 | After sufficient progression, allow players to develop their own SaaS products. | Partially implemented | Implemented and verified | Subscription | StudioChecks | One product with seeded launch eligibility |
+| 7.62 | Include: | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.63 | Development investment | Partially implemented | Implemented and verified | Subscription | StudioChecks | One product with seeded launch eligibility |
+| 7.64 | Subscription plans | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.65 | Customer acquisition cost | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.66 | Monthly recurring revenue | Partially implemented | Implemented and verified | Subscription | StudioChecks | One product with seeded launch eligibility |
+| 7.67 | Customer churn | Missing | Implemented and verified | Subscription | StudioChecks | One product with seeded launch eligibility |
+| 7.68 | Hosting expenses | Partially implemented | Implemented and verified | Subscription | StudioChecks | One product with seeded launch eligibility |
+| 7.69 | Support expenses | Partially implemented | Implemented and verified | Subscription | StudioChecks | Paid support over first billing period |
+| 7.70 | Product updates | Partially implemented | Partially implemented | Subscription | StudioChecks | Support tested separately from updates |
+| 7.71 | Marketing | Partially implemented | Implemented and verified | Subscription | StudioChecks | One product with seeded launch eligibility |
+| 7.72 | Scaling costs | Partially implemented | Partially implemented | StudioDeals + Ventures + Subscription | StudioChecks / C | Three concurrent briefs |
+| 7.73 | Software products should require continuous maintenance and should not generate guaranteed passive income. | Partially implemented | Implemented and verified | Subscription | StudioChecks | One product with seeded launch eligibility |
 
 ## 8. Implement trading and wholesale businesses
 
@@ -452,33 +452,33 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 13.3 | Every financial transaction should have a unique transaction ID, date, amount, category and associated business. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.4 | Use integer minor currency units or another consistent precision-safe representation. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.5 | Generate: | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.6 | Profit and loss statements | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.7 | Balance sheets | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.8 | Cash-flow statements | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.9 | Accounts receivable | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.10 | Accounts payable | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
+| 13.6 | Profit and loss statements | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
+| 13.7 | Balance sheets | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
+| 13.8 | Cash-flow statements | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
+| 13.9 | Accounts receivable | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
+| 13.10 | Accounts payable | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.11 | Payroll reports | Missing | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.12 | Inventory valuation | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
+| 13.12 | Inventory valuation | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.13 | Tax summaries | Missing | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.14 | Business valuation reports | Missing | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.15 | Revenue must not be confused with profit. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.16 | Purchasing inventory reduces cash but creates an inventory asset. The cost of goods sold is recognized when inventory is sold. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.17 | Loan proceeds increase cash and liabilities, not revenue. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.18 | Loan principal repayments reduce cash and liabilities. Interest is an expense. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
+| 13.15 | Revenue must not be confused with profit. | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
+| 13.16 | Purchasing inventory reduces cash but creates an inventory asset. The cost of goods sold is recognized when inventory is sold. | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
+| 13.17 | Loan proceeds increase cash and liabilities, not revenue. | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
+| 13.18 | Loan principal repayments reduce cash and liabilities. Interest is an expense. | Partially implemented | Partially implemented | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Principal tested, separate interest check needed |
 | 13.19 | Owner investments and withdrawals must not be counted as business revenue or operating expenses. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.20 | Equipment purchases should create assets where appropriate, with configurable depreciation. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.21 | Avoid double-counting expenses, income or offline earnings. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.22 | Ensure the accounting equation remains valid: | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.23 | **Assets = Liabilities + Equity** | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.24 | Provide daily, weekly, monthly and yearly reports. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
+| 13.22 | Ensure the accounting equation remains valid: | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
+| 13.23 | **Assets = Liabilities + Equity** | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
+| 13.24 | Provide daily, weekly, monthly and yearly reports. | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.25 | Show: | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.26 | Gross margin | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.27 | Operating margin | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.28 | Net profit | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
+| 13.28 | Net profit | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.29 | Cash runway | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.30 | Break-even point | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.31 | Revenue growth | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.32 | Debt levels | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
+| 13.32 | Debt levels | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.33 | Return on investment | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.34 | Customer acquisition cost | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.35 | Employee productivity | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
@@ -794,24 +794,24 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 27.1 | Preserve all original character reference images and visual requirements. | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.2 | The previous character audit identified shortcomings in facial anatomy, hair, clothing, expressions, movement and mobile optimization. | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.3 | Continue the existing Blender refinement workflow for Sushil and Shyamlal. | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.4 | Requirements: | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.5 | Individually designed facial anatomy | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.6 | Distinct body proportions | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.7 | Proper facial topology | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.8 | Independent eyes and eyelids | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.9 | Natural facial expressions | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.10 | Realistic hair and facial hair | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.11 | Appropriate clothing deformation | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.12 | Professional skeletal animation | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.13 | Natural walking and gestures | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.14 | Mobile-optimized meshes and textures | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.15 | Appropriate LODs | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.16 | Provide side-by-side reference comparisons before integrating the revised characters into Unity. | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.17 | Do not claim exact reference likeness without visual approval. | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
-| 27.18 | Do not block independent business simulation development while character approval is pending. | Partially implemented | Partially implemented | P0/V4/refine.py | Visual | Model approval pending |
+| 27.1 | Preserve all original character reference images and visual requirements. | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.2 | The previous character audit identified shortcomings in facial anatomy, hair, clothing, expressions, movement and mobile optimization. | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.3 | Continue the existing Blender refinement workflow for Sushil and Shyamlal. | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.4 | Requirements: | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.5 | Individually designed facial anatomy | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.6 | Distinct body proportions | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.7 | Proper facial topology | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.8 | Independent eyes and eyelids | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.9 | Natural facial expressions | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.10 | Realistic hair and facial hair | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.11 | Appropriate clothing deformation | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.12 | Professional skeletal animation | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.13 | Natural walking and gestures | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.14 | Mobile-optimized meshes and textures | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.15 | Appropriate LODs | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.16 | Provide side-by-side reference comparisons before integrating the revised characters into Unity. | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.17 | Do not claim exact reference likeness without visual approval. | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
+| 27.18 | Do not block independent business simulation development while character approval is pending. | Partially implemented | Partially implemented | P0/V5/refine.py | Visual | Model approval pending |
 
 ## 28. Technical architecture and performance
 
@@ -844,27 +844,27 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 |---|---|---|---|---|---|---|
 | 29.1 | Implement a robust, versioned save system. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
 | 29.2 | Persist: | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.3 | Player state | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.4 | Personal finances | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.5 | All businesses | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.6 | Employees | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.7 | Customers | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.8 | CRM records | Implemented but unverified | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.9 | Inventory | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.10 | Contracts | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.11 | Financial transactions | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.12 | Loans | Implemented but unverified | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.13 | Investments | Implemented but unverified | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.14 | Economic state | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.15 | Competitors | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.3 | Player state | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.4 | Personal finances | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.5 | All businesses | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.6 | Employees | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.7 | Customers | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.8 | CRM records | Implemented but unverified | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.9 | Inventory | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.10 | Contracts | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.11 | Financial transactions | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.12 | Loans | Implemented but unverified | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.13 | Investments | Implemented but unverified | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.14 | Economic state | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.15 | Competitors | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
 | 29.16 | NPC relationships | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.17 | Progression | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.18 | Simulation clock | Partially implemented | Implemented but unverified | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.19 | Pending events | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.17 | Progression | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.18 | Simulation clock | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
+| 29.19 | Pending events | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
 | 29.20 | Support atomic save writes, backups, integrity checks and migration of existing saves. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
 | 29.21 | Test corrupted saves, interrupted writes, application termination and unexpected restarts. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
 | 29.22 | Ensure no transaction can be applied twice after loading. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.23 | Never overwrite the user's existing production save during automated testing. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.23 | Never overwrite the user's existing production save during automated testing. | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
 
 ## 30. Development phases
 
@@ -926,11 +926,11 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 31.6 | Operate retail, software and trading businesses simultaneously. Delegate responsibilities to managers and review consolidated finances. | Partially implemented | Partially implemented | Editor/SimulationTests | E | See scenario scope |
 | 31.7 | Experience negative cash flow, delayed payments, debt and employee expenses. Recover through restructuring or additional employment. | Partially implemented | Partially implemented | Editor/SimulationTests | F | See scenario scope |
 | 31.8 | Demonstrate that a competitor's pricing, marketing or service improvements affect actual customer choices and market share. | Partially implemented | Partially implemented | Editor/SimulationTests | G | See scenario scope |
-| 31.9 | Save, terminate, reopen and verify all business state. Confirm that offline income and financial transactions are not duplicated. | Partially implemented | Partially implemented | Editor/SimulationTests | H | See scenario scope |
+| 31.9 | Save, terminate, reopen and verify all business state. Confirm that offline income and financial transactions are not duplicated. | Partially implemented | Implemented and verified | Editor/RestartChecks + Editor/SimulationTests | RestartChecks / I | Seeded simulations and desktop editor restart |
 | 31.10 | Run automated simulations covering at least 7, 30, 90 and 365 in-game days using multiple deterministic seeds. | Partially implemented | Implemented and verified | Editor/SimulationTests | I | Within documented test scope |
 | 31.11 | Check: | Partially implemented | Partially implemented | Editor/SimulationTests | QA | See scenario scope |
-| 31.12 | Accounting consistency | Partially implemented | Partially implemented | Editor/SimulationTests | QA | See scenario scope |
-| 31.13 | Inventory integrity | Partially implemented | Partially implemented | Editor/SimulationTests | QA | See scenario scope |
+| 31.12 | Accounting consistency | Partially implemented | Implemented and verified | Editor/RestartChecks + Editor/SimulationTests | RestartChecks / I | Seeded simulations and desktop editor restart |
+| 31.13 | Inventory integrity | Partially implemented | Implemented and verified | Editor/RestartChecks + Editor/SimulationTests | RestartChecks / I | Seeded simulations and desktop editor restart |
 | 31.14 | Sustainable economic behaviour | Partially implemented | Partially implemented | Editor/SimulationTests | QA | See scenario scope |
 | 31.15 | Business profitability | Partially implemented | Partially implemented | Editor/SimulationTests | QA | See scenario scope |
 | 31.16 | Competitor behaviour | Partially implemented | Partially implemented | Editor/SimulationTests | QA | See scenario scope |

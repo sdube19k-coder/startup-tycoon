@@ -30,3 +30,7 @@ The ten industry shift fixtures passed. The Windows walkthrough exercised the sh
 ## Competition, shifts and recovery
 
 The three-store market and recovery tests are documented in [Market QA](Reports/MarketQA.md). The fixture uses three rival businesses in addition to the player.
+
+## Retail and studio update
+
+The current register has 119 verified rows, 724 partial and 14 blocked. Of the former 808 partial rows, 84 now have passing evidence. See [acceptance results](Reports/AcceptanceQA.md).

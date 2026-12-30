@@ -36,12 +36,12 @@ public partial class RunState {
  void ProcessHour(bool away){
   NetworkHour();
   var m=sim;
-  SettleInvoices();
+  SettleInvoices();if(Hour==12)Maintain();
   if(!leased||Own||!OpenNow||!Working(0)||cash<Overhead||served>=Visitors||Now<NextOrder)return;
   if(m.autoBuy){
    for(int i=0;i<5;i++){
-    if(reserve[i]+rack[i]>1||cash<Overhead+2*UnitCost(i,true)||m.lots.Exists(b=>b.sku==i&&b.arrival>0))continue;
-    Acquire(i,2,true);
+    if(!DueForOrder(i)||cash<Overhead+orderSize[i]*ContractCost(i,vendor[i]))continue;
+    Acquire(i,orderSize[i],true,vendor[i]);
    }
   }
   FillAll();
@@ -82,7 +82,7 @@ public partial class RunState {
     if(tax>0){Post(u,"Profit tax",-tax,cost:tax);m.tax+=tax;}
    }
   }
-  Administration();
+  CloudNight();ReviewBills();Administration();
   if(invested>0&&day>=matures){int gain=invested*m.depositRate/100;redemption=invested+gain;Post(0,"Deposit maturity",redemption,goods:-invested,earn:gain);returns+=gain;invested=matures=0;}
   if(debt>0&&day>=due&&late<3){late++;debt+=5;m.interest+=5;Post(0,"Overdue interest",0,owed:5,cost:5);}
   int personal=HomeCost;Post(0,"Food and housing",-personal,cost:personal);

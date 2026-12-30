@@ -25,9 +25,10 @@ public partial class Town {
    Row(-1,216,68,"Brief","Blocks","Fee","Dev cost");
    for(int i=0;i<3;i++){
     int y=284+95*i;
-    Row(i,y,95,Brief[i]+(s.PipelineStage(i)>0?" • "+s.PipelineStage(i):""),""+s.TimeNeeded(i),Money(s.project==i?s.projectFee:s.Offer(i)),Money(s.DevCost*s.TimeNeeded(i)));
+    Row(i,y,95,ProductsIT[s.scopes[i].type]+(s.PipelineStage(i)>0?" • "+s.PipelineStage(i):""),""+s.TimeNeeded(i),Money(s.project==i?s.projectFee:s.Offer(i)),Money(s.DevCost*s.TimeNeeded(i)));
     if(s.studio&&GUI.Button(new Rect(49,y,622,92),"",GUIStyle.none)){s.SelectBrief(i);s.Save();info="";return;}
    }
+   if(s.studio&&Tap("Project planning",55,905,608)){leadPick=s.sim.lead;Visit(80);return;}
    if(!s.studio){
     Txt("Sign a brief and build in 3-hour blocks. After QA, invoice the client. Payment takes 1–3 days.",70,595,580,132);
     if(Button("Launch studio   $80",768))Execute(0);
@@ -88,7 +89,7 @@ public partial class Town {
   }
   if(panel!=40&&panel!=43){
    string hint=panel==44?"A warm reply may improve the next offer.":panel==45?"Fund prices can fall. Tools cut block costs by $4.":panel==42?Dealers[s.supplier]+" • "+s.TransitTime/60+"h transit. Storage $1 per lot per night.":"Late delivery costs $10 per day. QA may require retests.";
-   Txt(info==""?hint:info,62,929,596,108,23,"FFDB52");
+   Txt(info==""?hint:info,62,panel==41?990:929,596,panel==41?81:108,21,"FFDB52");
   }
   if(Button("Back",panel==40?1095:1074,false))Visit(panel==40?10:panel==44?43:40);
  }

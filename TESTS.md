@@ -50,3 +50,7 @@ Company fixtures check ownership changes, transfers, principal, maturity, site c
 ## Competition, shifts and recovery
 
 SimulationTests checks rival totals, persistence, failure, restructuring, personal guarantees and employment after bankruptcy. VenueTests waits for a new customer, a waiting shopper and the hired employee. See [results](Reports/MarketQA.md).
+
+## Retail and studio update
+
+See [acceptance checks](Reports/AcceptanceQA.md) for Verification, BusinessDay, StudioChecks and the three independent RestartChecks editor sessions.

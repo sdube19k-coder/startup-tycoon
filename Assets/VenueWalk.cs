@@ -146,7 +146,7 @@ public partial class Town {
    var o=s.outlets[index];var v=s.MeasuresAt(o);var labels=Measures[venue].Split('|');
    return labels[0]+" "+v[0]+"    "+labels[1]+" "+v[1]+"    "+labels[2]+" "+v[2]+"    "+labels[3]+" "+v[3];
   }
-  if(venue==11)return Brief[s.sim.buildStage==0?selection:s.sim.lead]+"  /  "+s.Stage+"  /  "+s.progress+" blocks";
+  if(venue==11)return ProductsIT[s.scopes[s.sim.buildStage==0?selection:s.sim.lead].type]+"  /  "+s.Stage+"  /  "+s.progress+" blocks";
   if(venue==12)return Dealers[s.supplier]+" • "+AssetsList[selection]+"   "+s.lots[selection]+" lots • "+s.stock+" retail units";
   if(venue==13)return "Loan "+Money(s.debt)+"    Credit line "+Money(s.line)+"    Savings "+Money(s.invested);
   return slot<0?"No eligible location":s.AccountName(s.outlets[slot].id)+"  /  Funds "+Money(s.sim.funds[s.outlets[slot].id]);
@@ -206,7 +206,7 @@ public partial class Town {
   return venue switch{7=>"I can coach you for an hour. A regular workout improves recovery after a long day.",8=>"Diagnose the car first. You need two spare parts and two repair sessions.",5=>"Get a quote signed before building. Check safety before each stage.",2=>"Load once and check the fuel. Late trips lose half the base fee.",10=>"Clean first, take bookings after noon and collect after the overnight stay.",1=>"Prepare food in pairs. I’ll send guests over when a table opens.",12=>"Pick a supplier first. Check transit times before agreeing to a delivery.",13=>"Check your cash before borrowing. The credit line collects every week.",11=>"Choose a client brief, then use the workstation to move the project forward.",_=>"Let’s talk about the business. Come back regularly and I can introduce new clients."};
  }
  string WorkDetails(int i){
-  if(venue==11)return i==0?"Select "+Brief[selection]+" and meet the client.":s.Stage+"   /   Quote "+Money(s.sim.priceOffer)+"   /   Budget "+Money(s.sim.clientBudget);
+  if(venue==11)return i==0?"Select "+ProductsIT[s.scopes[selection].type]+" and meet the client.":s.Stage+"   /   Quote "+Money(s.sim.priceOffer)+"   /   Budget "+Money(s.sim.clientBudget);
   if(venue==12)return i==0?"Mixed case • "+Money(s.CasePrice(1,true))+" • delayed delivery":AssetsList[selection]+"  /  Cost "+Money(s.Rate(selection,s.day)+s.Freight)+"  /  Bid "+Money(s.ExitPrice(selection));
   if(venue==13)return "Loan "+Money(s.debt)+" • Current rate "+s.sim.rate+"% • Credit "+s.Credit;
   if(venue==15&&i==3)return "Purchase for "+Money(s.TakeoverPrice)+" plus $150 reserve";

@@ -9,6 +9,11 @@ public partial class Town {
   info=s.Operation(a,i);s.Save();Chime(false);
  }
  void Operations(){
+  if(panel==81){ProductPanel();return;}
+  if(panel==80){DealPanel();return;}
+  if(panel==79){Payables();return;}
+  if(panel==78){ReportsPanel();return;}
+  if(panel==77){Purchasing();return;}
   if(panel==76){RecoveryPanel();return;}
   if(panel==75){Markets();return;}
   if(panel==74){TeamPanel();return;}
@@ -65,7 +70,7 @@ public partial class Town {
    if(Tap(span+(span==1?" day":" days")+"   /   Change",56,729,290))period=(period+1)%4;
    if(Tap("Journal",365,729,290)){journalPage=0;Visit(57);}
    if(Tap(account<0?"All firms":s.AccountName(account),56,832,290))account=account==m.funds.Length-1?-1:account+1;
-   Txt("Capital "+Money(z[3]),360,834,300,70,22);
+   if(Tap("Statements",365,832,290))Visit(78);
    if(s.late>0&&Tap("Extend loan 5d • $8",365,920,290))Command(14);
   }else if(panel==53){
    Sheet("Local outreach",cash+"    /    Three-day campaigns");
@@ -104,7 +109,8 @@ public partial class Town {
     Row(i,265+i*57,57,Products[i],Money(s.UnitCost(i)),Money(s.UnitCost(i,true)),""+m.available[i],pending==null?"—":pending.count+" pcs");}
    if(Tap("Order 5   "+Money(s.CasePrice(1,true)),56,572,300))Command(5);
    if(Tap(m.autoBuy?"Auto buy ON":"Auto buy OFF",364,572,297))Command(4);
-   if(Button("Build retail POS   $18",681,false))Command(15);
+   if(Tap("Retail POS $18",55,681,296))Command(15);
+   if(Tap("Purchase orders",364,681,297))Visit(77);
    if(Button("Use coffee lot for two retail packs",785,false))Command(16);
   }else if(panel==57){
    int pages=Mathf.Max(1,(m.journal.Count+7)/8);

@@ -13,3 +13,7 @@ The workplace build is a playable development checkpoint. The master release cri
 ## Stock planning and client calls
 
 Promotions and forecasts apply to the original retail shop. Booking reminders rely on the game clock. Client intentions cover current commercial needs. Long-term goals outside commerce remain open.
+
+## Retail and studio update
+
+The studio has three concurrent briefs and one subscription product. Statements use journal labels for categorization. The original shop has three suppliers. V5 is a review candidate only. Hands, hair, facial movement and silhouettes still differ from the artwork. S25 Ultra testing is blocked. See [acceptance limits](Reports/AcceptanceQA.md).

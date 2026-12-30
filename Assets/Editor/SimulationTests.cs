@@ -17,6 +17,9 @@ public static class SimulationTests {
  }
  public static void Run(){
   RunState.LoadRules();
+  Verification.Retail();
+  BusinessDay.Run();
+  StudioChecks.Run();
   {
    var t=New(11,800);t.Schedule(0,9);t.Schedule(1,9);
    Check(t.sim.people[1].meeting==0,"overlap");
@@ -229,6 +232,7 @@ public static class SimulationTests {
   group.CRM(8,0);group.CRM(8,3);Check(group.reminders[8]==0&&group.follow[8]>=group.day,"trade follow");
   var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".json");RunState.testPath=path;
   try{
+   Verification.Persistence();
    var planner=New(435,750);
    planner.Apply(5);planner.Rest();planner.Schedule(3,12);planner.pairs=planner.rewards=true;
    planner.sim.people[3].stamps=2;planner.Save();

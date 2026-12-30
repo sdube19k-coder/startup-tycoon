@@ -35,7 +35,7 @@ using System.Collections.Generic;
  public bool present=true,leave;
 }
 [Serializable] public class BatchLot {
- public int sku,count,price,expires,arrival;
+ public int sku,count,price,expires,arrival,orderId,source;
 }
 [Serializable] public class Simulation {
  public int minute,priceIndex=1000,mood=10,rate=6,employment=90,population=1000,supply=100,trend=1;
@@ -116,7 +116,7 @@ public partial class RunState{
   return a;
  }
  public bool Balanced(){
-  if(sim==null||cash!=Sum(sim.funds)||debt+levy!=sim.owed[0]||line!=sim.owed[1]||stock!=Sum(reserve)+Sum(rack))return false;
+  if(sim==null||cash!=Sum(sim.funds)||debt+levy!=sim.owed[0]||line+Payable!=sim.owed[1]||stock!=Sum(reserve)+Sum(rack))return false;
   if(sim.funds.Length!=4+outlets.Count)return false;
   foreach(var o in outlets){int v=0;for(int j=0;j<5;j++){if(o.shelf[j]<0)return false;v+=o.shelf[j]*o.cost[j];}if(v!=sim.book[o.id])return false;}
   for(int i=0;i<sim.funds.Length;i++)if(sim.funds[i]+sim.book[i]+sim.plant[i]+sim.ar[i]!=sim.owed[i]+sim.equity[i]||sim.book[i]<0||sim.ar[i]<0)return false;

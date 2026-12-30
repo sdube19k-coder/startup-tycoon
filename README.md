@@ -2,6 +2,22 @@
 
 Start with $100 in Market Quarter. Earn a wage at SuperMart, then decide how much cash to keep for stock, payroll and living costs. You can run a shop, take software projects and trade wholesale goods at the same time.
 
+## Running the shop and studio
+
+Open **Operations → Supply → Purchase orders** to choose a product, vendor, reorder point and quantity. Compare cash and credit before placing the order. Use **Bills** to settle invoices. Open **Finance → Statements** to see why profit and cash changed by different amounts.
+
+Open **Software → Project planning** to find clients, set scope, choose payment terms and review work. Deliver a project to unlock **Subscription app**. Hosting consumes cash even when nobody subscribes.
+
+| Purchase orders | Supplier invoices | Financial statements |
+|---|---|---|
+| ![Orders](docs/simulation/Operations77.png) | ![Bills](docs/simulation/Operations79.png) | ![Statements](docs/simulation/Operations78.png) |
+
+| Project planning | Subscription business |
+|---|---|
+| ![Planning](docs/simulation/Operations80.png) | ![Subscription](docs/simulation/Operations81.png) |
+
+These Windows player captures show a seeded test business. See [acceptance checks](Reports/AcceptanceQA.md) and the [full register](REQUIREMENTS_TRACEABILITY.md). Open [the V5 comparison](P0/V5/Review.html) locally to compare the supplied artwork with both Blender iterations. Unity still uses the previous cast.
+
 | City | Finance | Transactions |
 |---|---|---|
 | ![Market Quarter](docs/simulation/Plaza.png) | ![Accounts](docs/simulation/Operations52.png) | ![Journal](docs/simulation/Operations57.png) |

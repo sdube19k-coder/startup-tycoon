@@ -39,3 +39,7 @@ Record stores the controlling account on each journal entry. GroupResult filters
 ## Competition, shifts and recovery
 
 RetailMarket prepares per-product costs and quantities from aggregate balances on first load. RoomCrew uses physical positions for one waiting customer and one assigned employee. Only the simulation posts economic actions. Receivership clears site assets and moves the remaining guaranteed debt to the player.
+
+## Retail and studio update
+
+Procurement and TradeCredit manage orders and bills on RunState. StudioDeals handles scoped projects, Subscription runs nightly service and billing, and ReportsPanel groups the existing journal into rolling windows. These use the shared simulation save.

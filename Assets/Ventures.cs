@@ -10,6 +10,7 @@ public partial class RunState{
  public static readonly string[] Brief={"Web page","Booking app","CRM build"}, AssetsList={"Coffee","Cotton","Copper"};
  public static readonly int[] Quotes={76,138,208};
  public void InitFirms(){
+  InitScopes();
   if(companyVersion>0)return;
   companyVersion=1;project=-1;
   lots=new int[3];basis=new int[3];orders=new int[10];spent=new int[10];lastSeen=new int[10];follow=new int[10];
@@ -18,8 +19,8 @@ public partial class RunState{
  public int CustomerCount{get{int c=0;foreach(int n in orders)if(n>0)c++;return c;}}
  public int Rate(int i,int when)=>Math.Max(2,sim.market[i]+(Working(2)?1:3)+(supplier==1?-4:supplier==2?3:0));
  public int ExitPrice(int i)=>sim.market[i]-1+Quality(i)+(follow[8+i%2]>=day?2:0);
- public int TimeNeeded(int i)=>project==i?sim.estimate:Math.Max(1,i+2+Roll(200+i,3)-(tools?1:0)-sim.skill[5]/10);
- public int Offer(int i)=>Index(Quotes[i])+sim.mood+orders[5+i]*3+(follow[i+5]>=day?5:0);
+ public int TimeNeeded(int i)=>sim.lead==i&&sim.buildStage>=2?sim.estimate:backlog.Find(x=>x.lead==i&&x.stage>=2)?.estimate??Estimate(i);
+ public int Offer(int i)=>ProjectQuote(i);
  public int DevCost=>(tools?10:14)+OutputPenalty*2;
  public int VentureProfit{get{int sum=total+softwareNet+tradeNet;foreach(var o in outlets)sum+=sim.net[o.id];return sum;}}
  public int Effort=>sales+delivered*5+Math.Min(6,trades*2)+Math.Min(5,(sim.skill[0]+sim.skill[5]+sim.skill[6])/3);
@@ -79,7 +80,7 @@ public partial class RunState{
    case 10:if(m.buildStage==2){m.priceOffer+=5;if(m.priceOffer>m.clientBudget+35)m.priceOffer=Math.Max(10,m.clientBudget-30);return "Quote adjusted";}break;
    case 11:
     if(m.buildStage==7)break;
-    project=-1;m.buildStage=0;progress=0;Advance(30);return "Contract closed";
+    Refund(m.lead);project=-1;m.buildStage=0;progress=0;Advance(30);return "Contract closed";
    case 12:
     if(cash<m.fundPrice)break;Post(0,"Fund purchase",-m.fundPrice,goods:m.fundPrice);m.marketFund+=m.fundPrice;m.fundUnits++;return "Unit purchased";
    case 13:
@@ -90,39 +91,47 @@ public partial class RunState{
  }
  string Develop(){
   var m=sim;int i=m.lead;if(!studio)return "Open a studio";
+  var scope=scopes[i];
   switch(m.buildStage){
    case 1:
     m.clientBudget=Math.Max(25,Offer(i)+Roll(i+500,35)-15);
-    m.priceOffer=Math.Max(20,Offer(i));m.estimate=TimeNeeded(i);m.deadline=day+2+m.estimate/2;
+    m.priceOffer=Math.Max(20,Offer(i));m.estimate=TimeNeeded(i);m.deadline=day+2+m.estimate/2-(scope.source==7?1:0);
     m.buildStage=2;Advance(60);return "Budget and scope discovered";
    case 2:
     if(m.priceOffer>m.clientBudget+15){m.buildStage=0;Advance(90);return "Bid rejected • qualify another lead";}
     if(m.priceOffer>m.clientBudget){m.buildStage=3;m.priceOffer=m.clientBudget;Advance(45);return "Client countered";}
     goto case 3;
    case 3:
-    LogClient(i+5,2,"Signed",m.priceOffer);project=i;projectFee=m.priceOffer;progress=0;m.quality=0;m.buildStage=4;Advance(30);return "Agreement signed";
+    LogClient(i+5,2,"Signed",m.priceOffer);project=i;projectFee=m.priceOffer;scope.blocks=scope.revision=scope.demonstrated=scope.review=0;if(scope.billing==3)Prepayment(i,projectFee/4);progress=0;m.quality=0;m.buildStage=4;Advance(30);return "Agreement signed";
    case 4:
     if(cash<DevCost)return "Need funds to build";
     Post(2,"Development",-DevCost,cost:DevCost);
-    var dev=Worker(1);progress++;
-    if(Working(1)){progress+=dev.skill/4;dev.output++;m.quality+=dev.skill;}
+    var dev=Worker(1);progress++;scope.blocks++;
+    if(!scope.solo&&Working(1)){progress+=dev.skill/4;dev.output++;m.quality+=dev.skill;}
     m.skill[5]++;m.quality+=10+Math.Min(5,m.skill[5])-OutputPenalty;
+    if(scope.billing==2&&progress*2>=m.estimate)Prepayment(i,projectFee/3);
     if(progress>=m.estimate)m.buildStage=5;
     Advance(180);return "Development block logged";
    case 5:
     if(cash<5)return "Need $5 for QA";
     Post(2,"QA",-5,cost:5);m.quality+=10;
-    if(m.quality<m.estimate*8+Roll(650,15)){Advance(90);return "Regression found • retest";}
+    if(m.quality<m.estimate*8+Roll(650,15)+scope.defects*2){scope.defects=Math.Min(4,scope.defects+1);Advance(90);return "Regression found • retest";}
     m.buildStage=6;Advance(60);return "QA passed";
    case 6:
-    int fee=Math.Max(0,projectFee-10*Math.Max(0,day-m.deadline));delivered++;m.buildStage=7;
+    int billed=scope.billing==1?Math.Max(1,scope.blocks)*Math.Max(1,projectFee/Math.Max(1,m.estimate)):projectFee;
+    int delay=Math.Max(0,day-m.deadline);
+    int fee=Math.Max(0,billed-10*delay);
+    if(delay>0)m.people[i+5].satisfaction=Math.Max(0,m.people[i+5].satisfaction-5*delay);
+    if(scope.prepaid>fee){int diff=scope.prepaid-fee;Post(2,"Advance refund",-diff,owed:-diff);scope.prepaid=fee;}
+    if(scope.prepaid>0){Post(2,"Earned advance",0,owed:-scope.prepaid,earn:scope.prepaid);fee-=scope.prepaid;scope.prepaid=0;}
+    libraries[scope.type]++;delivered++;m.buildStage=7;
     activeInvoice=fee;LogClient(i+5,2,"Invoice",fee);m.invoiceClient=i+5;m.nextPayment=day+1+Roll(409,3);Post(2,"Invoice",0,ar:fee,earn:fee);
     project=-1;progress=0;Advance(30);return "Invoiced $"+fee;
    case 7:return "Collection due day "+m.nextPayment;
    case 8:
     if(cash<5)return "Support needs $5";
     Post(2,"Support labour",-5,cost:5);int value=m.quality>=15?21:0;
-    Post(2,"Support fee",value,earn:value);m.buildStage=0;m.maintenance++;Advance(90);return "Support complete";
+    Post(2,"Support fee",value,earn:value);m.buildStage=0;m.maintenance++;scope.nextService=day+7;scope.retainerUntil=day+28;Advance(90);return "Support complete";
   }
   return "Select a client";
  }

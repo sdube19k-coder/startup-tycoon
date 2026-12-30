@@ -19,3 +19,7 @@ Test ownership migration against archived saves. Expand specialist staffing into
 ## Competition, shifts and recovery
 
 Verify branches with distressed ownership changes and old loans. Test competitor survival across more seeds and re-entry after failure. Replace shared employee appearances with individually approved rigs. Profile crowded locations on hardware.
+
+## Retail and studio update
+
+Completed the seeded workday, supplier settlement, studio billing and offline restart fixtures. See [remaining scope](REQUIREMENTS_TRACEABILITY.md) for open work, including character review and phone testing.

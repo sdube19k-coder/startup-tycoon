@@ -32,3 +32,7 @@ The corporate checkpoint covers transaction ownership, local borrowing and one s
 ## Competition, shifts and recovery
 
 The next release gates include longer queues with collision avoidance, full NPC itineraries, multiple-creditor settlements, character approval and device qualification.
+
+## Retail and studio update
+
+Use the current column of the [register](REQUIREMENTS_TRACEABILITY.md). Keep the V5 models outside Unity pending side-by-side review. Android hardware acceptance remains separate from build verification.

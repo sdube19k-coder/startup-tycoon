@@ -28,3 +28,7 @@ At day 365 retail profit under price matching ranged from −$3,782 to $55 acros
 ## Competition, shifts and recovery
 
 The three-rival fixture supersedes the earlier one-rival comparison. All four matching runs earned positive retail profit. All four indexed runs lost money. See the [per-seed figures](Reports/MarketQA.md). Further calibration is needed.
+
+## Retail and studio update
+
+Supplier lead times are 1, 3 or 6 hours. Credit is due in three days. Late bills add 5% weekly with a $1 minimum. Subscription launch costs $120, campaigns $18, updates $28 and support $8. These are initial tuning values.

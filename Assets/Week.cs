@@ -36,6 +36,7 @@ public partial class RunState {
  public string Goal=>week?(won?"Week won • grow the shop":recovered?"Recovered • grow the shop":"Recover • 10 points and $40 profit"):"Week 1   /   10 points and $40 business profit";
  public int staffAtClose;
  public void Init(){
+  SetupPurchasing();
   if(demandHistory==null||demandHistory.Length!=35){demandHistory=new int[35];demandDays=0;}
   foreach(var site in outlets)if(site.permitUntil==0)site.permitUntil=day+rules.permitDays-1;
   foreach(var site in outlets)if(site.wage>0&&site.tenure==0&&site.morale==0){site.morale=80;site.stamina=100;site.outputAtDawn=site.output;}
@@ -49,11 +50,15 @@ public partial class RunState {
  public int UnitCost(int i,bool delayed=false)=>Math.Max(2,Index(Cost[i])+(sim.supply<80?2:0)-(delayed?(SupplierTerms?2:1):0)-(sim.skill[1]>=8?1:0));
  public int CasePrice(int n,bool delayed=false){int v=0;for(int i=0;i<5;i++)v+=UnitCost(i,delayed)*n;return v;}
  public int Held{get{int n=0;foreach(var b in sim.lots)n+=b.count;return n;}}
- bool Acquire(int i,int n,bool delayed){
-  int unit=UnitCost(i,delayed);
-  if(!leased||n<1||cash<unit*n||Held+n>rules.capacity||sim.available[i]<n)return false;
-  Post(1,"Buy "+Products[i],-unit*n,goods:unit*n);sim.available[i]-=n;
-  sim.lots.Add(new BatchLot{count=n,price=unit,sku=i,expires=day+rules.shelfLife[i],arrival=delayed?Now+180:0});
+ bool Acquire(int i,int n,bool delayed,int source=0,bool onCredit=false){
+  int unit=delayed?ContractCost(i,source):UnitCost(i);
+  if(!leased||n<1||(onCredit?VendorLimit:FreeCapital)<unit*n||Held+n>rules.capacity||sim.available[i]<n)return false;
+  if(delayed)purchaseNo++;
+  if(onCredit){
+   bills.Add(new VendorBill{number=purchaseNo,supplier=source,sku=i,units=n,balance=unit*n,due=day+3,feeDay=day+3});
+   Post(1,"Invoice #"+purchaseNo+" "+Products[i],0,goods:unit*n,owed:unit*n);
+  }else Post(1,(delayed?"PO "+purchaseNo+" "+Distributor[source]+" ":"Buy ")+Products[i],-unit*n,goods:unit*n);sim.available[i]-=n;
+  sim.lots.Add(new BatchLot{count=n,price=unit,sku=i,expires=day+rules.shelfLife[i],arrival=delayed?Now+LeadMinutes[source]:0,source=source,orderId=delayed?purchaseNo:0});
   if(!delayed){reserve[i]+=n;stock+=n;}return true;
  }
  public bool Buy(int i,int count){
@@ -61,7 +66,7 @@ public partial class RunState {
   if(!Acquire(i,count,false))return false;Advance(10);return true;
  }
  public bool OrderCase(int n,bool delayed){
-  if(!leased||n<1||n>2||Held+5*n>rules.capacity||cash<CasePrice(n,delayed))return false;
+  if(!leased||n<1||n>2||Held+5*n>rules.capacity||FreeCapital<CasePrice(n,delayed))return false;
   for(int i=0;i<5;i++)if(sim.available[i]<n)return false;
   for(int i=0;i<5;i++)Acquire(i,n,delayed);return true;
  }
@@ -112,12 +117,12 @@ public partial class RunState {
  }
  void SellItem(int id,int i,int amount,bool primary){
   var p=sim.people[id];
-  var b=sim.lots.Find(a=>a.sku==i&&a.arrival==0);
+  BatchLot b=null;foreach(var lot in sim.lots)if(lot.sku==i&&lot.arrival==0&&(b==null||lot.expires<b.expires))b=lot;
   if(b==null)throw new InvalidOperationException("Missing inventory");
   if(--b.count==0)sim.lots.Remove(b);
   Post(1,"Sale "+p.name+" • "+Products[i],amount,goods:-b.price,earn:amount,cost:b.price);
   if(sim.marketingUntil>=day&&p.called>=day-2&&p.origin>0){if(primary)sim.marketingHits++;sim.marketingGross+=amount-b.price;}
-  rack[i]--;stock--;sold[i]++;sales++;units++;
+  rack[i]--;stock--;sold[i]++;purchased[i]++;sales++;units++;
   sim.stockSpent[i]+=b.price;income[i]+=amount;gross+=amount;cogs+=b.price;profit=gross-cogs-Overhead;
  }
  public string Checkout(){
