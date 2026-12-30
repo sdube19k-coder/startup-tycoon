@@ -35,3 +35,7 @@ Added shipment-level expense tracking, corrected mixed grades, introduced weekly
 ## Client records and pipeline
 
 Added the sales pipeline, client profiles, contracts and referral outcomes. Corrected advance attribution and the business charged for complaint recovery.
+
+## Offline and store operations
+
+Added individual bookings, timed café tables, the offline report and a rival comparison. Fixed supplier stock conservation and save replacement retries on Windows.

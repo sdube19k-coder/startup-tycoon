@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 [Serializable] public class Outlet {
+ public int customerKey;
+ public List<Stay> stays=new();
+ public int[] tableUntil=new int[3],tableGuest=new int[3];
  public int nextReview,station,permitUntil;
  public int morale,stamina,absences,tenure,bonusDay,outputAtDawn;
  public bool absent;

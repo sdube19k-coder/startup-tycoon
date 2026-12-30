@@ -26,9 +26,19 @@ public partial class RunState {
  public static string testPath;
  public static string PathName=>testPath??Path.Combine(Application.persistentDataPath,"town-v2.json");
  [Serializable] class Envelope {public string data,check;}
+ static T WithFileRetry<T>(Func<T> action){
+  for(int attempt=0;;attempt++){
+   try{return action();}
+   catch(IOException e) when(attempt<5&&((e.HResult&65535)==32||(e.HResult&65535)==33)){
+    System.Threading.Thread.Sleep(10<<attempt);
+   }
+  }
+ }
  static RunState Read(string path){
+  if(!File.Exists(path))return null;
+  var raw=WithFileRetry(()=>File.ReadAllText(path));
   try{
-   var e=JsonUtility.FromJson<Envelope>(File.ReadAllText(path));
+   var e=JsonUtility.FromJson<Envelope>(raw);
    if(Hash128.Compute(e.data).ToString()!=e.check)return null;
    var s=new RunState();JsonUtility.FromJsonOverwrite(e.data,s);
    if(s.version==1)s.sim=null;
@@ -53,7 +63,7 @@ public partial class RunState {
   File.WriteAllText(p+".tmp",JsonUtility.ToJson(new Envelope{data=d,check=Hash128.Compute(d).ToString()}));
   if(Read(p+".tmp")==null)throw new IOException("Invalid save");
   if(File.Exists(p)){
-   if(Read(p)!=null)File.Replace(p+".tmp",p,p+".bak");
+   if(Read(p)!=null)WithFileRetry(()=>{File.Replace(p+".tmp",p,p+".bak");return true;});
    else {File.Move(p,p+".invalid-"+Guid.NewGuid().ToString("N"));File.Move(p+".tmp",p);}
   }else File.Move(p+".tmp",p);
  }

@@ -51,3 +51,7 @@ Cargo is a FIFO subledger reconciled to quantity, grade and book value. Employee
 ## Client records and pipeline
 
 ClientBook projects retail, software and wholesale opportunities from existing simulation data. Agreements, referrals and cases persist in RunState.
+
+## Offline and store operations
+
+AwayReport uses the same clock and journal as active play. Outlet stores stay rates, guest identities, current contract customer and table release times.

@@ -42,3 +42,7 @@ The current register has 119 verified rows, 724 partial and 14 blocked. Of the f
 ## Client records and pipeline
 
 207 verified, 636 partial and 14 blocked rows. See [client QA](Reports/ClientQA.md).
+
+## Offline and store operations
+
+See the [live status list](README.md#master-prompt-status) for the current counts. [Operating tests](Reports/OperationsQA.md) cover time, industries, saves and rivals.

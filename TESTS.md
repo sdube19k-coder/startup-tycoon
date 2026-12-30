@@ -62,3 +62,7 @@ DeskChecks and CampaignChecks run with SimulationTests. RestartChecks now includ
 ## Client records and pipeline
 
 ClientChecks, StudioChecks and RestartChecks cover client records and recovery. See [test evidence](Reports/ClientQA.md).
+
+## Offline and store operations
+
+AwayChecks, HospitalityChecks and RivalChecks run with SimulationTests. See [verification limits](Reports/OperationsQA.md).

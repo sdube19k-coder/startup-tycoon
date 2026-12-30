@@ -4,7 +4,14 @@ public partial class RunState{
  public void OpenMarket(){
   west??=new RivalFirm{name="West Value",region=1,markup=5,quality=1,cash=165,book=150,stock=15};
   north??=new RivalFirm{name="North Select",region=2,markup=10,quality=5,cash=320,book=200,stock=20};
-  for(int i=0;i<3;i++)Competitor(i).Prepare();
+  for(int i=0;i<3;i++){
+   var r=Competitor(i);r.Prepare();
+   if(r.startingCash==0){
+    r.startingCash=i==0?245:i==1?165:320;
+    r.strategy=i==0?"Balanced":i==1?"Budget":"Premium";
+    r.adBudget=i==0?7:i==1?5:9;
+   }
+  }
  }
  public RivalFirm Competitor(int i)=>i==0?sim.rival:i==1?west:north;
  public int RivalOrders=>sim.rival.sales+west.sales+north.sales;
@@ -37,8 +44,23 @@ public partial class RunState{
   var r=Competitor(idx);int sku=Wants(k),buyer=Shopper(k),price=Offer(r,sku);
   int amount=r.values[sku]/r.inventory[sku];r.inventory[sku]--;r.values[sku]-=amount;
   r.stock--;r.book-=amount;r.cost+=amount;r.cash+=price;r.revenue+=price;r.sales++;
-  for(int j=0;j<3;j++){var c=Competitor(j);c.relationships[buyer]=Math.Clamp(c.relationships[buyer]+(idx==j?2:-1),0,12);}
+  for(int j=0;j<3;j++){var c=Competitor(j);if(idx!=j&&c.relationships[buyer]==1)c.lostBuyers++;c.relationships[buyer]=Math.Clamp(c.relationships[buyer]+(idx==j?2:-1),0,12);}
  }
+ public int CustomerBase(int j){int n=0;foreach(int value in Competitor(j).relationships)if(value>0)n++;return n;}
+ public int Share(int j){
+  int units=j<0?sim.customerSales:Competitor(j).sales;
+  return units*100/Math.Max(1,sim.customerSales+RivalOrders);
+ }
+ void WinBack(int buyer){
+  for(int j=0;j<3;j++){
+   var r=Competitor(j);
+   if(r.relationships[buyer]==1)r.lostBuyers++;
+   if(r.relationships[buyer]>0)r.relationships[buyer]--;
+  }
+ }
+#if UNITY_EDITOR
+ public void SimulateRivalsForTest()=>Competition();
+#endif
  void Competition(){
   for(int k=served;k<Visitors;k++)if(Roll(798+k,100)<70)RivalSale(k);
   for(int j=0;j<3;j++){
@@ -50,22 +72,24 @@ public partial class RunState{
    if(r.slowDays>1)r.reputation=Math.Max(1,r.reputation-1);
    int overhead=4*r.branches+6*r.staff;
 
-   r.ad=r.cash>overhead+55&&Roll(608+31*j,4)==0?7:0;
+   r.ad=r.cash>overhead+55&&(r.slowDays==2||Roll(608+31*j,4)==0)?r.adBudget:0;
+   r.adSpend+=r.ad;
    int expense=Math.Min(r.cash,overhead+r.ad);
    r.cost+=expense;r.cash-=expense;r.unpaid=expense<overhead?r.unpaid+1:0;
    if(r.unpaid>=3||r.cash<Index(6)&&r.stock==0){
     r.closed=true;r.staff=r.ad=0;r.cost+=r.book;r.stock=r.book=0;
-    Array.Clear(r.inventory,0,5);Array.Clear(r.values,0,5);
+    Array.Clear(r.relationships,0,5);Array.Clear(r.inventory,0,5);Array.Clear(r.values,0,5);
     sim.alert=r.name+" closed";continue;
    }
    if(r.cash<55&&r.branches>1){r.branches--;r.staff--;}
    if(volume>=3&&r.cash>430&&r.branches<3){
-    r.cash-=180;r.cost+=180;r.branches++;r.staff++;sim.alert=r.name+" opened a branch";
+    r.cash-=180;r.cost+=180;r.branches++;r.staff++;r.hireCount++;sim.alert=r.name+" opened a branch";
    }
    if(volume>1&&r.cash>170&&r.quality<6&&day%7==0){r.cash-=24;r.cost+=24;r.quality++;}
    for(int n=0;n<5;n++){
-    int i=(n+j+day)%5,cost=UnitCost(i);
+    int i=(n+j+day)%5,cost=Math.Max(2,Index(Cost[i])+(sim.supply<80?2:0));
     int qty=Math.Max(0,Math.Min(3*r.branches-r.inventory[i],Math.Min(sim.available[i],(r.cash-overhead)/cost)));
+    sim.available[i]-=qty;r.restocked+=qty;
     r.cash-=qty*cost;r.stock+=qty;r.book+=qty*cost;r.inventory[i]+=qty;r.values[i]+=qty*cost;
    }
   }

@@ -40,3 +40,7 @@ Storage costs $1 per lot each night including transit. Reviews take one hour per
 ## Client records and pipeline
 
 CRM calls cost $5. Case resolution costs the originating business $6. A reminder defaults to two days. Forecast weights respond to relationship scores.
+
+## Offline and store operations
+
+Tables remain occupied for 90 minutes. Competitors share finite supplier stock and set separate daily advertising budgets. Offline progress is capped at eight game hours by default.

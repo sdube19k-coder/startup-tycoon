@@ -17,6 +17,9 @@ public static class SimulationTests {
  }
  public static void Run(){
   RunState.LoadRules();
+  RivalChecks.Run();
+  AwayChecks.Run();
+  HospitalityChecks.Run();
   ClientChecks.Run();
   CampaignChecks.Run();
   DeskChecks.Run();
@@ -233,12 +236,20 @@ public static class SimulationTests {
   int net=0;foreach(var o in group.outlets){Check(o.sold>0,"branch demand");net+=group.sim.net[o.id];}
   int[] all=group.Summary(100);Check(all[0]-all[1]==net+group.total,"consolidation");
   group.CRM(8,0);group.CRM(8,3);Check(group.reminders[8]==0&&group.follow[8]>=group.day,"trade follow");
-  var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".json");RunState.testPath=path;
+  Directory.CreateDirectory("Build/Sim/Checks");var path=Path.Combine("Build/Sim/Checks",Guid.NewGuid()+".json");RunState.testPath=path;
   try{
    Verification.Persistence();
    var planner=New(435,750);
    planner.Apply(5);planner.Rest();planner.Schedule(3,12);planner.pairs=planner.rewards=true;
    planner.sim.people[3].stamps=2;planner.Save();
+   if(Application.platform==RuntimePlatform.WindowsEditor){
+    using(var handle=File.Open(path,FileMode.Open,FileAccess.Read,FileShare.Read)){
+     var release=new System.Threading.Thread(()=>{System.Threading.Thread.Sleep(60);handle.Dispose();});
+     release.Start();planner.Save();release.Join();
+    }
+    Check(File.Exists(path+".bak")&&!File.Exists(path+".tmp"),"locked save recovery");
+    Debug.Log("Temporary Windows lock recovery passed");
+   }
    var restored=RunState.Load();
    Check(restored.sim.people[3].stamps==2&&restored.pairs&&restored.rewards&&restored.demandDays==1&&restored.sim.people[3].meeting==planner.day*1440+720,"restore planner");
    restored.CallClient(3,true);restored.Advance(400);

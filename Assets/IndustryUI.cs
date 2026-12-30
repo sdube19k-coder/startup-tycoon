@@ -2,7 +2,7 @@ using UnityEngine;
 using static RunState;
 public partial class Town {
  int sector=1;
- readonly string[] tips={"","Prepare after buying. Serve 09–21. Three tables per day. Food expires nightly.","Load first. One fuel per distance. Half base pay after seven hours.","Buy units, then list. Collect daily during the lease. Repair below 25.","Source metal and run batches. Below 45 quality expect rejects.","Bid, source four cement units and build. Late penalty $25 per day.","Trend 0 sells basics. Trend 1 sells seasonal. Seasonal stock expires every 14 days.","Advertise to recruit. Classes earn renewals. Inactivity loses members.","Get authorization, repair twice using parts, then return the vehicle.","Build a feature, fix its defects and launch. Poor uptime loses users.","Clean rooms, book from noon, settle stays the next morning."};
+ readonly string[] tips={"","Prepare after buying. Serve 09–21. 90 min per table. Food expires nightly.","Load first. One fuel per distance. Half base pay after seven hours.","Buy units, then list. Collect daily during the lease. Repair below 25.","Source metal and run batches. Below 45 quality expect rejects.","Bid, source four cement units and build. Late penalty $25 per day.","Trend 0 sells basics. Trend 1 sells seasonal. Seasonal stock expires every 14 days.","Advertise to recruit. Classes earn renewals. Inactivity loses members.","Get authorization, repair twice using parts, then return the vehicle.","Build a feature, fix its defects and launch. Poor uptime loses users.","Clean rooms, book from noon, settle stays the next morning."};
  void IndustryPanel(){
   if(panel==67){
    Sheet("New industries","Cash "+Money(s.cash)+"   /   Setup plus $150 reserve");
@@ -17,7 +17,8 @@ public partial class Town {
   }
   int k=sector,ix=s.Site(k);
   Sheet(Industries[k],s.Calendar+"    /    Cash "+Money(s.cash));
-  Txt(tips[k],60,207,598,124,23,"FFDC61");
+  if(ix>=0&&(k==1||k==10)){if(Button(k==1?"Dining room":"Guest register",218,false))Visit(88);}
+  else Txt(tips[k],60,207,598,124,23,"FFDC61");
   if(ix<0){
    Row(-1,375,61,"Setup","Reserve","Daily");
    Row(0,437,71,Money(Setup[k]),"$150",Money(Running[k]));

@@ -25,3 +25,7 @@ Legacy aggregate inventories preserve total book and grade but lack historic ven
 ## Client records and pipeline
 
 Pre-existing saves lack historical contract detail and may lack complaint origin. CRM still uses ten contacts. See [client QA](Reports/ClientQA.md).
+
+## Offline and store operations
+
+Older aggregate bookings lack original guest identifiers. The away report skips active jobs. Home-market rivals use simplified staffing. Phone and visual review remain open.

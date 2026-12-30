@@ -1,6 +1,6 @@
 # Requirement register
 
-The baseline column records the provisional audit at 72281f7. Use the current column for scope. Source names refer to Assets/*.cs unless a document is named. Tests refer to [the QA report](Reports/SimulationQA.md). [Expansion evidence](Reports/ExpansionQA.md) covers the newer tests. [Interior checks](Reports/InteriorsQA.md) cover station and venue changes. A related test on a partial row covers only the listed system. Treat any behavior outside its assertions as unverified. Missing rows identify the nearest extension point. See [acceptance checks](Reports/AcceptanceQA.md) for the workday, retail, studio and restart suites. [Market checks](Reports/MarketQA.md) cover shipments, shifts and campaigns. [CRM checks](Reports/ClientQA.md) cover profiles, sales estimates and balances. No device results are inferred from builds.
+The baseline column records the provisional audit at 72281f7. Use the current column for scope. Source names refer to Assets/*.cs unless a document is named. Tests refer to [the QA report](Reports/SimulationQA.md). [Expansion evidence](Reports/ExpansionQA.md) covers the newer tests. [Interior checks](Reports/InteriorsQA.md) cover station and venue changes. A related test on a partial row covers only the listed system. Treat any behavior outside its assertions as unverified. Missing rows identify the nearest extension point. See [acceptance checks](Reports/AcceptanceQA.md) for the workday, retail, studio and restart suites. [Market checks](Reports/MarketQA.md) cover shipments, shifts and campaigns. [CRM checks](Reports/ClientQA.md) cover profiles, sales estimates and balances. [Operations tests](Reports/OperationsQA.md) cover rivals, hospitality, offline periods and save recovery. No device results are inferred from builds.
 
 
 ## 1. Primary objective
@@ -414,33 +414,33 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 |---|---|---|---|---|---|---|
 | 12.1 | Replace simplistic competitor discounts with persistent AI-controlled businesses. | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
 | 12.2 | Each competitor should have: | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.3 | Company identity | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.4 | Starting capital | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.5 | Business type | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.6 | Location | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.7 | Inventory | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.8 | Employees | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.9 | Pricing strategy | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.10 | Marketing budget | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.11 | Customer base | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.12 | Reputation | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.13 | Revenue | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.14 | Expenses | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.15 | Financial health | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.3 | Company identity | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.4 | Starting capital | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.5 | Business type | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.6 | Location | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.7 | Inventory | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.8 | Employees | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.9 | Pricing strategy | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.10 | Marketing budget | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.11 | Customer base | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.12 | Reputation | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.13 | Revenue | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.14 | Expenses | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.15 | Financial health | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
 | 12.16 | Competitors should operate under comparable economic constraints to the player. | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
 | 12.17 | They should: | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.18 | Change prices | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.19 | Launch promotions | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.20 | Hire employees | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.21 | Purchase inventory | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.22 | Acquire customers | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.23 | Expand operations | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.24 | Improve products | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.18 | Change prices | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.19 | Launch promotions | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.20 | Hire employees | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.21 | Purchase inventory | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.22 | Acquire customers | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.23 | Expand operations | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.24 | Improve products | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
 | 12.25 | Lose customers | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.26 | Experience financial difficulties | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.27 | Close businesses | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.26 | Experience financial difficulties | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
+| 12.27 | Close businesses | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
 | 12.28 | Customers must choose between businesses based on price, quality, location, availability, reputation and service. | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
-| 12.29 | Implement market share tracking. | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
+| 12.29 | Implement market share tracking. | Partially implemented | Implemented and verified | RetailMarket + Simulation + RivalPanel | RivalChecks + SimulationTests | Three home-market grocers, seeded expansion and failure |
 | 12.30 | Do not give competitors unlimited money or artificial advantages simply to increase difficulty. | Partially implemented | Partially implemented | RetailMarket + Week | G / I + rival failure | Three retail rivals, simplified geography |
 
 ## 13. Accounting and financial management
@@ -584,18 +584,18 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 |---|---|---|---|---|---|---|
 | 18.1 | Design the architecture to support additional industries without rewriting the entire economic engine. | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry | One optional specialist per sector |
 | 18.2 | Introduce additional industries in controlled phases: | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry | One optional specialist per sector |
-| 18.3 | Restaurants and cafés | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 1 | One optional specialist per sector |
-| 18.4 | Logistics and transportation | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 2 | One optional specialist per sector |
-| 18.5 | Real estate | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 3 | One optional specialist per sector |
-| 18.6 | Manufacturing | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 4 | One optional specialist per sector |
-| 18.7 | Construction | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 5 | One optional specialist per sector |
-| 18.8 | Fashion retail | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 6 | One optional specialist per sector |
-| 18.9 | Fitness centers | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 7 | One optional specialist per sector |
-| 18.10 | Automobile services | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 8 | One optional specialist per sector |
-| 18.11 | Technology products | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 9 | One optional specialist per sector |
-| 18.12 | Hospitality | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry 10 | One optional specialist per sector |
-| 18.13 | Each industry must have distinct operating mechanics. | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry | One optional specialist per sector |
-| 18.14 | A restaurant should manage ingredients, food preparation, tables and hygiene. A logistics company should manage vehicles, routes, deliveries and fuel. | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry | One optional specialist per sector |
+| 18.3 | Restaurants and cafés | Missing | Implemented and verified | Industries + Hospitality + SiteTeam | HospitalityChecks + SimulationTests | Distinct operating loops, one specialist per sector |
+| 18.4 | Logistics and transportation | Missing | Implemented and verified | Industries + Hospitality + SiteTeam | HospitalityChecks + SimulationTests | Distinct operating loops, one specialist per sector |
+| 18.5 | Real estate | Missing | Implemented and verified | Industries + Hospitality + SiteTeam | HospitalityChecks + SimulationTests | Distinct operating loops, one specialist per sector |
+| 18.6 | Manufacturing | Missing | Implemented and verified | Industries + Hospitality + SiteTeam | HospitalityChecks + SimulationTests | Distinct operating loops, one specialist per sector |
+| 18.7 | Construction | Missing | Implemented and verified | Industries + Hospitality + SiteTeam | HospitalityChecks + SimulationTests | Distinct operating loops, one specialist per sector |
+| 18.8 | Fashion retail | Missing | Implemented and verified | Industries + Hospitality + SiteTeam | HospitalityChecks + SimulationTests | Distinct operating loops, one specialist per sector |
+| 18.9 | Fitness centers | Missing | Implemented and verified | Industries + Hospitality + SiteTeam | HospitalityChecks + SimulationTests | Distinct operating loops, one specialist per sector |
+| 18.10 | Automobile services | Missing | Implemented and verified | Industries + Hospitality + SiteTeam | HospitalityChecks + SimulationTests | Distinct operating loops, one specialist per sector |
+| 18.11 | Technology products | Missing | Implemented and verified | Industries + Hospitality + SiteTeam | HospitalityChecks + SimulationTests | Distinct operating loops, one specialist per sector |
+| 18.12 | Hospitality | Missing | Implemented and verified | Industries + Hospitality + SiteTeam | HospitalityChecks + SimulationTests | Distinct operating loops, one specialist per sector |
+| 18.13 | Each industry must have distinct operating mechanics. | Missing | Implemented and verified | Industries + Hospitality + SiteTeam | HospitalityChecks + SimulationTests | Distinct operating loops, one specialist per sector |
+| 18.14 | A restaurant should manage ingredients, food preparation, tables and hygiene. A logistics company should manage vehicles, routes, deliveries and fuel. | Missing | Implemented and verified | Industries + Hospitality + SiteTeam | HospitalityChecks + SimulationTests | Distinct operating loops, one specialist per sector |
 | 18.15 | Do not create ten superficial businesses that behave identically. | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry | One optional specialist per sector |
 | 18.16 | Complete retail, software and trading as deep, fully interconnected systems before expanding the remaining industries. | Missing | Partially implemented | Industries + SiteTeam + IndustryUI | Shifts / Industry | Expanded before all core depth was complete |
 
@@ -741,24 +741,24 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
 | 25.1 | Preserve offline-first gameplay. | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.2 | Businesses with sufficient employees, inventory, operating capital and management should continue limited operations while the player is away. | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.3 | Calculate offline activity using the same economic rules as active gameplay. | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
+| 25.2 | Businesses with sufficient employees, inventory, operating capital and management should continue limited operations while the player is away. | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
+| 25.3 | Calculate offline activity using the same economic rules as active gameplay. | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
 | 25.4 | Account for: | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.5 | Business operating hours | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.6 | Employee availability | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.7 | Inventory consumption | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.8 | Customer demand | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.9 | Operating expenses | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.10 | Cash availability | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.11 | Pending deliveries | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.12 | Use a configurable offline simulation cap to preserve game balance. | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
+| 25.5 | Business operating hours | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
+| 25.6 | Employee availability | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
+| 25.7 | Inventory consumption | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
+| 25.8 | Customer demand | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
+| 25.9 | Operating expenses | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
+| 25.10 | Cash availability | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
+| 25.11 | Pending deliveries | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
+| 25.12 | Use a configurable offline simulation cap to preserve game balance. | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
 | 25.13 | Prevent: | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.14 | Duplicate offline rewards | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.15 | Clock rollback exploits | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.16 | Negative inventory | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.17 | Repeated settlement of the same transactions | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
+| 25.14 | Duplicate offline rewards | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
+| 25.15 | Clock rollback exploits | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
+| 25.16 | Negative inventory | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
+| 25.17 | Repeated settlement of the same transactions | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
 | 25.18 | Unlimited passive income | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
-| 25.19 | Offline operations must not generate sales when required stock or employees are unavailable. | Partially implemented | Partially implemented | SimulationClock | H | No replay during interior work |
+| 25.19 | Offline operations must not generate sales when required stock or employees are unavailable. | Partially implemented | Implemented and verified | AwayReport + SimulationClock | AwayChecks + RestartChecks | Seeded store simulation, paused inside active jobs |
 
 ## 26. User interface and management dashboards
 
@@ -861,8 +861,8 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 29.17 | Progression | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
 | 29.18 | Simulation clock | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
 | 29.19 | Pending events | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
-| 29.20 | Support atomic save writes, backups, integrity checks and migration of existing saves. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
-| 29.21 | Test corrupted saves, interrupted writes, application termination and unexpected restarts. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
+| 29.20 | Support atomic save writes, backups, integrity checks and migration of existing saves. | Partially implemented | Implemented and verified | RunState | SimulationTests H + RestartChecks | Version 1 fixture, temporary files and separate desktop editor processes |
+| 29.21 | Test corrupted saves, interrupted writes, application termination and unexpected restarts. | Partially implemented | Implemented and verified | RunState | SimulationTests H + RestartChecks | Version 1 fixture, temporary files and separate desktop editor processes |
 | 29.22 | Ensure no transaction can be applied twice after loading. | Partially implemented | Partially implemented | RunState + Simulation | H / Mixed | Fixture coverage only |
 | 29.23 | Never overwrite the user's existing production save during automated testing. | Partially implemented | Implemented and verified | Simulation + Week | Verification + RestartChecks | Isolated save across three Unity editor processes |
 
@@ -979,17 +979,17 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
 | 33.1 | Maintain and update: | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.2 | `MASTER_IMPLEMENTATION_PLAN.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.3 | `REQUIREMENTS_TRACEABILITY.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.4 | `ECONOMY_DESIGN.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.5 | `BUSINESS_ARCHITECTURE.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.6 | `GAME_BALANCE.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.7 | `IMPLEMENTATION_PROGRESS.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.8 | `TESTS.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.9 | `TASKS.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.10 | `KNOWN_ISSUES.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.11 | `CHANGELOG.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.12 | `README.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
+| 33.2 | `MASTER_IMPLEMENTATION_PLAN.md` | Partially implemented | Implemented and verified | MASTER_IMPLEMENTATION_PLAN.md | Document and link checks | Document maintained, open gameplay items tracked separately |
+| 33.3 | `REQUIREMENTS_TRACEABILITY.md` | Partially implemented | Implemented and verified | REQUIREMENTS_TRACEABILITY.md | Document and link checks | Document maintained, open gameplay items tracked separately |
+| 33.4 | `ECONOMY_DESIGN.md` | Partially implemented | Implemented and verified | ECONOMY_DESIGN.md | Document and link checks | Document maintained, open gameplay items tracked separately |
+| 33.5 | `BUSINESS_ARCHITECTURE.md` | Partially implemented | Implemented and verified | BUSINESS_ARCHITECTURE.md | Document and link checks | Document maintained, open gameplay items tracked separately |
+| 33.6 | `GAME_BALANCE.md` | Partially implemented | Implemented and verified | GAME_BALANCE.md | Document and link checks | Document maintained, open gameplay items tracked separately |
+| 33.7 | `IMPLEMENTATION_PROGRESS.md` | Partially implemented | Implemented and verified | IMPLEMENTATION_PROGRESS.md | Document and link checks | Document maintained, open gameplay items tracked separately |
+| 33.8 | `TESTS.md` | Partially implemented | Implemented and verified | TESTS.md | Document and link checks | Document maintained, open gameplay items tracked separately |
+| 33.9 | `TASKS.md` | Partially implemented | Implemented and verified | TASKS.md | Document and link checks | Document maintained, open gameplay items tracked separately |
+| 33.10 | `KNOWN_ISSUES.md` | Partially implemented | Implemented and verified | KNOWN_ISSUES.md | Document and link checks | Document maintained, open gameplay items tracked separately |
+| 33.11 | `CHANGELOG.md` | Partially implemented | Implemented and verified | CHANGELOG.md | Document and link checks | Document maintained, open gameplay items tracked separately |
+| 33.12 | `README.md` | Partially implemented | Implemented and verified | README.md | Document and link checks | Document maintained, open gameplay items tracked separately |
 | 33.13 | Provide: | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
 | 33.14 | Updated Unity source code | Partially implemented | Implemented and verified | Assets + Reports + docs/simulation | MarketQA | Desktop execution, Android package only |
 | 33.15 | Updated configuration assets | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |

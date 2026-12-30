@@ -19,6 +19,8 @@ using System.Collections.Generic;
 }
 [Serializable] public class RivalFirm {
  public string name="Eastside Foods";
+ public int startingCash,adBudget=7,adSpend,restocked,hireCount,lostBuyers;
+ public string strategy,storeType="Grocer";
  public int region,quality=2,unpaid,slowDays;
  public int[] inventory,values,relationships;
  public bool closed;

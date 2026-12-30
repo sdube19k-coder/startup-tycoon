@@ -44,3 +44,7 @@ Extend the original retail campaign and core payroll checks to branches. Keep vi
 ## Client records and pipeline
 
 Extend opportunity generation beyond the three core sectors. Validate retention and contacts across branches before closing CRM scope.
+
+## Offline and store operations
+
+Keep the README in sync with the register using Tools/Update-Readme.ps1. Visual review and physical device verification remain open.

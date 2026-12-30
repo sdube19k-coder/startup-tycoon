@@ -31,3 +31,7 @@ Next checks include seller-side commodity negotiation, branch-level campaign att
 ## Client records and pipeline
 
 Open CRM work includes retention testing, industry-specific opportunities and more named customers. See [client QA](Reports/ClientQA.md).
+
+## Offline and store operations
+
+Next checks include industry-specific animations, multi-employee shifts, legacy booking migration and hardware performance. See [operations QA](Reports/OperationsQA.md).

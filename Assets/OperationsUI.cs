@@ -9,6 +9,9 @@ public partial class Town {
   info=s.Operation(a,i);s.Save();Chime(false);
  }
  void Operations(){
+  if(panel==89){RivalPanel();return;}
+  if(panel==88){HospitalityPanel();return;}
+  if(panel==87){AwayPanel();return;}
   if(panel==85){ClientBoard();return;}
   if(panel==86){ProfileCard();return;}
   if(panel==84){CampaignPanel();return;}
@@ -133,6 +136,7 @@ public partial class Town {
    if(Button("Liquidate oldest lot at half cost",930,false))Command(17);
   }
   if(panel==50){if(Tap("Personal life",55,913,297))Visit(64);if(Tap("Credit & tax",365,913,297))Visit(66);}
+  else if(panel==54){if(Button("Compare stores",931,false))Visit(89);}
   else if(panel!=57&&!(panel==52&&s.late>0))Txt(info!=""?info:m.alert!=""?m.alert:"Daily overhead "+Money(s.DailyCost)+"    •    "+s.News,60,909,600,112,23,"FFDC61");
   if(Button("Back",1070,false))Visit(panel==50?10:panel==57?52:50);
  }

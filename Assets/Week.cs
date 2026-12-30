@@ -36,7 +36,7 @@ public partial class RunState {
  public string Goal=>week?(won?"Week won • grow the shop":recovered?"Recovered • grow the shop":"Recover • 10 points and $40 profit"):"Week 1   /   10 points and $40 business profit";
  public int staffAtClose;
  public void Init(){
-  SetupClients();SetupPurchasing();
+  PrepareBookings();SetupClients();SetupPurchasing();
   if(demandHistory==null||demandHistory.Length!=35){demandHistory=new int[35];demandDays=0;}
   foreach(var site in outlets)if(site.permitUntil==0)site.permitUntil=day+rules.permitDays-1;
   foreach(var site in outlets)if(site.wage>0&&site.tenure==0&&site.morale==0){site.morale=80;site.stamina=100;site.outputAtDawn=site.output;}
@@ -111,7 +111,7 @@ public partial class RunState {
   SellItem(id,i,amount,true);
   string basket=Products[i];
   if(extra>=0){int add=Ask(extra)-2;SellItem(id,extra,add,false);amount+=add;basket+=" + "+Products[extra];}
-  Contact(id,amount,1,basket+(discount>0?" • reward":""));sim.customerSales++;
+  Contact(id,amount,1,basket+(discount>0?" • reward":""));sim.customerSales++;WinBack(id);
   p.satisfaction=Math.Min(100,p.satisfaction+4);p.loyalty=Math.Min(12,p.loyalty+1);
   return basket+"  +$"+amount;
  }

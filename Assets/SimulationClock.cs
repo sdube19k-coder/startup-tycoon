@@ -16,7 +16,7 @@ public partial class RunState {
   while(minutes>0){
    int dt=Math.Min(minutes,Math.Min(60-sim.minute%60,rules.dayEnd-sim.minute));
    if(dt<=0)throw new InvalidOperationException("Invalid clock");
-   sim.minute+=dt;minutes-=dt;Deliver();CheckMeetings();
+   sim.minute+=dt;minutes-=dt;RefreshTables();Deliver();CheckMeetings();
    if(sim.minute%60==0){
     sim.hunger=Math.Min(100,sim.hunger+5);
     sim.energy=Math.Max(0,sim.energy-4);
@@ -108,15 +108,7 @@ public partial class RunState {
   if(Own){phase=0;x=698;y=670;}
   Advance(minutes);return title+(pay>0?"  +$"+pay:"");
  }
- public string Offline(long now){
-  Init();long elapsed=lastUtc<=0||now<=lastUtc?0:now-lastUtc;
-  lastUtc=Math.Max(now,lastUtc);
-  if(Inside)return "";
-  int h=(int)Math.Min(rules.offlineHours,elapsed/TimeSpan.FromMinutes(rules.realMinutesPerHour).Ticks);
-  if(h<1)return "";
-  int before=cash,n=sim.autoCount;Advance(h*60,true);
-  return "Away "+h+"h • "+(sim.autoCount-n)+" orders • cash change "+(cash-before);
- }
+
  public int Expected(int role)=>Index(new[]{12,22,15}[role])+Math.Max(0,sim.employment-90)/3;
  public int quickHires;
  public string Employ(int role){

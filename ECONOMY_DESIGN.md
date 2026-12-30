@@ -38,3 +38,7 @@ Freight is part of shipment cost. Storage posts nightly and is shown in shipment
 ## Client records and pipeline
 
 Weighted potential sales exclude unpaid invoices. Lifetime receipts include the retained advance at final collection. This CRM update does not post revenue twice.
+
+## Offline and store operations
+
+Each stay retains the quoted price until next-day collection. Rival stock purchases reduce the available wholesale quantity. Offline cash movement includes transfers and settlement.

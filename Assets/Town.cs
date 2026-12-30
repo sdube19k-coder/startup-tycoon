@@ -288,6 +288,17 @@ public partial class Town:MonoBehaviour {
   foreach(int screen in new[]{85,86}){
    Visit(screen);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Operations"+screen);
   }
+  s=new RunState{cash=6000,seed=3};s.Init();s.Launch(1);s.Launch(10);s.Advance(720-s.sim.minute);
+  s.Operate(1,0);s.Operate(1,1);
+  for(int n=0;n<4&&s.outlets[0].used==0;n++)s.AtStation(1,2,0,0,n);
+  sector=1;Visit(88);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Dining");
+  s.Operate(10,0);s.Operate(10,0);
+  for(int n=0;n<5&&s.outlets[1].work<2;n++)s.AtStation(10,1,1,0,n);
+  sector=10;Visit(88);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Stays");
+  s.Apply(5);s.Apply(6);s.Employ(0);s.Staffing(0,0);s.Staffing(1,0);
+  s.lastUtc=635400000000000000L;s.Offline(s.lastUtc+System.TimeSpan.FromHours(8).Ticks);
+  Visit(87);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Away");
+  Visit(89);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Rivals");
   Debug.Log("Owned shop test passed");
   s=original;Snap();Application.Quit();
  }

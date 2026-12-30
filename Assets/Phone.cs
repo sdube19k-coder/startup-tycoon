@@ -30,7 +30,7 @@ public partial class Town{
  }
  void Settle(){
   string msg=s.Offline(DateTime.UtcNow.Ticks);
-  if(msg!=""){report=msg;Open(16);}
+  if(msg!=""&&s.lastAway.minutes>=15){awayPage=0;Open(87);}
   s.Save();
  }
  void HomeScreen(){
@@ -66,6 +66,7 @@ public partial class Town{
      if(Button(s.staff==0?"Hire cashier   $35":"Switch to manual",700,false)){Act(s.staff==0?11:17);return;}
     }
    }else if(s.Own&&Button("Leave shop",390)){Act(22);return;}
+   if(s.lastAway!=null&&s.lastAway.minutes>0&&Button("Last time away",934,false)){awayPage=0;Open(87);return;}
    if(s.sim.journal.Count>0&&Button("Last report",835,false)){report="";Open(16);return;}
   }else if(panel==13){
    Txt(s.Goal+"\n"+s.Effort+" points    /    $"+s.VentureProfit+" operating profit",58,202,604,124,27,"FFDA50");
