@@ -44,3 +44,7 @@ CRM calls cost $5. Case resolution costs the originating business $6. A reminder
 ## Offline and store operations
 
 Tables remain occupied for 90 minutes. Competitors share finite supplier stock and set separate daily advertising budgets. Offline progress is capped at eight game hours by default.
+
+## Finance and personal life
+
+Savings move in $25 steps. Jacket colors cost $35 once. Renting costs $20 to move in and $4 extra per day. Planned sleep is five, seven or nine hours. The default depreciation divisor is 12.

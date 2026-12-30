@@ -83,6 +83,7 @@ public partial class Town {
  }
 
  void LateUpdate(){
+  player.Style(panel==92?preview:s.jacket);
   if(room!=null){RoomScene();return;}
   city.Show(s);sun.intensity=s.Inside?1.1f:Mathf.Lerp(.28f,1.15f,Mathf.Clamp01(Mathf.Sin((s.Hour-6)*Mathf.PI/15f)));sun.transform.rotation=Quaternion.Euler(Mathf.Clamp(70-Mathf.Abs(s.Hour-13)*7,10,70),48+s.day%7*4,0);
   sun.shadowStrength=Talking?.28f:s.Inside?.36f:.72f;
@@ -132,5 +133,6 @@ public partial class Town {
   eye.orthographicSize=zoom*ratio;
   eye.transform.rotation=Quaternion.Euler(dialog?8:42,dialog?0:s.Inside?-18:13,0);
   eye.transform.position=focus-eye.transform.forward*(dialog?2.91f:23);
+  if(panel==92)ShowStyle(ratio);
  }
 }

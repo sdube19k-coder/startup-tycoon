@@ -10,7 +10,7 @@ public partial class RunState {
  public int ShopHour=>rules.shopEnd+level*30;
  public bool OpenNow=>sim.minute>=rules.shopStart&&sim.minute<ShopHour;
  public int NextOrder=>day*1440+rules.shopStart+served*47;
- public int OutputPenalty=>(sim.energy<25?1:0)+(sim.hunger>70?1:0)+(sim.stress>80?1:0);
+ public int OutputPenalty=>Fatigue+(sim.energy<25?1:0)+(sim.hunger>70?1:0)+(sim.stress>80?1:0);
  public void Advance(int minutes,bool away=false){
   if(minutes<=0)return;
   while(minutes>0){
@@ -73,21 +73,21 @@ public partial class RunState {
    if(!e.present)e.absences++;e.owed=e.present?e.wage:0;e.leave=false;e.output=0;
   }
   ExpireDeals();NetworkClose();CloseMarket();
+  CloudNight();ReviewBills();
+  if(invested>0&&day>=matures){int gain=invested*m.depositRate/100;redemption=invested+gain;Post(0,"Deposit maturity",redemption,goods:-invested,earn:gain);returns+=gain;invested=matures=0;}
+  if(debt>0&&day>=due&&late<3){if(late==0)missedLoans++;late++;debt+=5;m.interest+=5;Post(0,"Overdue interest",0,owed:5,cost:5);}
+  RecoverOvernight();Administration();
   if(day%30==0){
    for(int u=1;u<sim.funds.Length;u++){
     RetailTax(u);
-    int dep=Math.Min(m.plant[u],Math.Max(1,m.plant[u]/12));
+    int dep=Math.Min(m.plant[u],Math.Max(1,m.plant[u]/Math.Max(1,rules.depreciationMonths)));
     if(dep>0)Post(u,"Depreciation",0,plant:-dep,cost:dep);
     var a=Summary(30,u);int tax=Math.Max(0,a[0]-a[1])*rules.taxPct/100;
-    if(tax>0){Post(u,"Profit tax",-tax,cost:tax);m.tax+=tax;}
+    if(tax>0){Assess(u,0,tax,0);Post(u,"Profit tax",-tax,cost:tax);m.tax+=tax;}
    }
   }
-  CloudNight();ReviewBills();Administration();
-  if(invested>0&&day>=matures){int gain=invested*m.depositRate/100;redemption=invested+gain;Post(0,"Deposit maturity",redemption,goods:-invested,earn:gain);returns+=gain;invested=matures=0;}
-  if(debt>0&&day>=due&&late<3){late++;debt+=5;m.interest+=5;Post(0,"Overdue interest",0,owed:5,cost:5);}
   int personal=HomeCost;Post(0,"Food and housing",-personal,cost:personal);
-  m.health=Math.Clamp(m.health+(m.hunger>85?-3:1),1,100);m.stress=Math.Max(0,m.stress-18-(furnished?8:0));m.energy=Math.Min(100,52+m.health/2+fitness/3+(furnished?10:0));m.hunger=12;
-  RecordDemand();Competition();LogDay();closing=cash;day++;
+  SaveMonthly();RecordDemand();Competition();LogDay();closing=cash;day++;
   if(day>7&&!week){week=true;won=Effort>=10&&VentureProfit>=40;}
   if(week&&!won&&Effort>=10&&VentureProfit>=40)recovered=true;
   m.minute=rules.dayStart;Deliver();Economy(true);ReachCustomers();

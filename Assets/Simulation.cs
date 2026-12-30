@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 [Serializable] public class Rules {
+ public int depreciationMonths=12;
  public int bondDays=30,bondCoupon=5,shareSwing=7,salesRate=5,permitDays=90,permitFee=12;
  public int allowance=500,personalTax=5,propertyTax=3;
  public int dayStart=420,dayEnd=1320,shopStart=540,shopEnd=1200,offlineHours=8,realMinutesPerHour=60;
@@ -126,7 +127,7 @@ public partial class RunState{
   for(int i=0;i<sim.funds.Length;i++)if(sim.funds[i]+sim.book[i]+sim.plant[i]+sim.ar[i]!=sim.owed[i]+sim.equity[i]||sim.book[i]<0||sim.ar[i]<0)return false;
   int value=0;int[] q=new int[5];foreach(var b in sim.lots){value+=b.count*b.price;if(b.arrival==0)q[b.sku]+=b.count;}
   for(int i=0;i<5;i++)if(reserve[i]<0||rack[i]<0||q[i]!=reserve[i]+rack[i])return false;
-  return value==sim.book[1]&&CargoBalanced()&&Sum(basis)==sim.book[3]&&sim.book[0]==invested+sim.marketFund+bondFace+shareBasis;
+  return value==sim.book[1]&&CargoBalanced()&&Sum(basis)==sim.book[3]&&savings>=0&&sim.book[0]==savings+invested+sim.marketFund+bondFace+shareBasis;
  }
  void Economy(bool advance){
   var m=sim;

@@ -19,7 +19,7 @@ public partial class RunState {
     line-=n;Post(1,"Line payment",-n,owed:-n);paidLine++;missedLine=0;dueLine=line>0?day+7:0;return "Paid $"+n;
    case 2:
     if(levy<=0||cash<levy)return "No payable taxes or insufficient cash";
-    Post(0,"Tax payment",-levy,owed:-levy);sim.tax+=levy;levy=0;lastFiled=day;filingDue=0;return "Filed and paid";
+    Post(0,"Tax payment",-levy,owed:-levy);MarkFiled();sim.tax+=levy;levy=0;lastFiled=day;filingDue=0;return "Filed and paid";
    case 3:
     if(protection>=day||cash>=0||NetWorth>=0&&missedLine<2&&late<3)return "Only available when insolvent or in default";
     defaults++;protection=day+13;due=debt>0?day+14:0;dueLine=line>0?day+14:0;late=missedLine=0;
@@ -33,10 +33,10 @@ public partial class RunState {
    int personal=Summary(30,0)[0],tax=Math.Max(0,personal-rules.allowance)*rules.personalTax/100+(apartment?rules.propertyTax:0);
    if(tax>0){
     if(levy==0)filingDue=day+7;
-    levy+=tax;Post(0,"Personal tax",0,owed:tax,cost:tax);sim.alert="Tax filing due day "+filingDue;
+    Assess(0,0,tax-(apartment?rules.propertyTax:0),apartment?rules.propertyTax:0);levy+=tax;Post(0,"Personal tax",0,owed:tax,cost:tax);sim.alert="Tax filing due day "+filingDue;
    }
   }
-  if(levy>0&&day>=filingDue){int penalty=Math.Max(1,levy/20);levy+=penalty;filingDue=day+7;delinquent++;Post(0,"Late filing",0,owed:penalty,cost:penalty);}
+  if(levy>0&&day>=filingDue){int penalty=Math.Max(1,levy/20);var f=filings.Find(x=>x.unit==0&&x.Remaining>0);if(f!=null)f.penalty+=penalty;levy+=penalty;filingDue=day+7;delinquent++;Post(0,"Late filing",0,owed:penalty,cost:penalty);}
   if(line>0&&day>=dueLine){
    int fee=Math.Max(1,line*sim.rate/100);Post(1,"Line interest",-fee,cost:fee);
    if(cash>=Math.Min(25,line)){

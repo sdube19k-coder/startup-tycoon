@@ -46,3 +46,7 @@ The current register has 119 verified rows, 724 partial and 14 blocked. Of the f
 ## Offline and store operations
 
 See the [live status list](README.md#master-prompt-status) for the current counts. [Operating tests](Reports/OperationsQA.md) cover time, industries, saves and rivals.
+
+## Finance and personal life
+
+360 verified, 483 partial and 14 blocked register entries. See [finance and life evidence](Reports/FinanceLifeQA.md) for coverage limits.

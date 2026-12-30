@@ -42,3 +42,7 @@ Weighted potential sales exclude unpaid invoices. Lifetime receipts include the 
 ## Offline and store operations
 
 Each stay retains the quoted price until next-day collection. Rival stock purchases reduce the available wholesale quantity. Offline cash movement includes transfers and settlement.
+
+## Finance and personal life
+
+Personal loan interest rounds up to whole dollars on configured principal. Advance receipts and refunds are operating cash movements. A savings transfer changes asset composition without changing net worth.

@@ -122,6 +122,7 @@ public partial class Town:MonoBehaviour {
   GUI.matrix=Matrix4x4.TRS(Offset,Quaternion.identity,Vector3.one*Scale);
   GUI.BeginGroup(new Rect(0,0,720,1280));
   if(room!=null){RoomHUD();GUI.EndGroup();return;}
+  if(panel==92){FittingRoom();GUI.EndGroup();return;}
   if(s.Home){HomeScreen();GUI.EndGroup();return;}
   if(!Talking)Labels();
   if(!Talking){
@@ -190,7 +191,7 @@ public partial class Town:MonoBehaviour {
    }else if(panel==5){
     Row(-1,810,50,"Lease","Rent / day","Utilities / day");Row(0,862,52,"$200","$4",Money(2+s.level+(s.mode==2?4:0)));
    }else if(panel==7){
-    Row(-1,810,50,"Loan","Due","Pay back");Row(0,862,52,"$100","Day "+(s.debt>0?s.due:s.day+7),Money(s.debt>0?s.debt:100+s.sim.rate));
+    Row(-1,810,50,"Loan","Due","Pay back");Row(0,862,52,Money(RunState.rules.loan),"Day "+(s.debt>0?s.due:s.day+7),Money(s.debt>0?s.debt:RunState.rules.loan+s.LoanInterest));
     Box(68,641,584,67,"0C1E3B");Txt("Late fee $5 per day, capped at $15",72,641,576,67,23);
    }else if(panel==6&&!s.route){
     Row(-1,810,50,"First step","Location","Lease");Row(0,862,52,"Rent stall","Panditji","$200");choice="Find Panditji";action=15;
@@ -299,6 +300,14 @@ public partial class Town:MonoBehaviour {
   s.lastUtc=635400000000000000L;s.Offline(s.lastUtc+System.TimeSpan.FromHours(8).Ticks);
   Visit(87);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Away");
   Visit(89);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Rivals");
+  s=new RunState{cash=4000,seed=811};s.Init();s.Apply(5);s.Apply(11);s.Personal(2);s.BankAction(0);s.BankAction(2);s.BankAction(4,1);
+  for(int i=0;i<5;i++)s.tags[i]=7;
+  for(int j=0;j<30;j++){if(s.stock<5)s.Apply(6);s.Rest();}
+  s.BankAction(4,1);s.BankAction(3);
+  foreach(int screen in new[]{90,91}){Visit(screen);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Operations"+screen);}
+  account=1;period=2;Visit(94);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Performance");
+  s.HousingAction(1);Visit(93);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("RestPlan");
+  preview=1;turn=-24;Visit(92);yield return new WaitForSeconds(.45f);yield return new WaitForEndOfFrame();Capture("Wardrobe");
   Debug.Log("Owned shop test passed");
   s=original;Snap();Application.Quit();
  }

@@ -33,7 +33,9 @@ public partial class Town {
    if(Button(s.apartment?"Apartment owned":"Buy apartment   $450",471,false))Managed(s.Personal(2));
    if(Button(s.furnished?"Furnished":"Furnish home   $90",581,false))Managed(s.Personal(3));
    if(Button(s.vehicle?"Sell van   $70":"Buy delivery van   $140",691,false))Managed(s.Personal(s.vehicle?5:4));
-   Txt(info==""?"A van costs $2 daily and reduces freight. An apartment saves $2 daily. Furniture improves sleep.":info,56,827,607,166,24,"FFDC61");
+   if(Tap("Wardrobe",55,800,296)){preview=s.jacket;turn=-20;Visit(92);}
+   if(Tap("Sleep & rent",365,800,296))Visit(93);
+   Txt(info==""?"A van costs $2 daily. Furniture improves sleep.":info,56,901,607,145,24,"FFDC61");
   }
   if(Button("Back",1060,false))Visit(panel==63?62:panel==62?24:50);
  }

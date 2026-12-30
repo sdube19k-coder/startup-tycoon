@@ -35,3 +35,7 @@ Open CRM work includes retention testing, industry-specific opportunities and mo
 ## Offline and store operations
 
 Next checks include industry-specific animations, multi-employee shifts, legacy booking migration and hardware performance. See [operations QA](Reports/OperationsQA.md).
+
+## Finance and personal life
+
+Additional checks are needed for historical tax records, income tax across different corporate structures and phone interactions. See [current register](REQUIREMENTS_TRACEABILITY.md).

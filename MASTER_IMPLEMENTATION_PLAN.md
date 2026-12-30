@@ -48,3 +48,7 @@ Extend opportunity generation beyond the three core sectors. Validate retention 
 ## Offline and store operations
 
 Keep the README in sync with the register using Tools/Update-Readme.ps1. Visual review and physical device verification remain open.
+
+## Finance and personal life
+
+Finance and personal life now have dedicated checks. Full device acceptance, broader clothing customization and visual approval remain open.

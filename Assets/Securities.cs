@@ -41,7 +41,7 @@ public partial class RunState{
    if(e.unit==u&&e.earn>0&&e.memo.StartsWith("Sale ",StringComparison.Ordinal))receipts+=e.earn;
   }
   int rate=Math.Clamp(rules.salesRate,0,40),due=receipts*rate/(100+rate);
-  if(due>0){Post(u,"Retail sales tax",-due,cost:due);sim.tax+=due;salesTaxPaid+=due;}
+  if(due>0){Assess(u,due,0,0);Post(u,"Retail sales tax",-due,cost:due);sim.tax+=due;salesTaxPaid+=due;}
  }
  public string Renew(int index){
   var o=outlets[index];

@@ -10,7 +10,7 @@ Shader "Town/Sun" {
  #pragma fragment frag
  #include "UnityCG.cginc"
 #include "AutoLight.cginc"
- float _CloseUp;float _Vowel;
+ float4 _JacketTint; float _CloseUp;float _Vowel;
  sampler2D _MainTex;
  float3 _Hero;float _Inside;
  struct data { float4 pos:SV_POSITION; float4 c:COLOR; float2 uv:TEXCOORD0; float3 n:TEXCOORD1;float3 world:TEXCOORD2; SHADOW_COORDS(3) float2 lip:TEXCOORD4; };
@@ -44,7 +44,12 @@ Shader "Town/Sun" {
    shade*=.63+.37*smoothstep(0,.72,min(4.14-pos.x,4.94-pos.y));
   }
  }
- float3 color=lerp(i.c.rgb,tex*lerp(float3(1,1,1),i.c.rgb,step(.999,i.c.a)),i.c.a)*shade;
+  float3 fabric=lerp(i.c.rgb,tex*lerp(float3(1,1,1),i.c.rgb,step(.999,i.c.a)),i.c.a);
+ if(_JacketTint.a>0){
+  float red=smoothstep(.13,.39,fabric.r-max(fabric.g,fabric.b)*1.48);
+  fabric=lerp(fabric,_JacketTint.rgb*fabric.r+float3(.08,.08,.08)*fabric.b,red);
+ }
+ float3 color=fabric*shade;
  if(i.uv.x>=2.9 && i.uv.x<4.1){
   float theta=6.2831853*i.uv.x;
   float3 halfDir=normalize(view+l);
@@ -100,6 +105,18 @@ Shader "Town/Sun" {
  }
  color*=.936+.064*saturate(i.world.y*2.4);
 
+ if(i.world.x < -44 && i.world.x > -52){
+  float2 rel=float2(i.world.x+48,i.world.z);
+  if(i.world.z>1.2){
+   float2 st=float2(rel.x,i.world.y-1.22);
+   color*=.58+.72*exp(-dot(st,st)*.98);
+   color+=float3(.053,.086,.115)*exp(-dot(st,st)*1.9);
+  }
+  if(i.world.y<.006 && i.world.z<1.15){
+   float2 footprint=rel*float2(2.5,4.3);
+   color*=1-.7*exp(-dot(footprint,footprint)*1.5);
+  }
+ }
  return float4(color,1);}
  ENDCG
  }

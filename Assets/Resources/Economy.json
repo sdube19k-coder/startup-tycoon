@@ -1,5 +1,5 @@
 {
-  "bondDays": 30, "bondCoupon": 5, "shareSwing": 7, "salesRate": 5,
+  "depreciationMonths": 12, "bondDays": 30, "bondCoupon": 5, "shareSwing": 7, "salesRate": 5,
   "permitDays": 90, "permitFee": 12,
   "allowance": 500, "personalTax": 5, "propertyTax": 3, "dayStart": 420,
   "dayEnd": 1320,
@@ -21,4 +21,3 @@
     180
   ]
 }
-

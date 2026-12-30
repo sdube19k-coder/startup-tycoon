@@ -36,7 +36,7 @@ public partial class RunState {
  public string Goal=>week?(won?"Week won • grow the shop":recovered?"Recovered • grow the shop":"Recover • 10 points and $40 profit"):"Week 1   /   10 points and $40 business profit";
  public int staffAtClose;
  public void Init(){
-  PrepareBookings();SetupClients();SetupPurchasing();
+  filings??=new();PrepareBookings();SetupClients();SetupPurchasing();
   if(demandHistory==null||demandHistory.Length!=35){demandHistory=new int[35];demandDays=0;}
   foreach(var site in outlets)if(site.permitUntil==0)site.permitUntil=day+rules.permitDays-1;
   foreach(var site in outlets)if(site.wage>0&&site.tenure==0&&site.morale==0){site.morale=80;site.stamina=100;site.outputAtDawn=site.output;}
@@ -147,9 +147,9 @@ public partial class RunState {
   int priceUp=80*(level+1);
   if(a==8&&leased&&level<3&&cash>=priceUp){level++;Post(1,"Display bays",-priceUp,plant:priceUp);Advance(60);return "Display upgraded";}
   if(a==9){
-   if(debt>0){if(cash<debt)return "Need $"+debt;Post(0,"Loan repaid",-debt,owed:-debt);debt=due=late=sim.principal=sim.interest=0;sim.skill[2]++;return "Loan closed";}
-   if(Credit<20||protection>=day)return "Low credit • work to recover";
-   sim.principal=rules.loan;sim.interest=sim.rate;debt=sim.principal+sim.interest;due=day+7;
+   if(debt>0){if(cash<debt)return "Need $"+debt;if(late==0)completedLoans++;Post(0,"Loan repaid",-debt,owed:-debt);debt=due=late=sim.principal=sim.interest=0;sim.skill[2]++;return "Loan closed";}
+   if(!CanBorrow)return "Low credit • work to recover";
+   sim.principal=rules.loan;sim.interest=LoanInterest;debt=sim.principal+sim.interest;due=day+7;
    Post(0,"Credit draw",sim.principal,owed:debt,cost:sim.interest);return "Loan approved";
   }
   if(a==10&&leased){if(sim.minute>=ShopHour||Forecast==0)return "Closed today • rest at home";phase=5;x=360;y=905;return "Arrange your display";}

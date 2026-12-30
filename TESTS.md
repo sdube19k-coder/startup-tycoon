@@ -66,3 +66,7 @@ ClientChecks, StudioChecks and RestartChecks cover client records and recovery. 
 ## Offline and store operations
 
 AwayChecks, HospitalityChecks and RivalChecks run with SimulationTests. See [verification limits](Reports/OperationsQA.md).
+
+## Finance and personal life
+
+BankChecks, ProgressionChecks and LifeChecks run as part of SimulationTests. See [test fixtures](Reports/FinanceLifeQA.md).

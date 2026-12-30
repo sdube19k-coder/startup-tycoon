@@ -29,3 +29,7 @@ Pre-existing saves lack historical contract detail and may lack complaint origin
 ## Offline and store operations
 
 Older aggregate bookings lack original guest identifiers. The away report skips active jobs. Home-market rivals use simplified staffing. Phone and visual review remain open.
+
+## Finance and personal life
+
+The wardrobe offers jacket colors on the current model. It does not replace the character mesh. Break-even uses posted costs of goods and a fixed-cost assumption. The tax history starts with new assessments.

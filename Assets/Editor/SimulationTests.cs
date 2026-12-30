@@ -17,6 +17,9 @@ public static class SimulationTests {
  }
  public static void Run(){
   RunState.LoadRules();
+  ProgressionChecks.Run();
+  LifeChecks.Run();
+  BankChecks.Run();
   RivalChecks.Run();
   AwayChecks.Run();
   HospitalityChecks.Run();

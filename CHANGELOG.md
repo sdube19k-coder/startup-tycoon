@@ -39,3 +39,7 @@ Added the sales pipeline, client profiles, contracts and referral outcomes. Corr
 ## Offline and store operations
 
 Added individual bookings, timed café tables, the offline report and a rival comparison. Fixed supplier stock conservation and save replacement retries on Windows.
+
+## Finance and personal life
+
+Added bank transfers, savings, tax history, a performance report, a 3D jacket preview and sleep scheduling. Fixed configured loan interest and the cash classification of client advances and refunds.

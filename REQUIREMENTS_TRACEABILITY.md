@@ -1,6 +1,6 @@
 # Requirement register
 
-The baseline column records the provisional audit at 72281f7. Use the current column for scope. Source names refer to Assets/*.cs unless a document is named. Tests refer to [the QA report](Reports/SimulationQA.md). [Expansion evidence](Reports/ExpansionQA.md) covers the newer tests. [Interior checks](Reports/InteriorsQA.md) cover station and venue changes. A related test on a partial row covers only the listed system. Treat any behavior outside its assertions as unverified. Missing rows identify the nearest extension point. See [acceptance checks](Reports/AcceptanceQA.md) for the workday, retail, studio and restart suites. [Market checks](Reports/MarketQA.md) cover shipments, shifts and campaigns. [CRM checks](Reports/ClientQA.md) cover profiles, sales estimates and balances. [Operations tests](Reports/OperationsQA.md) cover rivals, hospitality, offline periods and save recovery. No device results are inferred from builds.
+The baseline column records the provisional audit at 72281f7. Use the current column for scope. Source names refer to Assets/*.cs unless a document is named. Tests refer to [the QA report](Reports/SimulationQA.md). [Expansion evidence](Reports/ExpansionQA.md) covers the newer tests. [Interior checks](Reports/InteriorsQA.md) cover station and venue changes. A related test on a partial row covers only the listed system. Treat any behavior outside its assertions as unverified. Missing rows identify the nearest extension point. See [acceptance checks](Reports/AcceptanceQA.md) for the workday, retail, studio and restart suites. [Market checks](Reports/MarketQA.md) cover shipments, shifts and campaigns. [CRM checks](Reports/ClientQA.md) cover profiles, sales estimates and balances. [Operations tests](Reports/OperationsQA.md) cover rivals, hospitality, offline periods and save recovery. [Finance and life checks](Reports/FinanceLifeQA.md) document the latest test cases. No device results are inferred from builds.
 
 
 ## 1. Primary objective
@@ -459,28 +459,28 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 13.10 | Accounts payable | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.11 | Payroll reports | Missing | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.12 | Inventory valuation | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
-| 13.13 | Tax summaries | Missing | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
+| 13.13 | Tax summaries | Missing | Implemented and verified | Banking + Administration + ReportsPanel | BankChecks | Savings, loans, owner transfers and personal tax returns |
 | 13.14 | Business valuation reports | Missing | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.15 | Revenue must not be confused with profit. | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.16 | Purchasing inventory reduces cash but creates an inventory asset. The cost of goods sold is recognized when inventory is sold. | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.17 | Loan proceeds increase cash and liabilities, not revenue. | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
-| 13.18 | Loan principal repayments reduce cash and liabilities. Interest is an expense. | Partially implemented | Partially implemented | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Principal tested, separate interest check needed |
-| 13.19 | Owner investments and withdrawals must not be counted as business revenue or operating expenses. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.20 | Equipment purchases should create assets where appropriate, with configurable depreciation. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
+| 13.18 | Loan principal repayments reduce cash and liabilities. Interest is an expense. | Partially implemented | Implemented and verified | Banking + Administration + ReportsPanel | BankChecks | Savings, loans, owner transfers and personal tax returns |
+| 13.19 | Owner investments and withdrawals must not be counted as business revenue or operating expenses. | Partially implemented | Implemented and verified | Banking + Administration + ReportsPanel | BankChecks | Savings, loans, owner transfers and personal tax returns |
+| 13.20 | Equipment purchases should create assets where appropriate, with configurable depreciation. | Partially implemented | Implemented and verified | SimulationClock + ReportsPanel + Performance | ProgressionChecks | Declining balance, illustrative fixed-cost calculation and seeded margin checks |
 | 13.21 | Avoid double-counting expenses, income or offline earnings. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.22 | Ensure the accounting equation remains valid: | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.23 | **Assets = Liabilities + Equity** | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.24 | Provide daily, weekly, monthly and yearly reports. | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.25 | Show: | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.26 | Gross margin | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.27 | Operating margin | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
+| 13.26 | Gross margin | Partially implemented | Implemented and verified | SimulationClock + ReportsPanel + Performance | ProgressionChecks | Declining balance, illustrative fixed-cost calculation and seeded margin checks |
+| 13.27 | Operating margin | Partially implemented | Implemented and verified | SimulationClock + ReportsPanel + Performance | ProgressionChecks | Declining balance, illustrative fixed-cost calculation and seeded margin checks |
 | 13.28 | Net profit | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.29 | Cash runway | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.30 | Break-even point | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
+| 13.30 | Break-even point | Partially implemented | Implemented and verified | SimulationClock + ReportsPanel + Performance | ProgressionChecks | Declining balance, illustrative fixed-cost calculation and seeded margin checks |
 | 13.31 | Revenue growth | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.32 | Debt levels | Partially implemented | Implemented and verified | ReportsPanel + TradeCredit + Simulation | BusinessDay + StudioChecks | Journal and account reconciliation in whole dollars |
 | 13.33 | Return on investment | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
-| 13.34 | Customer acquisition cost | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
+| 13.34 | Customer acquisition cost | Partially implemented | Implemented and verified | Campaigns + CampaignUI | CampaignChecks | Original retail shop only |
 | 13.35 | Employee productivity | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 | 13.36 | Make reports understandable to casual players while preserving accurate underlying calculations. | Partially implemented | Partially implemented | Simulation + OperationsUI | I / Windows | Basic accrual model |
 
@@ -490,23 +490,23 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 |---|---|---|---|---|---|---|
 | 14.1 | Expand the banking system. | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
 | 14.2 | Include: | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.3 | Personal bank accounts | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.4 | Business bank accounts | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.5 | Savings | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.6 | Fixed deposits | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.7 | Business loans | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.8 | Personal loans | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.9 | Credit facilities | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.10 | Loan interest | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.11 | Repayment schedules | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.12 | Creditworthiness | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.13 | Collateral | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.14 | Late-payment consequences | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.15 | Debt restructuring | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.3 | Personal bank accounts | Partially implemented | Implemented and verified | Banking + Week + BankUI | BankChecks | Personal savings and funded account transfers, configured loan and late fees |
+| 14.4 | Business bank accounts | Partially implemented | Implemented and verified | Banking + Week + BankUI | BankChecks | Personal savings and funded account transfers, configured loan and late fees |
+| 14.5 | Savings | Partially implemented | Implemented and verified | Banking + Week + BankUI | BankChecks | Personal savings and funded account transfers, configured loan and late fees |
+| 14.6 | Fixed deposits | Partially implemented | Implemented and verified | CompanyBooks + Administration + Ventures | SimulationTests / BankChecks | Site borrowing, secured retail line and term deposit |
+| 14.7 | Business loans | Partially implemented | Implemented and verified | CompanyBooks + Administration + Ventures | SimulationTests / BankChecks | Site borrowing, secured retail line and term deposit |
+| 14.8 | Personal loans | Partially implemented | Implemented and verified | Banking + Week + BankUI | BankChecks | Personal savings and funded account transfers, configured loan and late fees |
+| 14.9 | Credit facilities | Partially implemented | Implemented and verified | CompanyBooks + Administration + Ventures | SimulationTests / BankChecks | Site borrowing, secured retail line and term deposit |
+| 14.10 | Loan interest | Partially implemented | Implemented and verified | Banking + Week + BankUI | BankChecks | Personal savings and funded account transfers, configured loan and late fees |
+| 14.11 | Repayment schedules | Partially implemented | Implemented and verified | Banking + Week + BankUI | BankChecks | Personal savings and funded account transfers, configured loan and late fees |
+| 14.12 | Creditworthiness | Partially implemented | Implemented and verified | Banking + Week + BankUI | BankChecks | Personal savings and funded account transfers, configured loan and late fees |
+| 14.13 | Collateral | Partially implemented | Implemented and verified | CompanyBooks + Administration + Ventures | SimulationTests / BankChecks | Site borrowing, secured retail line and term deposit |
+| 14.14 | Late-payment consequences | Partially implemented | Implemented and verified | Banking + Week + BankUI | BankChecks | Personal savings and funded account transfers, configured loan and late fees |
+| 14.15 | Debt restructuring | Partially implemented | Implemented and verified | Banking + Week + BankUI | BankChecks | Personal savings and funded account transfers, configured loan and late fees |
 | 14.16 | Loan eligibility should depend on income, existing debt, repayment history and business financial health. | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
 | 14.17 | Replace guaranteed unrealistic investment returns with a configurable financial market simulation. | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.18 | Support appropriate investment categories such as deposits, bonds, shares and funds. | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
-| 14.19 | Riskier investments may gain or lose value. Deposits and contractual instruments should follow their defined simulated terms. | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
+| 14.18 | Support appropriate investment categories such as deposits, bonds, shares and funds. | Partially implemented | Implemented and verified | Securities + Ventures | SimulationTests / BankChecks | Bond, share, deposit and fund fixtures |
+| 14.19 | Riskier investments may gain or lose value. Deposits and contractual instruments should follow their defined simulated terms. | Partially implemented | Implemented and verified | Securities + Ventures | SimulationTests / BankChecks | Bond, share, deposit and fund fixtures |
 | 14.20 | All financial mechanics use fictional in-game currency, not real-money financial services. | Partially implemented | Partially implemented | Securities + Administration + Ventures | Markets / Credit | One share issuer and one bond issue |
 
 ## 15. Taxation and business administration
@@ -516,13 +516,13 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 15.1 | Implement a fictional, configurable taxation system. | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
 | 15.2 | Include: | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
 | 15.3 | Business registration | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
-| 15.4 | Business licenses | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
-| 15.5 | Sales taxes where applicable | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.4 | Business licenses | Missing | Implemented and verified | Securities | SimulationTests | Industry permits and retail tax |
+| 15.5 | Sales taxes where applicable | Missing | Implemented and verified | Securities | SimulationTests | Industry permits and retail tax |
 | 15.6 | Corporate income tax | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
-| 15.7 | Personal income tax | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
-| 15.8 | Property taxes | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
-| 15.9 | Filing deadlines | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
-| 15.10 | Late-payment penalties | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
+| 15.7 | Personal income tax | Missing | Implemented and verified | Administration + Banking | BankChecks | Personal and property assessment, deadlines and penalties |
+| 15.8 | Property taxes | Missing | Implemented and verified | Administration + Banking | BankChecks | Personal and property assessment, deadlines and penalties |
+| 15.9 | Filing deadlines | Missing | Implemented and verified | Administration + Banking | BankChecks | Personal and property assessment, deadlines and penalties |
+| 15.10 | Late-payment penalties | Missing | Implemented and verified | Administration + Banking | BankChecks | Personal and property assessment, deadlines and penalties |
 | 15.11 | Tax calculations must use appropriate accounting data. | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
 | 15.12 | Avoid implementing an unnecessarily complicated real-world legal system. Preserve realism without making gameplay frustrating. | Missing | Partially implemented | Administration + Securities + SimulationClock | Credit / Markets | Retail sales tax and ten industry licenses, limited filing options |
 
@@ -532,19 +532,19 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 |---|---|---|---|---|---|---|
 | 16.1 | The player must be able to make bad decisions and experience meaningful consequences. | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
 | 16.2 | Implement: | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
-| 16.3 | Negative cash flow | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.3 | Negative cash flow | Partially implemented | Implemented and verified | Banking + Administration + Operations | BankChecks / SimulationTests F | Personal loan arrears and cash shortfall |
 | 16.4 | Excess inventory | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
-| 16.5 | Unpaid invoices | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
-| 16.6 | Employee resignation | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
-| 16.7 | Loan defaults | Missing | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.5 | Unpaid invoices | Partially implemented | Implemented and verified | TradeCredit + SimulationClock | BusinessDay / DeskChecks | Overdue vendor invoice and employee resignation |
+| 16.6 | Employee resignation | Partially implemented | Implemented and verified | TradeCredit + SimulationClock | BusinessDay / DeskChecks | Overdue vendor invoice and employee resignation |
+| 16.7 | Loan defaults | Missing | Implemented and verified | Banking + Administration + Operations | BankChecks / SimulationTests F | Personal loan arrears and cash shortfall |
 | 16.8 | Declining reputation | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
 | 16.9 | Loss of customers | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
-| 16.10 | Business closure | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
-| 16.11 | Bankruptcy | Missing | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
-| 16.12 | Debt restructuring | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
-| 16.13 | Asset liquidation | Missing | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
-| 16.14 | Recovery opportunities | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
-| 16.15 | Bankruptcy should not automatically end the entire game. | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
+| 16.10 | Business closure | Partially implemented | Implemented and verified | Receivership + Lifestyle | SimulationTests | Site liquidation and return to employment |
+| 16.11 | Bankruptcy | Missing | Implemented and verified | Receivership + Lifestyle | SimulationTests | Site liquidation and return to employment |
+| 16.12 | Debt restructuring | Partially implemented | Implemented and verified | Banking + Administration + Operations | BankChecks / SimulationTests F | Personal loan arrears and cash shortfall |
+| 16.13 | Asset liquidation | Missing | Implemented and verified | Receivership + Lifestyle | SimulationTests | Site liquidation and return to employment |
+| 16.14 | Recovery opportunities | Partially implemented | Implemented and verified | Receivership + Lifestyle | SimulationTests | Site liquidation and return to employment |
+| 16.15 | Bankruptcy should not automatically end the entire game. | Partially implemented | Implemented and verified | Receivership + Lifestyle | SimulationTests | Site liquidation and return to employment |
 | 16.16 | Allow players to recover through employment, freelancing, restructuring, selling assets or starting a smaller business. | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
 | 16.17 | Provide warnings before major financial problems become irreversible. | Partially implemented | Partially implemented | Receivership + Lifestyle | Bankruptcy / F | Site closure with owner guarantee, no debt discharge |
 
@@ -552,31 +552,31 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 17.1 | Allow players to own multiple businesses simultaneously. | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.1 | Allow players to own multiple businesses simultaneously. | Partially implemented | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
 | 17.2 | Every business must have independent: | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.3 | Financial accounts | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.3 | Financial accounts | Partially implemented | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
 | 17.4 | Employees | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.5 | Inventory or project resources | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.5 | Inventory or project resources | Partially implemented | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
 | 17.6 | Customers | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.7 | Operating expenses | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.7 | Operating expenses | Partially implemented | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
 | 17.8 | Management | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
 | 17.9 | Reputation | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
 | 17.10 | Location | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
 | 17.11 | Performance reports | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
 | 17.12 | Support progression through: | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.13 | Single shop | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.13 | Single shop | Partially implemented | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
 | 17.14 | Multiple branches | Partially implemented | Implemented and verified | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.15 | Independent companies | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.15 | Independent companies | Partially implemented | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
 | 17.16 | Regional expansion | Partially implemented | Implemented and verified | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.17 | Franchise operations | Missing | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.18 | Company acquisitions | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.19 | Subsidiaries | Missing | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.20 | Holding company | Missing | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.21 | Corporate headquarters | Missing | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.22 | Implement consolidated financial reporting without double-counting intercompany transfers. | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.23 | Allow businesses to trade with one another. | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.24 | For example, the player's software company may develop an inventory management system for the player's retail chain, while the trading company supplies inventory. | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
-| 17.25 | Internal transactions should use consistent accounting and must not create unlimited money. | Partially implemented | Partially implemented | Group + CompanyBooks + Network | Ownership / Branch | Limited to site accounts |
+| 17.17 | Franchise operations | Missing | Implemented and verified | Network + Operations | ProgressionChecks / SimulationTests | Franchise opening, internal POS and wholesale coffee transfer |
+| 17.18 | Company acquisitions | Partially implemented | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
+| 17.19 | Subsidiaries | Missing | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
+| 17.20 | Holding company | Missing | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
+| 17.21 | Corporate headquarters | Missing | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
+| 17.22 | Implement consolidated financial reporting without double-counting intercompany transfers. | Partially implemented | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
+| 17.23 | Allow businesses to trade with one another. | Partially implemented | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
+| 17.24 | For example, the player's software company may develop an inventory management system for the player's retail chain, while the trading company supplies inventory. | Partially implemented | Implemented and verified | Network + Operations | ProgressionChecks / SimulationTests | Franchise opening, internal POS and wholesale coffee transfer |
+| 17.25 | Internal transactions should use consistent accounting and must not create unlimited money. | Partially implemented | Implemented and verified | CompanyBooks + Group + Simulation | SimulationTests / BankChecks | 15-account year, acquisition, dated ownership, shared and isolated funding, transfer at cost |
 
 ## 18. Additional industries
 
@@ -605,23 +605,23 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 |---|---|---|---|---|---|---|
 | 19.1 | Preserve the existing employment activities and expand them into meaningful career paths. | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
 | 19.2 | Support: | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
-| 19.3 | Supermarket employment | Implemented and verified | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
-| 19.4 | Delivery and courier work | Implemented and verified | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
-| 19.5 | Café employment | Implemented and verified | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
-| 19.6 | Banking employment | Implemented and verified | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
-| 19.7 | Property agency work | Implemented and verified | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
-| 19.8 | Software development | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
-| 19.9 | Freelancing | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
-| 19.10 | Sales | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
-| 19.11 | Management | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.3 | Supermarket employment | Implemented and verified | Implemented and verified | Week + SimulationClock | SimulationTests / LifeChecks | First five jobs via gameplay API, three seeded task completions |
+| 19.4 | Delivery and courier work | Implemented and verified | Implemented and verified | Week + SimulationClock | SimulationTests / LifeChecks | First five jobs via gameplay API, three seeded task completions |
+| 19.5 | Café employment | Implemented and verified | Implemented and verified | Week + SimulationClock | SimulationTests / LifeChecks | First five jobs via gameplay API, three seeded task completions |
+| 19.6 | Banking employment | Implemented and verified | Implemented and verified | Week + SimulationClock | SimulationTests / LifeChecks | First five jobs via gameplay API, three seeded task completions |
+| 19.7 | Property agency work | Implemented and verified | Implemented and verified | Week + SimulationClock | SimulationTests / LifeChecks | First five jobs via gameplay API, three seeded task completions |
+| 19.8 | Software development | Partially implemented | Implemented and verified | Lifestyle + SimulationClock | ProgressionChecks | Four advanced careers with successful and failed assignments, first promotion |
+| 19.9 | Freelancing | Partially implemented | Implemented and verified | Lifestyle + SimulationClock | ProgressionChecks | Four advanced careers with successful and failed assignments, first promotion |
+| 19.10 | Sales | Partially implemented | Implemented and verified | Lifestyle + SimulationClock | ProgressionChecks | Four advanced careers with successful and failed assignments, first promotion |
+| 19.11 | Management | Partially implemented | Implemented and verified | Lifestyle + SimulationClock | ProgressionChecks | Four advanced careers with successful and failed assignments, first promotion |
 | 19.12 | Each job should have: | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
 | 19.13 | Skill requirements | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
 | 19.14 | Working hours | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
 | 19.15 | Salary | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
 | 19.16 | Tasks | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
-| 19.17 | Performance evaluation | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
-| 19.18 | Experience rewards | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
-| 19.19 | Promotion opportunities | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
+| 19.17 | Performance evaluation | Partially implemented | Implemented and verified | Lifestyle + SimulationClock | ProgressionChecks | Four advanced careers with successful and failed assignments, first promotion |
+| 19.18 | Experience rewards | Partially implemented | Implemented and verified | Lifestyle + SimulationClock | ProgressionChecks | Four advanced careers with successful and failed assignments, first promotion |
+| 19.19 | Promotion opportunities | Partially implemented | Implemented and verified | Lifestyle + SimulationClock | ProgressionChecks | Four advanced careers with successful and failed assignments, first promotion |
 | 19.20 | Players should acquire knowledge and experience that directly improve their future business operations. | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
 | 19.21 | A player who has worked in retail should have advantages in inventory and store management. A player with software experience should be better at project estimation and development. | Partially implemented | Partially implemented | Lifestyle + CareerUI | Career | Only first five payouts tested |
 
@@ -631,16 +631,16 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 |---|---|---|---|---|---|---|
 | 20.1 | Implement a skill-based progression system. | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
 | 20.2 | Skill categories: | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
-| 20.3 | Sales | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
-| 20.4 | Negotiation | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
-| 20.5 | Financial management | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
-| 20.6 | Marketing | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
-| 20.7 | Leadership | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
-| 20.8 | Software development | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
-| 20.9 | Operations | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
-| 20.10 | Investment knowledge | Implemented but unverified | Partially implemented | Operations | A | Partial skill effects |
-| 20.11 | Communication | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
-| 20.12 | Strategic planning | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
+| 20.3 | Sales | Partially implemented | Implemented and verified | Operations + OperationsUI | ProgressionChecks | Ten training actions with skill and cost assertions |
+| 20.4 | Negotiation | Partially implemented | Implemented and verified | Operations + OperationsUI | ProgressionChecks | Ten training actions with skill and cost assertions |
+| 20.5 | Financial management | Partially implemented | Implemented and verified | Operations + OperationsUI | ProgressionChecks | Ten training actions with skill and cost assertions |
+| 20.6 | Marketing | Partially implemented | Implemented and verified | Operations + OperationsUI | ProgressionChecks | Ten training actions with skill and cost assertions |
+| 20.7 | Leadership | Partially implemented | Implemented and verified | Operations + OperationsUI | ProgressionChecks | Ten training actions with skill and cost assertions |
+| 20.8 | Software development | Partially implemented | Implemented and verified | Operations + OperationsUI | ProgressionChecks | Ten training actions with skill and cost assertions |
+| 20.9 | Operations | Partially implemented | Implemented and verified | Operations + OperationsUI | ProgressionChecks | Ten training actions with skill and cost assertions |
+| 20.10 | Investment knowledge | Implemented but unverified | Implemented and verified | Operations + OperationsUI | ProgressionChecks | Ten training actions with skill and cost assertions |
+| 20.11 | Communication | Partially implemented | Implemented and verified | Operations + OperationsUI | ProgressionChecks | Ten training actions with skill and cost assertions |
+| 20.12 | Strategic planning | Partially implemented | Implemented and verified | Operations + OperationsUI | ProgressionChecks | Ten training actions with skill and cost assertions |
 | 20.13 | Skills should improve through employment, training, education and practical experience. | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
 | 20.14 | Progression should unlock new business opportunities based on a combination of: | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
 | 20.15 | Capital | Partially implemented | Partially implemented | Operations | A | Partial skill effects |
@@ -657,22 +657,22 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 |---|---|---|---|---|---|---|
 | 21.1 | The player must have a life outside business. | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
 | 21.2 | Implement: | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.3 | Hunger | Missing | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.4 | Energy | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.5 | Health | Missing | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.6 | Sleep | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.7 | Stress | Missing | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.8 | Fitness | Missing | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.3 | Hunger | Missing | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
+| 21.4 | Energy | Partially implemented | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
+| 21.5 | Health | Missing | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
+| 21.6 | Sleep | Partially implemented | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
+| 21.7 | Stress | Missing | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
+| 21.8 | Fitness | Missing | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
 | 21.9 | Personal relationships | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.10 | Personal expenses | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.11 | Clothing | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.12 | Housing | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.13 | Transportation | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.14 | Recreation | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.15 | Poor sleep and excessive work should reduce productivity. | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.10 | Personal expenses | Partially implemented | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
+| 21.11 | Clothing | Partially implemented | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
+| 21.12 | Housing | Partially implemented | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
+| 21.13 | Transportation | Partially implemented | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
+| 21.14 | Recreation | Partially implemented | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
+| 21.15 | Poor sleep and excessive work should reduce productivity. | Partially implemented | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
 | 21.16 | Good health, rest and training should improve performance. | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.17 | Allow players to rent or purchase apartments, furnish homes, purchase vehicles and improve their lifestyle. | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
-| 21.18 | Personal expenses must affect personal finances, not automatically become business expenses. | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
+| 21.17 | Allow players to rent or purchase apartments, furnish homes, purchase vehicles and improve their lifestyle. | Partially implemented | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
+| 21.18 | Personal expenses must affect personal finances, not automatically become business expenses. | Partially implemented | Implemented and verified | RestPlan + Lifestyle + Wardrobe + SimulationClock | LifeChecks / SimulationTests | Apartment, studio rental, van, workout, recreation and one night of freelance work. Clothing covers jacket colors |
 | 21.19 | Keep life simulation balanced so it supports entrepreneurship rather than becoming repetitive maintenance. | Partially implemented | Partially implemented | Lifestyle + SimulationClock | Career | No clothing purchase system |
 
 ## 22. NPC simulation and relationships

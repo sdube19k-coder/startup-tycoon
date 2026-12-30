@@ -55,3 +55,7 @@ ClientBook projects retail, software and wholesale opportunities from existing s
 ## Offline and store operations
 
 AwayReport uses the same clock and journal as active play. Outlet stores stay rates, guest identities, current contract customer and table release times.
+
+## Finance and personal life
+
+Banking stores personal reserves at book value and keeps itemized tax filings. RestPlan applies overnight recovery before assessment. Wardrobe uses per-renderer properties on the existing Unity player.

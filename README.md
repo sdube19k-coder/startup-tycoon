@@ -2,7 +2,25 @@
 
 Start with $100 in Market Quarter. Earn a wage at SuperMart, then decide how much cash to keep for stock, payroll and living costs. You can run a shop, take software projects and trade wholesale goods at the same time.
 
-**Development build** · [All master prompt requirements and statuses](#master-prompt-status) · [Build and run](#build-and-run) · [Screenshots](#following-a-sale)
+**Development build** · [All master prompt requirements and statuses](#master-prompt-status) · [Build and run](#build-and-run) · [Screenshots](#banking-performance-and-personal-life)
+
+## Banking, performance and personal life
+
+Open **Operations → Credit & tax → City Bank** to move money between checking, savings and companies. Set a monthly savings amount or inspect past tax filings. The bank skips automatic savings when available cash cannot cover the transfer, personal debt, tax and daily living costs.
+
+Open **Operations → Finance → Statements → Performance** to see operating profit, payroll, asset purchases and break-even sales. In the example below, a low-price strategy lost $197 before operating costs. The dash means no amount of additional sales at that margin can cover the costs.
+
+Open **Operations → Personal life** to preview a jacket on Sushil, rent a studio or plan a night of freelance work. The shorter sleep schedule trades next-day performance for cash.
+
+| City Bank | Tax history | Performance |
+|---|---|---|
+| ![Bank](docs/simulation/Operations90.png) | ![Tax](docs/simulation/Operations91.png) | ![Performance](docs/simulation/Performance.png) |
+
+| Wardrobe preview | Sleep and housing |
+|---|---|
+| ![Wardrobe](docs/simulation/Wardrobe.png) | ![Sleep](docs/simulation/RestPlan.png) |
+
+[Finance, careers and life verification](Reports/FinanceLifeQA.md) · [Full audit](#master-prompt-status)
 
 ## Running the city while away
 
@@ -251,8 +269,8 @@ This list includes every numbered audit entry, including headings, examples and 
 
 | Status | Rows | Meaning |
 |---|---:|---|
-| Verified | 270 | Passed the checks described in the register. |
-| Partial | 573 | Some work or verification remains. |
+| Verified | 360 | Passed the checks described in the register. |
+| Partial | 483 | Some work or verification remains. |
 | Blocked | 14 | Requires device access or character review. |
 
 [Evidence, source files and limitations for each row](REQUIREMENTS_TRACEABILITY.md) · [Build and run](#build-and-run)
@@ -736,7 +754,7 @@ Expand any section below. Run `pwsh -File Tools/Update-Readme.ps1` after editing
 </details>
 
 <details>
-<summary><strong>13. Accounting and financial management</strong> (14 of 36 verified)</summary>
+<summary><strong>13. Accounting and financial management</strong> (22 of 36 verified)</summary>
 
 | ID | Master prompt requirement | Status |
 |---|---|---|
@@ -752,136 +770,136 @@ Expand any section below. Run `pwsh -File Tools/Update-Readme.ps1` after editing
 | 13.10 | Accounts payable | Verified |
 | 13.11 | Payroll reports | Partial |
 | 13.12 | Inventory valuation | Verified |
-| 13.13 | Tax summaries | Partial |
+| 13.13 | Tax summaries | Verified |
 | 13.14 | Business valuation reports | Partial |
 | 13.15 | Revenue must not be confused with profit. | Verified |
 | 13.16 | Purchasing inventory reduces cash but creates an inventory asset. The cost of goods sold is recognized when inventory is sold. | Verified |
 | 13.17 | Loan proceeds increase cash and liabilities, not revenue. | Verified |
-| 13.18 | Loan principal repayments reduce cash and liabilities. Interest is an expense. | Partial |
-| 13.19 | Owner investments and withdrawals must not be counted as business revenue or operating expenses. | Partial |
-| 13.20 | Equipment purchases should create assets where appropriate, with configurable depreciation. | Partial |
+| 13.18 | Loan principal repayments reduce cash and liabilities. Interest is an expense. | Verified |
+| 13.19 | Owner investments and withdrawals must not be counted as business revenue or operating expenses. | Verified |
+| 13.20 | Equipment purchases should create assets where appropriate, with configurable depreciation. | Verified |
 | 13.21 | Avoid double-counting expenses, income or offline earnings. | Partial |
 | 13.22 | Ensure the accounting equation remains valid: | Verified |
 | 13.23 | **Assets = Liabilities + Equity** | Verified |
 | 13.24 | Provide daily, weekly, monthly and yearly reports. | Verified |
 | 13.25 | Show: | Partial |
-| 13.26 | Gross margin | Partial |
-| 13.27 | Operating margin | Partial |
+| 13.26 | Gross margin | Verified |
+| 13.27 | Operating margin | Verified |
 | 13.28 | Net profit | Verified |
 | 13.29 | Cash runway | Partial |
-| 13.30 | Break-even point | Partial |
+| 13.30 | Break-even point | Verified |
 | 13.31 | Revenue growth | Partial |
 | 13.32 | Debt levels | Verified |
 | 13.33 | Return on investment | Partial |
-| 13.34 | Customer acquisition cost | Partial |
+| 13.34 | Customer acquisition cost | Verified |
 | 13.35 | Employee productivity | Partial |
 | 13.36 | Make reports understandable to casual players while preserving accurate underlying calculations. | Partial |
 
 </details>
 
 <details>
-<summary><strong>14. Banking, financing and investments</strong> (0 of 20 verified)</summary>
+<summary><strong>14. Banking, financing and investments</strong> (15 of 20 verified)</summary>
 
 | ID | Master prompt requirement | Status |
 |---|---|---|
 | 14.1 | Expand the banking system. | Partial |
 | 14.2 | Include: | Partial |
-| 14.3 | Personal bank accounts | Partial |
-| 14.4 | Business bank accounts | Partial |
-| 14.5 | Savings | Partial |
-| 14.6 | Fixed deposits | Partial |
-| 14.7 | Business loans | Partial |
-| 14.8 | Personal loans | Partial |
-| 14.9 | Credit facilities | Partial |
-| 14.10 | Loan interest | Partial |
-| 14.11 | Repayment schedules | Partial |
-| 14.12 | Creditworthiness | Partial |
-| 14.13 | Collateral | Partial |
-| 14.14 | Late-payment consequences | Partial |
-| 14.15 | Debt restructuring | Partial |
+| 14.3 | Personal bank accounts | Verified |
+| 14.4 | Business bank accounts | Verified |
+| 14.5 | Savings | Verified |
+| 14.6 | Fixed deposits | Verified |
+| 14.7 | Business loans | Verified |
+| 14.8 | Personal loans | Verified |
+| 14.9 | Credit facilities | Verified |
+| 14.10 | Loan interest | Verified |
+| 14.11 | Repayment schedules | Verified |
+| 14.12 | Creditworthiness | Verified |
+| 14.13 | Collateral | Verified |
+| 14.14 | Late-payment consequences | Verified |
+| 14.15 | Debt restructuring | Verified |
 | 14.16 | Loan eligibility should depend on income, existing debt, repayment history and business financial health. | Partial |
 | 14.17 | Replace guaranteed unrealistic investment returns with a configurable financial market simulation. | Partial |
-| 14.18 | Support appropriate investment categories such as deposits, bonds, shares and funds. | Partial |
-| 14.19 | Riskier investments may gain or lose value. Deposits and contractual instruments should follow their defined simulated terms. | Partial |
+| 14.18 | Support appropriate investment categories such as deposits, bonds, shares and funds. | Verified |
+| 14.19 | Riskier investments may gain or lose value. Deposits and contractual instruments should follow their defined simulated terms. | Verified |
 | 14.20 | All financial mechanics use fictional in-game currency, not real-money financial services. | Partial |
 
 </details>
 
 <details>
-<summary><strong>15. Taxation and business administration</strong> (0 of 12 verified)</summary>
+<summary><strong>15. Taxation and business administration</strong> (6 of 12 verified)</summary>
 
 | ID | Master prompt requirement | Status |
 |---|---|---|
 | 15.1 | Implement a fictional, configurable taxation system. | Partial |
 | 15.2 | Include: | Partial |
 | 15.3 | Business registration | Partial |
-| 15.4 | Business licenses | Partial |
-| 15.5 | Sales taxes where applicable | Partial |
+| 15.4 | Business licenses | Verified |
+| 15.5 | Sales taxes where applicable | Verified |
 | 15.6 | Corporate income tax | Partial |
-| 15.7 | Personal income tax | Partial |
-| 15.8 | Property taxes | Partial |
-| 15.9 | Filing deadlines | Partial |
-| 15.10 | Late-payment penalties | Partial |
+| 15.7 | Personal income tax | Verified |
+| 15.8 | Property taxes | Verified |
+| 15.9 | Filing deadlines | Verified |
+| 15.10 | Late-payment penalties | Verified |
 | 15.11 | Tax calculations must use appropriate accounting data. | Partial |
 | 15.12 | Avoid implementing an unnecessarily complicated real-world legal system. Preserve realism without making gameplay frustrating. | Partial |
 
 </details>
 
 <details>
-<summary><strong>16. Business failure and recovery</strong> (0 of 17 verified)</summary>
+<summary><strong>16. Business failure and recovery</strong> (10 of 17 verified)</summary>
 
 | ID | Master prompt requirement | Status |
 |---|---|---|
 | 16.1 | The player must be able to make bad decisions and experience meaningful consequences. | Partial |
 | 16.2 | Implement: | Partial |
-| 16.3 | Negative cash flow | Partial |
+| 16.3 | Negative cash flow | Verified |
 | 16.4 | Excess inventory | Partial |
-| 16.5 | Unpaid invoices | Partial |
-| 16.6 | Employee resignation | Partial |
-| 16.7 | Loan defaults | Partial |
+| 16.5 | Unpaid invoices | Verified |
+| 16.6 | Employee resignation | Verified |
+| 16.7 | Loan defaults | Verified |
 | 16.8 | Declining reputation | Partial |
 | 16.9 | Loss of customers | Partial |
-| 16.10 | Business closure | Partial |
-| 16.11 | Bankruptcy | Partial |
-| 16.12 | Debt restructuring | Partial |
-| 16.13 | Asset liquidation | Partial |
-| 16.14 | Recovery opportunities | Partial |
-| 16.15 | Bankruptcy should not automatically end the entire game. | Partial |
+| 16.10 | Business closure | Verified |
+| 16.11 | Bankruptcy | Verified |
+| 16.12 | Debt restructuring | Verified |
+| 16.13 | Asset liquidation | Verified |
+| 16.14 | Recovery opportunities | Verified |
+| 16.15 | Bankruptcy should not automatically end the entire game. | Verified |
 | 16.16 | Allow players to recover through employment, freelancing, restructuring, selling assets or starting a smaller business. | Partial |
 | 16.17 | Provide warnings before major financial problems become irreversible. | Partial |
 
 </details>
 
 <details>
-<summary><strong>17. Business expansion and corporate ownership</strong> (2 of 25 verified)</summary>
+<summary><strong>17. Business expansion and corporate ownership</strong> (17 of 25 verified)</summary>
 
 | ID | Master prompt requirement | Status |
 |---|---|---|
-| 17.1 | Allow players to own multiple businesses simultaneously. | Partial |
+| 17.1 | Allow players to own multiple businesses simultaneously. | Verified |
 | 17.2 | Every business must have independent: | Partial |
-| 17.3 | Financial accounts | Partial |
+| 17.3 | Financial accounts | Verified |
 | 17.4 | Employees | Partial |
-| 17.5 | Inventory or project resources | Partial |
+| 17.5 | Inventory or project resources | Verified |
 | 17.6 | Customers | Partial |
-| 17.7 | Operating expenses | Partial |
+| 17.7 | Operating expenses | Verified |
 | 17.8 | Management | Partial |
 | 17.9 | Reputation | Partial |
 | 17.10 | Location | Partial |
 | 17.11 | Performance reports | Partial |
 | 17.12 | Support progression through: | Partial |
-| 17.13 | Single shop | Partial |
+| 17.13 | Single shop | Verified |
 | 17.14 | Multiple branches | Verified |
-| 17.15 | Independent companies | Partial |
+| 17.15 | Independent companies | Verified |
 | 17.16 | Regional expansion | Verified |
-| 17.17 | Franchise operations | Partial |
-| 17.18 | Company acquisitions | Partial |
-| 17.19 | Subsidiaries | Partial |
-| 17.20 | Holding company | Partial |
-| 17.21 | Corporate headquarters | Partial |
-| 17.22 | Implement consolidated financial reporting without double-counting intercompany transfers. | Partial |
-| 17.23 | Allow businesses to trade with one another. | Partial |
-| 17.24 | For example, the player's software company may develop an inventory management system for the player's retail chain, while the trading company supplies inventory. | Partial |
-| 17.25 | Internal transactions should use consistent accounting and must not create unlimited money. | Partial |
+| 17.17 | Franchise operations | Verified |
+| 17.18 | Company acquisitions | Verified |
+| 17.19 | Subsidiaries | Verified |
+| 17.20 | Holding company | Verified |
+| 17.21 | Corporate headquarters | Verified |
+| 17.22 | Implement consolidated financial reporting without double-counting intercompany transfers. | Verified |
+| 17.23 | Allow businesses to trade with one another. | Verified |
+| 17.24 | For example, the player's software company may develop an inventory management system for the player's retail chain, while the trading company supplies inventory. | Verified |
+| 17.25 | Internal transactions should use consistent accounting and must not create unlimited money. | Verified |
 
 </details>
 
@@ -910,51 +928,51 @@ Expand any section below. Run `pwsh -File Tools/Update-Readme.ps1` after editing
 </details>
 
 <details>
-<summary><strong>19. Employment and career progression</strong> (0 of 21 verified)</summary>
+<summary><strong>19. Employment and career progression</strong> (12 of 21 verified)</summary>
 
 | ID | Master prompt requirement | Status |
 |---|---|---|
 | 19.1 | Preserve the existing employment activities and expand them into meaningful career paths. | Partial |
 | 19.2 | Support: | Partial |
-| 19.3 | Supermarket employment | Partial |
-| 19.4 | Delivery and courier work | Partial |
-| 19.5 | Café employment | Partial |
-| 19.6 | Banking employment | Partial |
-| 19.7 | Property agency work | Partial |
-| 19.8 | Software development | Partial |
-| 19.9 | Freelancing | Partial |
-| 19.10 | Sales | Partial |
-| 19.11 | Management | Partial |
+| 19.3 | Supermarket employment | Verified |
+| 19.4 | Delivery and courier work | Verified |
+| 19.5 | Café employment | Verified |
+| 19.6 | Banking employment | Verified |
+| 19.7 | Property agency work | Verified |
+| 19.8 | Software development | Verified |
+| 19.9 | Freelancing | Verified |
+| 19.10 | Sales | Verified |
+| 19.11 | Management | Verified |
 | 19.12 | Each job should have: | Partial |
 | 19.13 | Skill requirements | Partial |
 | 19.14 | Working hours | Partial |
 | 19.15 | Salary | Partial |
 | 19.16 | Tasks | Partial |
-| 19.17 | Performance evaluation | Partial |
-| 19.18 | Experience rewards | Partial |
-| 19.19 | Promotion opportunities | Partial |
+| 19.17 | Performance evaluation | Verified |
+| 19.18 | Experience rewards | Verified |
+| 19.19 | Promotion opportunities | Verified |
 | 19.20 | Players should acquire knowledge and experience that directly improve their future business operations. | Partial |
 | 19.21 | A player who has worked in retail should have advantages in inventory and store management. A player with software experience should be better at project estimation and development. | Partial |
 
 </details>
 
 <details>
-<summary><strong>20. Player skills and progression</strong> (0 of 21 verified)</summary>
+<summary><strong>20. Player skills and progression</strong> (10 of 21 verified)</summary>
 
 | ID | Master prompt requirement | Status |
 |---|---|---|
 | 20.1 | Implement a skill-based progression system. | Partial |
 | 20.2 | Skill categories: | Partial |
-| 20.3 | Sales | Partial |
-| 20.4 | Negotiation | Partial |
-| 20.5 | Financial management | Partial |
-| 20.6 | Marketing | Partial |
-| 20.7 | Leadership | Partial |
-| 20.8 | Software development | Partial |
-| 20.9 | Operations | Partial |
-| 20.10 | Investment knowledge | Partial |
-| 20.11 | Communication | Partial |
-| 20.12 | Strategic planning | Partial |
+| 20.3 | Sales | Verified |
+| 20.4 | Negotiation | Verified |
+| 20.5 | Financial management | Verified |
+| 20.6 | Marketing | Verified |
+| 20.7 | Leadership | Verified |
+| 20.8 | Software development | Verified |
+| 20.9 | Operations | Verified |
+| 20.10 | Investment knowledge | Verified |
+| 20.11 | Communication | Verified |
+| 20.12 | Strategic planning | Verified |
 | 20.13 | Skills should improve through employment, training, education and practical experience. | Partial |
 | 20.14 | Progression should unlock new business opportunities based on a combination of: | Partial |
 | 20.15 | Capital | Partial |
@@ -968,28 +986,28 @@ Expand any section below. Run `pwsh -File Tools/Update-Readme.ps1` after editing
 </details>
 
 <details>
-<summary><strong>21. Life simulation</strong> (0 of 19 verified)</summary>
+<summary><strong>21. Life simulation</strong> (14 of 19 verified)</summary>
 
 | ID | Master prompt requirement | Status |
 |---|---|---|
 | 21.1 | The player must have a life outside business. | Partial |
 | 21.2 | Implement: | Partial |
-| 21.3 | Hunger | Partial |
-| 21.4 | Energy | Partial |
-| 21.5 | Health | Partial |
-| 21.6 | Sleep | Partial |
-| 21.7 | Stress | Partial |
-| 21.8 | Fitness | Partial |
+| 21.3 | Hunger | Verified |
+| 21.4 | Energy | Verified |
+| 21.5 | Health | Verified |
+| 21.6 | Sleep | Verified |
+| 21.7 | Stress | Verified |
+| 21.8 | Fitness | Verified |
 | 21.9 | Personal relationships | Partial |
-| 21.10 | Personal expenses | Partial |
-| 21.11 | Clothing | Partial |
-| 21.12 | Housing | Partial |
-| 21.13 | Transportation | Partial |
-| 21.14 | Recreation | Partial |
-| 21.15 | Poor sleep and excessive work should reduce productivity. | Partial |
+| 21.10 | Personal expenses | Verified |
+| 21.11 | Clothing | Verified |
+| 21.12 | Housing | Verified |
+| 21.13 | Transportation | Verified |
+| 21.14 | Recreation | Verified |
+| 21.15 | Poor sleep and excessive work should reduce productivity. | Verified |
 | 21.16 | Good health, rest and training should improve performance. | Partial |
-| 21.17 | Allow players to rent or purchase apartments, furnish homes, purchase vehicles and improve their lifestyle. | Partial |
-| 21.18 | Personal expenses must affect personal finances, not automatically become business expenses. | Partial |
+| 21.17 | Allow players to rent or purchase apartments, furnish homes, purchase vehicles and improve their lifestyle. | Verified |
+| 21.18 | Personal expenses must affect personal finances, not automatically become business expenses. | Verified |
 | 21.19 | Keep life simulation balanced so it supports entrepreneurship rather than becoming repetitive maintenance. | Partial |
 
 </details>

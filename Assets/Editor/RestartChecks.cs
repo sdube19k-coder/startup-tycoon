@@ -37,6 +37,7 @@ public static class RestartChecks{
   a.Schedule(4,10);a.Contact(2,0,1,"Check stock");a.CheckIn(1);
   a.OpenCase(2,a.outlets[0].id,"Queue timeout");a.CRM(3,0);
   Require(a.agreements.Count>0&&a.cases.Count>0,"CRM fixture");
+  a.Wear(2);a.HousingAction(1);a.BankAction(0);a.BankAction(2);Require(a.savings==25&&a.monthlySavings==25,"savings fixture");
   a.lastUtc=Epoch;a.Save();
   Require(a.Payable>0&&a.outlets.Count==12&&a.sim.team.Count==1&&a.sim.buildStage!=0&&a.bondFace>0&&a.sim.lots.Exists(l=>l.arrival>0),"fixture contents");
   File.WriteAllText(Path.Combine(dir,"before.json"),JsonUtility.ToJson(a));
