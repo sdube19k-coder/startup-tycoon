@@ -34,3 +34,7 @@ The three-store market and recovery tests are documented in [Market QA](Reports/
 ## Retail and studio update
 
 The current register has 119 verified rows, 724 partial and 14 blocked. Of the former 808 partial rows, 84 now have passing evidence. See [acceptance results](Reports/AcceptanceQA.md).
+
+## Shipments, reviews and marketing
+
+72 more rows passed scoped checks, including six deliverables. Totals are 191 verified, 652 partial and 14 blocked. See [market QA](Reports/MarketQA.md).

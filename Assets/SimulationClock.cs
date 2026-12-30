@@ -62,9 +62,9 @@ public partial class RunState {
    ExpireStock();sim.activeShop=false;
   }
   if(studio)Post(2,"Hosting",-2,cost:2);
-  if(desk){int n=Sum(lots)+Sum(m.transit);if(n>0)Post(3,"Storage",-n,cost:n);}
+  if(desk){foreach(var c in cargo)c.storage++;int n=Sum(lots)+Sum(m.transit);if(n>0)Post(3,"Storage",-n,cost:n);}
   for(int k=m.team.Count-1;k>=0;k--){
-   var e=m.team[k];int salary=e.owed;
+   var e=m.team[k];CloseShift(e);int salary=e.owed;
    if(salary>0)Post(e.role+1,"Payroll "+e.name,-salary,cost:salary);
    e.lifetimeOutput+=e.output;e.days++;e.morale=Math.Clamp(e.morale+(cash<0?-22:e.leave?9:e.wage<Expected(e.role)?-7+e.loyalty/2:2),0,100);
    e.stamina=Math.Clamp(e.stamina+(e.leave?30:e.output>4?-8:5),0,100);
@@ -90,7 +90,7 @@ public partial class RunState {
   RecordDemand();Competition();LogDay();closing=cash;day++;
   if(day>7&&!week){week=true;won=Effort>=10&&VentureProfit>=40;}
   if(week&&!won&&Effort>=10&&VentureProfit>=40)recovered=true;
-  m.minute=rules.dayStart;Deliver();Economy(true);
+  m.minute=rules.dayStart;Deliver();Economy(true);ReachCustomers();
   served=missed=0;openedDay=0;StartLedger();
  }
  string Finish(string title,int pay,int minutes,int skill,int errors=0){
@@ -117,9 +117,10 @@ public partial class RunState {
   return "Away "+h+"h • "+(sim.autoCount-n)+" orders • cash change "+(cash-before);
  }
  public int Expected(int role)=>Index(new[]{12,22,15}[role])+Math.Max(0,sim.employment-90)/3;
+ public int quickHires;
  public string Employ(int role){
   int wage=Expected(role);if(Worker(role)!=null||cash<35+wage||!(role==0?leased:role==1?studio:desk))return "Open company and fund hiring";
-  Post(role+1,"Recruitment",-35,cost:35);var e=new Employee{role=role,wage=wage,owed=wage,name=new[]{"Dev","Isha","Kabir"}[role],skill=2+Roll(930+role,5)};
+  Post(role+1,"Recruitment",-35,cost:35);var e=new Employee{id=-(++quickHires),communication=2+Roll(200+quickHires,8),loyalty=Roll(300+quickHires,6),role=role,wage=wage,owed=wage,name=new[]{"Dev","Isha","Kabir"}[role],skill=2+Roll(930+role,5)};
   sim.team.Add(e);if(role==0)staff=1;Advance(30);return e.name+" hired";
  }
 }

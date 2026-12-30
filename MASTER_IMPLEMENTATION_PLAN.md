@@ -36,3 +36,7 @@ The next release gates include longer queues with collision avoidance, full NPC 
 ## Retail and studio update
 
 Use the current column of the [register](REQUIREMENTS_TRACEABILITY.md). Keep the V5 models outside Unity pending side-by-side review. Android hardware acceptance remains separate from build verification.
+
+## Shipments, reviews and marketing
+
+Extend the original retail campaign and core payroll checks to branches. Keep visual acceptance and hardware checks separate from simulation verification.

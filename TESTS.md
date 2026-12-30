@@ -54,3 +54,7 @@ SimulationTests checks rival totals, persistence, failure, restructuring, person
 ## Retail and studio update
 
 See [acceptance checks](Reports/AcceptanceQA.md) for Verification, BusinessDay, StudioChecks and the three independent RestartChecks editor sessions.
+
+## Shipments, reviews and marketing
+
+DeskChecks and CampaignChecks run with SimulationTests. RestartChecks now includes live cargo and marketing. See [market QA](Reports/MarketQA.md).

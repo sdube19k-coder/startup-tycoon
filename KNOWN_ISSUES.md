@@ -17,3 +17,7 @@ Promotions and forecasts apply to the original retail shop. Booking reminders re
 ## Retail and studio update
 
 The studio has three concurrent briefs and one subscription product. Statements use journal labels for categorization. The original shop has three suppliers. V5 is a review candidate only. Hands, hair, facial movement and silhouettes still differ from the artwork. S25 Ultra testing is blocked. See [acceptance limits](Reports/AcceptanceQA.md).
+
+## Shipments, reviews and marketing
+
+Legacy aggregate inventories preserve total book and grade but lack historic vendor detail. Marketing targets five existing retail contacts. Full team reviews are limited to the three core roles. See [market QA](Reports/MarketQA.md).

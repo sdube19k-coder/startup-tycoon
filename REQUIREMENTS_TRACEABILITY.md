@@ -1,6 +1,6 @@
 # Requirement register
 
-The baseline column records the provisional audit at 72281f7. Use the current column for scope. Source names refer to Assets/*.cs unless a document is named. Tests refer to [the QA report](Reports/SimulationQA.md). [Expansion evidence](Reports/ExpansionQA.md) covers the newer tests. [Interior checks](Reports/InteriorsQA.md) cover station and venue changes. A related test on a partial row covers only the listed system. Treat any behavior outside its assertions as unverified. Missing rows identify the nearest extension point. See [acceptance checks](Reports/AcceptanceQA.md) for the workday, retail, studio and restart suites. No device results are inferred from builds.
+The baseline column records the provisional audit at 72281f7. Use the current column for scope. Source names refer to Assets/*.cs unless a document is named. Tests refer to [the QA report](Reports/SimulationQA.md). [Expansion evidence](Reports/ExpansionQA.md) covers the newer tests. [Interior checks](Reports/InteriorsQA.md) cover station and venue changes. A related test on a partial row covers only the listed system. Treat any behavior outside its assertions as unverified. Missing rows identify the nearest extension point. See [acceptance checks](Reports/AcceptanceQA.md) for the workday, retail, studio and restart suites. [Market checks](Reports/MarketQA.md) cover shipments, shifts and campaigns. No device results are inferred from builds.
 
 
 ## 1. Primary objective
@@ -171,7 +171,7 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 6.24 | Brand loyalty | Missing | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
 | 6.25 | Shopping frequency | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
 | 6.26 | Satisfaction | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
-| 6.27 | Purchase history | Partially implemented | Partially implemented | Week + Procurement | Verification + BusinessDay | CRM restored, individual basket history needs testing |
+| 6.27 | Purchase history | Partially implemented | Implemented and verified | Week + Network | CampaignChecks | SKU receipt on a single-item sale |
 | 6.28 | Waiting-time tolerance | Partially implemented | Implemented and verified | Week + Procurement | Verification + BusinessDay | Original shop with five SKUs |
 | 6.29 | Customers should browse, queue, purchase, abandon purchases or visit competitors. | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
 | 6.30 | Allow players to configure: | Partially implemented | Partially implemented | Week + LedgerUI | B / I | Original shop with three distributors |
@@ -278,22 +278,22 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 |---|---|---|---|---|---|---|
 | 8.1 | Expand the existing commodity trading system. | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
 | 8.2 | Include: | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.3 | Wholesale buying and selling | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.4 | Multiple suppliers | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.5 | Buyer contracts | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.6 | Commodity price fluctuations | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.7 | Transportation costs | Missing | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.8 | Storage costs | Missing | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.9 | Delivery delays | Missing | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.10 | Quality grades | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.11 | Supply shortages | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.3 | Wholesale buying and selling | Partially implemented | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
+| 8.4 | Multiple suppliers | Partially implemented | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
+| 8.5 | Buyer contracts | Partially implemented | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
+| 8.6 | Commodity price fluctuations | Partially implemented | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
+| 8.7 | Transportation costs | Missing | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
+| 8.8 | Storage costs | Missing | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
+| 8.9 | Delivery delays | Missing | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
+| 8.10 | Quality grades | Partially implemented | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
+| 8.11 | Supply shortages | Partially implemented | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
 | 8.12 | Market demand | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.13 | Negotiation | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.14 | Profit margins | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.15 | Inventory risk | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.13 | Negotiation | Partially implemented | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
+| 8.14 | Profit margins | Partially implemented | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
+| 8.15 | Inventory risk | Partially implemented | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
 | 8.16 | Prices should respond to economic conditions, supply, demand and market events. | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.17 | Players should be able to lose money through poor purchasing decisions, excessive inventory or adverse price movements. | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
-| 8.18 | Provide historical price charts, market news and risk indicators. | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
+| 8.17 | Players should be able to lose money through poor purchasing decisions, excessive inventory or adverse price movements. | Partially implemented | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
+| 8.18 | Provide historical price charts, market news and risk indicators. | Partially implemented | Implemented and verified | Cargo + Wholesale + TradeUI | DeskChecks / D / Operations61,82 | Three commodities, one pending shipment per commodity |
 | 8.19 | Do not make market price movements completely predictable or guarantee profitable trades. | Partially implemented | Partially implemented | Wholesale + TradeUI | Wholesale / D | One order per commodity |
 
 ## 9. Implement advanced CRM
@@ -303,27 +303,27 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 9.1 | Create a shared CRM platform available to all player-owned businesses. | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 | 9.2 | Every customer and company must have a persistent record. | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 | 9.3 | Store: | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.4 | Customer ID | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.5 | Name | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.4 | Customer ID | Partially implemented | Implemented and verified | Simulation + Week | Verification | Ten seeded contacts, retail preference and spending checks |
+| 9.5 | Name | Partially implemented | Implemented and verified | Simulation + Week | Verification | Ten seeded contacts, retail preference and spending checks |
 | 9.6 | Company | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 | 9.7 | Contact details | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 | 9.8 | Industry | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.9 | Budget | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.10 | Preferences | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.9 | Budget | Partially implemented | Implemented and verified | Simulation + Week | Verification | Ten seeded contacts, retail preference and spending checks |
+| 9.10 | Preferences | Partially implemented | Implemented and verified | Simulation + Week | Verification | Ten seeded contacts, retail preference and spending checks |
 | 9.11 | Relationship score | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.12 | Purchase history | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.13 | Communication history | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.12 | Purchase history | Partially implemented | Implemented and verified | Campaigns + Network | CampaignChecks / SimulationTests | Retail receipts and lead events, scheduled CRM contacts |
+| 9.13 | Communication history | Partially implemented | Implemented and verified | Campaigns + Network | CampaignChecks / SimulationTests | Retail receipts and lead events, scheduled CRM contacts |
 | 9.14 | Active opportunities | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 | 9.15 | Previous contracts | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 | 9.16 | Outstanding payments | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 | 9.17 | Complaints | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.18 | Follow-up schedules | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.18 | Follow-up schedules | Partially implemented | Implemented and verified | Campaigns + Network | CampaignChecks / SimulationTests | Retail receipts and lead events, scheduled CRM contacts |
 | 9.19 | Implement: | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 | 9.20 | Lead management | Missing | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.21 | Customer segmentation | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.21 | Customer segmentation | Partially implemented | Implemented and verified | Campaigns + Network | CampaignChecks / SimulationTests | Retail receipts and lead events, scheduled CRM contacts |
 | 9.22 | Sales pipeline | Missing | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 | 9.23 | Follow-up reminders | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
-| 9.24 | Conversion tracking | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
+| 9.24 | Conversion tracking | Partially implemented | Implemented and verified | Campaigns + Network | CampaignChecks / SimulationTests | Retail receipts and lead events, scheduled CRM contacts |
 | 9.25 | Customer retention | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 | 9.26 | Repeat purchases | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
 | 9.27 | Referral tracking | Partially implemented | Partially implemented | Network + NetworkUI | CRM | No full sales forecast |
@@ -336,31 +336,31 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 
 | ID | Requirement | Baseline | Current | Source | Evidence | Limit |
 |---|---|---|---|---|---|---|
-| 10.1 | Implement a complete marketing system. | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.2 | Support: | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.3 | Local advertisements | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.4 | Flyers | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.5 | Social media campaigns | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.6 | Digital advertisements | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.7 | Search marketing | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.8 | Email campaigns | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.9 | Referral programs | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.10 | Sponsorships | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.11 | Business networking | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.12 | Sales representatives | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.13 | Promotional events | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.14 | Each campaign should have: | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.15 | Budget | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.16 | Duration | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.17 | Target audience | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.18 | Reach | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.19 | Lead generation | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.20 | Conversion probability | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.21 | Customer acquisition cost | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.22 | Return on marketing investment | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.23 | Marketing effectiveness should depend on brand reputation, product quality, customer targeting, competition and campaign execution. | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.24 | Allow campaigns to fail or produce poor returns. | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
-| 10.25 | Customers acquired through marketing must become real entities within the customer and CRM systems. | Missing | Partially implemented | Operations + Week | Campaign | Retail attribution only |
+| 10.1 | Implement a complete marketing system. | Missing | Partially implemented | Campaigns + Week | CampaignChecks | Retail attribution only |
+| 10.2 | Support: | Missing | Partially implemented | Campaigns + Week | CampaignChecks | Retail attribution only |
+| 10.3 | Local advertisements | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.4 | Flyers | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.5 | Social media campaigns | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.6 | Digital advertisements | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.7 | Search marketing | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.8 | Email campaigns | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.9 | Referral programs | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.10 | Sponsorships | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.11 | Business networking | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.12 | Sales representatives | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.13 | Promotional events | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.14 | Each campaign should have: | Missing | Partially implemented | Campaigns + Week | CampaignChecks | Retail attribution only |
+| 10.15 | Budget | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.16 | Duration | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.17 | Target audience | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.18 | Reach | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.19 | Lead generation | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.20 | Conversion probability | Missing | Partially implemented | Campaigns + Week | CampaignChecks | Retail attribution only |
+| 10.21 | Customer acquisition cost | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.22 | Return on marketing investment | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.23 | Marketing effectiveness should depend on brand reputation, product quality, customer targeting, competition and campaign execution. | Missing | Partially implemented | Campaigns + Week | CampaignChecks | Retail attribution only |
+| 10.24 | Allow campaigns to fail or produce poor returns. | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
+| 10.25 | Customers acquired through marketing must become real entities within the customer and CRM systems. | Missing | Implemented and verified | Campaigns + Week + CampaignUI | CampaignChecks | Retail shop, five persistent contacts, one campaign at a time |
 
 ## 11. Employee and human resource management
 
@@ -368,33 +368,33 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 |---|---|---|---|---|---|---|
 | 11.1 | Employees must be independent simulated characters. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
 | 11.2 | Each employee should have: | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.3 | Name and identity | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.4 | Job role | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.5 | Experience | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.6 | Technical skills | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.3 | Name and identity | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.4 | Job role | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.5 | Experience | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.6 | Technical skills | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
 | 11.7 | Communication skills | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.8 | Productivity | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.8 | Productivity | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
 | 11.9 | Salary expectations | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.10 | Loyalty | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.11 | Morale | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.10 | Loyalty | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.11 | Morale | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
 | 11.12 | Energy | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.13 | Attendance | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.14 | Performance history | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.13 | Attendance | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.14 | Performance history | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
 | 11.15 | Implement: | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.16 | Recruitment | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.17 | Job advertisements | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.18 | Candidate interviews | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.16 | Recruitment | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.17 | Job advertisements | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.18 | Candidate interviews | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
 | 11.19 | Salary negotiation | Missing | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.20 | Hiring | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.21 | Training | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.22 | Promotions | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.23 | Bonuses | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.24 | Performance reviews | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.25 | Shift scheduling | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.26 | Leave management | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.27 | Resignation | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.28 | Employee termination | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
-| 11.29 | Replacement hiring | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
+| 11.20 | Hiring | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.21 | Training | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.22 | Promotions | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.23 | Bonuses | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.24 | Performance reviews | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.25 | Shift scheduling | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.26 | Leave management | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.27 | Resignation | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.28 | Employee termination | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
+| 11.29 | Replacement hiring | Partially implemented | Implemented and verified | ShiftReview + Recruitment + SimulationClock | DeskChecks / BusinessDay / SimulationTests | Core team only, one employee per role |
 | 11.30 | Employees should have different skills and personalities. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
 | 11.31 | Underpaid or overworked employees may become dissatisfied, perform poorly or resign. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
 | 11.32 | Experienced employees should improve business performance but cost more. | Partially implemented | Partially implemented | Recruitment + SiteTeam | Staffing / Shift review | One specialist per industry site |
@@ -991,14 +991,14 @@ The baseline column records the provisional audit at 72281f7. Use the current co
 | 33.11 | `CHANGELOG.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
 | 33.12 | `README.md` | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
 | 33.13 | Provide: | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.14 | Updated Unity source code | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
+| 33.14 | Updated Unity source code | Partially implemented | Implemented and verified | Assets + Reports + docs/simulation | MarketQA | Desktop execution, Android package only |
 | 33.15 | Updated configuration assets | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.16 | Automated test suite | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.17 | Windows playable build | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.18 | Android APK | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.19 | Actual gameplay screenshots | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
+| 33.16 | Automated test suite | Partially implemented | Implemented and verified | Assets + Reports + docs/simulation | MarketQA | Desktop execution, Android package only |
+| 33.17 | Windows playable build | Partially implemented | Implemented and verified | Assets + Reports + docs/simulation | MarketQA | Desktop execution, Android package only |
+| 33.18 | Android APK | Partially implemented | Implemented and verified | Assets + Reports + docs/simulation | MarketQA | Desktop execution, Android package only |
+| 33.19 | Actual gameplay screenshots | Partially implemented | Implemented and verified | Assets + Reports + docs/simulation | MarketQA | Desktop execution, Android package only |
 | 33.20 | Gameplay demonstration video | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
-| 33.21 | Financial simulation reports | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
+| 33.21 | Financial simulation reports | Partially implemented | Implemented and verified | Assets + Reports + docs/simulation | MarketQA | Desktop execution, Android package only |
 | 33.22 | Performance profiling results | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
 | 33.23 | Updated visual audit | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |
 | 33.24 | Save migration report | Partially implemented | Partially implemented | README.md | Reports | Device evidence absent |

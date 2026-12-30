@@ -27,3 +27,7 @@ Added a second customer in line, visible specialists, morale and attendance, ret
 ## Retail and studio update
 
 Added product ordering rules, vendor invoices, stock damage, statements, software scoping, four payment models and a subscription business. Added isolated restart tests and V5 Blender candidates.
+
+## Shipments, reviews and marketing
+
+Added shipment-level expense tracking, corrected mixed grades, introduced weekly reviews and expanded local marketing to eleven channels.

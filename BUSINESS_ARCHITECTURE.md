@@ -43,3 +43,7 @@ RetailMarket prepares per-product costs and quantities from aggregate balances o
 ## Retail and studio update
 
 Procurement and TradeCredit manage orders and bills on RunState. StudioDeals handles scoped projects, Subscription runs nightly service and billing, and ReportsPanel groups the existing journal into rolling windows. These use the shared simulation save.
+
+## Shipments, reviews and marketing
+
+Cargo is a FIFO subledger reconciled to quantity, grade and book value. Employee records retain shift snapshots. Campaigns maintain unique retail contact masks and track checkout margins.

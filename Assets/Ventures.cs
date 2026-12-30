@@ -18,13 +18,13 @@ public partial class RunState{
  }
  public int CustomerCount{get{int c=0;foreach(int n in orders)if(n>0)c++;return c;}}
  public int Rate(int i,int when)=>Math.Max(2,sim.market[i]+(Working(2)?1:3)+(supplier==1?-4:supplier==2?3:0));
- public int ExitPrice(int i)=>sim.market[i]-1+Quality(i)+(follow[8+i%2]>=day?2:0);
+ public int ExitPrice(int i)=>Spot(i,0);
  public int TimeNeeded(int i)=>sim.lead==i&&sim.buildStage>=2?sim.estimate:backlog.Find(x=>x.lead==i&&x.stage>=2)?.estimate??Estimate(i);
  public int Offer(int i)=>ProjectQuote(i);
  public int DevCost=>(tools?10:14)+OutputPenalty*2;
  public int VentureProfit{get{int sum=total+softwareNet+tradeNet;foreach(var o in outlets)sum+=sim.net[o.id];return sum;}}
  public int Effort=>sales+delivered*5+Math.Min(6,trades*2)+Math.Min(5,(sim.skill[0]+sim.skill[5]+sim.skill[6])/3);
- public int Exposure{get{int n=0;for(int i=0;i<3;i++)n+=lots[i]*ExitPrice(i);return n;}}
+ public int Exposure{get{int n=0;for(int i=0;i<3;i++)n+=Mark(i);return n;}}
  public void Contact(int i,int amount,int unit=-1,string memo="Payment"){
   LogClient(i,unit<0?(i<5?1:i<8?2:3):unit,memo,amount);
   if(lastSeen[i]!=day)clientDay++;
@@ -56,13 +56,15 @@ public partial class RunState{
     if(!desk||i>2||m.transit[i]!=0||lots[i]>=12||m.available[i]<=0)break;
     int buy=Rate(i,day)+Freight;if(cash<buy)break;
     Post(3,"Freight and "+AssetsList[i],-buy,goods:buy);
+    cargo.Add(new Shipment{sku=i,source=supplier,cost=buy,ordered=day,freight=Freight,grade=supplier==1?-2:supplier==2?3:0});
+    if(Working(2))Worker(2).output++;
     m.available[i]--;basis[i]+=buy;m.transit[i]=1;m.dueAt[i]=Now+TransitTime;grade[i]+=supplier==1?-2:supplier==2?3:0;Advance(30);return "Transit "+TransitTime/60+"h from order";
    case 5:
     if(!desk||i>2||lots[i]==0||m.transit[i]!=0)break;
     StartLedger();division="Trading";
-    int cost=basis[i]/lots[i],sale=ExitPrice(i);grade[i]-=Quality(i);basis[i]-=cost;lots[i]--;
+    int sale=ExitPrice(i),margin=SpotMargin(i),cost=ReleaseCargo(i);
     Post(3,"Wholesale "+AssetsList[i],sale,goods:-cost,earn:sale,cost:cost);
-    Contact(8+i%2,sale);trades++;m.skill[7]++;Advance(60);return "Net "+(sale-cost)+" before storage";
+    Contact(8+i%2,sale,3,"Spot "+AssetsList[i]);trades++;m.skill[7]++;Advance(60);return "Margin "+margin+" after storage";
    case 6:
     if(!desk)break;Rest();return "Next session";
    case 7:

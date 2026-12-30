@@ -2,6 +2,18 @@
 
 Start with $100 in Market Quarter. Earn a wage at SuperMart, then decide how much cash to keep for stock, payroll and living costs. You can run a shop, take software projects and trade wholesale goods at the same time.
 
+## Shipments, people and advertising
+
+In **Wholesale**, open **Shipment ledger** to compare the next sale with its freight-inclusive cost and accumulated storage. The screenshot shows why a $33 sale loses $6 on a $37 shipment after two nights in storage.
+
+In **Recruitment**, select a filled role and choose **Review**. In **Local outreach**, open **Campaigns & results** to choose an audience and track buyers. The example campaign spent $80 and reached three leads. None has purchased yet.
+
+| Shipment ledger | Employee review | Campaign results |
+|---|---|---|
+| ![Shipment ledger](docs/simulation/Operations82.png) | ![Review](docs/simulation/Operations83.png) | ![Results](docs/simulation/Operations84.png) |
+
+[Current test report and limits](Reports/MarketQA.md) · [Requirement register](REQUIREMENTS_TRACEABILITY.md)
+
 ## Running the shop and studio
 
 Open **Operations → Supply → Purchase orders** to choose a product, vendor, reorder point and quantity. Compare cash and credit before placing the order. Use **Bills** to settle invoices. Open **Finance → Statements** to see why profit and cash changed by different amounts.

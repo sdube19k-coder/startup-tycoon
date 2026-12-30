@@ -23,3 +23,7 @@ Verify branches with distressed ownership changes and old loans. Test competitor
 ## Retail and studio update
 
 Completed the seeded workday, supplier settlement, studio billing and offline restart fixtures. See [remaining scope](REQUIREMENTS_TRACEABILITY.md) for open work, including character review and phone testing.
+
+## Shipments, reviews and marketing
+
+Next checks include seller-side commodity negotiation, branch-level campaign attribution, broader role coverage and on-device testing. See [market QA](Reports/MarketQA.md).

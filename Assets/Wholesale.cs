@@ -6,7 +6,7 @@ public partial class RunState {
  public int Freight=>Math.Max(1,(Working(2)?1:3)+(supplier==2?2:0)-(vehicle?1:0));
  public int TransitTime=>supplier==0?120:supplier==1?420:60;
  public int BidOrder(int i)=>sim.market[i]+3+Roll(i+828,9)+sim.mood/8;
- public int Quality(int i)=>lots[i]==0?0:grade[i]/lots[i];
+ public int Quality(int i)=>lots[i]==0?0:CargoAt(i)?.grade??0;
  public string Tender(int i,int action){
   if(!desk||Inside||i<0||i>2)return "Open the trading desk";
   if(action==0){supplier=(supplier+1)%3;return Dealers[supplier];}
@@ -23,10 +23,10 @@ public partial class RunState {
    deal[i]+=delta;sim.skill[1]++;Advance(45);return delta>0?"Buyer raised price":"Price reduced";
   }
   if(lots[i]<2||sim.transit[i]>0)return "Need two settled lots";
-  int amount=(deal[i]+Quality(i))*2,b=basis[i]*2/lots[i];
-  grade[i]-=Quality(i)*2;basis[i]-=b;lots[i]-=2;
+  int amount=deal[i]*2+CargoAt(i).grade+CargoAt(i,1).grade,holding=CargoAt(i).storage+CargoAt(i,1).storage;
+  int b=ReleaseCargo(i)+ReleaseCargo(i);
   Post(3,"Buyer contract",amount,goods:-b,earn:amount,cost:b);Contact(8+i%2,amount,3,"Wholesale x2");
-  trades+=2;deal[i]=0;Advance(60);return "Margin $"+(amount-b);
+  trades+=2;deal[i]=0;Advance(60);return "Margin $"+(amount-b-holding);
  }
  void ExpireDeals(){
   for(int i=0;i<3;i++)if(deal[i]>0&&day>=expiresDeal[i]){

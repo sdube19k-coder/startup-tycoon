@@ -28,18 +28,7 @@ public partial class RunState {
     if(action==10){e.leave=true;return "Rest of shift excused";}
     Post(i+1,"Final pay "+e.name,-e.owed,cost:e.owed);m.team.Remove(e);if(i==0)staff=0;return "Employment ended";
    }
-   case 12:{
-    if(!leased||i>2||m.marketingUntil>=day)return "Check shop or active campaign";
-    int n=rules.marketingCost*(i+1);
-    if(cash<n)break;
-    Post(1,"Campaign",-n,cost:n);m.marketingUntil=day+2;m.marketingSpend=n;m.adType=i;
-    m.marketingHits=m.marketingGross=m.adLeads=0;
-    for(int k=0;k<5;k++){
-     var p=m.people[k];int chance=15+10*i+rep+m.skill[3]-RivalAds+p.satisfaction/5;
-     if(Roll(710+k,100)<chance){p.origin=i+1;p.called=day;follow[k]=day+2;m.adLeads++;}
-    }
-    m.skill[3]++;Advance(60);return m.adLeads+" leads reached";
-   }
+   case 12:return StartCampaign(i,0,3,1);
    case 13:
     if(!leased)break;m.discount=!m.discount;return m.discount?"$2 discount per unit":"Standard pricing";
    case 14:
@@ -51,7 +40,7 @@ public partial class RunState {
     m.run=1;Advance(180);return "POS live • two more shoppers";
    case 16:
     if(!leased||!desk||lots[0]<1||m.transit[0]!=0||Held+2>rules.capacity)break;
-    int cost=basis[0]/lots[0];grade[0]-=Quality(0);basis[0]-=cost;lots[0]--;
+    int cost=ReleaseCargo(0);
     Record(3,"Transfer stock",0,goods:-cost,capital:-cost);
     Record(1,"Receive stock",0,goods:cost,capital:cost);
     for(int j=0;j<2;j++)m.lots.Add(new BatchLot{sku=4,price=(cost+j)/2,count=1,expires=day+90});

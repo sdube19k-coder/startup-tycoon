@@ -40,11 +40,11 @@ public partial class RunState {
   if(demandHistory==null||demandHistory.Length!=35){demandHistory=new int[35];demandDays=0;}
   foreach(var site in outlets)if(site.permitUntil==0)site.permitUntil=day+rules.permitDays-1;
   foreach(var site in outlets)if(site.wage>0&&site.tenure==0&&site.morale==0){site.morale=80;site.stamina=100;site.outputAtDawn=site.output;}
-  InitFirms();if(catalog>0){Bootstrap();UpgradeBooks();OpenMarket();return;}
+  InitFirms();if(catalog>0){Bootstrap();RestoreCargo();UpgradeBooks();OpenMarket();return;}
 
   reserve=new int[5];rack=new int[5];tags=(int[])Standard.Clone();sold=new int[5];income=new int[5];
   for(int i=0;i<stock;i++)reserve[i%5]++;
-  catalog=1;reportDay=0;Bootstrap();UpgradeBooks();OpenMarket();if(phase==6){FillAll();StartLedger();}
+  catalog=1;reportDay=0;Bootstrap();RestoreCargo();UpgradeBooks();OpenMarket();if(phase==6){FillAll();StartLedger();}
  }
 
  public int UnitCost(int i,bool delayed=false)=>Math.Max(2,Index(Cost[i])+(sim.supply<80?2:0)-(delayed?(SupplierTerms?2:1):0)-(sim.skill[1]>=8?1:0));
@@ -121,7 +121,7 @@ public partial class RunState {
   if(b==null)throw new InvalidOperationException("Missing inventory");
   if(--b.count==0)sim.lots.Remove(b);
   Post(1,"Sale "+p.name+" • "+Products[i],amount,goods:-b.price,earn:amount,cost:b.price);
-  if(sim.marketingUntil>=day&&p.called>=day-2&&p.origin>0){if(primary)sim.marketingHits++;sim.marketingGross+=amount-b.price;}
+  AttributeBasket(id,amount-b.price,primary);
   rack[i]--;stock--;sold[i]++;purchased[i]++;sales++;units++;
   sim.stockSpent[i]+=b.price;income[i]+=amount;gross+=amount;cogs+=b.price;profit=gross-cogs-Overhead;
  }

@@ -31,6 +31,8 @@ using System.Collections.Generic;
  public int cash=245,stock=22,book=220,staff=1,markup=7,reputation=5,ad,sales,revenue,cost,branches=1,previous;
 }
 [Serializable] public class Employee {
+ public System.Collections.Generic.List<ShiftRecord> shifts=new();
+ public int reviewed,reviewCount;
  public int id,communication,loyalty,promotions,lifetimeOutput;public string name;public int role,skill,wage,morale=75,stamina=100,days,output,absences,start=540,owed;
  public bool present=true,leave;
 }
@@ -122,7 +124,7 @@ public partial class RunState{
   for(int i=0;i<sim.funds.Length;i++)if(sim.funds[i]+sim.book[i]+sim.plant[i]+sim.ar[i]!=sim.owed[i]+sim.equity[i]||sim.book[i]<0||sim.ar[i]<0)return false;
   int value=0;int[] q=new int[5];foreach(var b in sim.lots){value+=b.count*b.price;if(b.arrival==0)q[b.sku]+=b.count;}
   for(int i=0;i<5;i++)if(reserve[i]<0||rack[i]<0||q[i]!=reserve[i]+rack[i])return false;
-  return value==sim.book[1]&&Sum(basis)==sim.book[3]&&sim.book[0]==invested+sim.marketFund+bondFace+shareBasis;
+  return value==sim.book[1]&&CargoBalanced()&&Sum(basis)==sim.book[3]&&sim.book[0]==invested+sim.marketFund+bondFace+shareBasis;
  }
  void Economy(bool advance){
   var m=sim;

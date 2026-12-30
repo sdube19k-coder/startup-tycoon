@@ -26,7 +26,8 @@ public partial class Town{
     Row(0,308,82,e.name,""+e.days,""+(e.lifetimeOutput+e.output),""+e.absences);
     Row(-1,420,65,"Pay","Skill","Morale","Energy");
     Row(0,486,82,Money(e.wage),""+e.skill,e.morale+"%",e.stamina+"%");
-    if(Button("Promote   +$4 per day",624))Managed(s.Recruit(teamRole,5,0));
+    if(Tap("Review",55,624,294))Visit(83);
+    if(Tap("Promote +$4",362,624,296,true))Managed(s.Recruit(teamRole,5,0));
     if(Button("End employment   "+Money(e.owed),737,false))Command(11,teamRole);
    }
   }else{

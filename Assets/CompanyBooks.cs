@@ -58,9 +58,9 @@ public partial class RunState{
     Transfer(u,0,50);return "Owner withdrew $50";
    case 5:
     if(o.kind!=0||!desk||lots[0]==0||sim.transit[0]!=0||o.shelf[4]!=0)return "Need settled coffee and empty coffee shelf";
-    int cost=basis[0]/lots[0];
+    int cost=CargoAt(0).cost;
     if(sim.funds[u]<cost)return "Insufficient local funds";
-    grade[0]-=Quality(0);lots[0]--;basis[0]-=cost;
+    ReleaseCargo(0);
     Record(3,"Coffee to site "+u,cost,goods:-cost);
     Record(u,"Coffee from trading",-cost,goods:cost);
     o.shelf[4]=1;o.cost[4]=cost;o.expires[4]=day+rules.shelfLife[4];

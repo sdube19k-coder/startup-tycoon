@@ -31,6 +31,8 @@ public static class RestartChecks{
   a.Employ(0);a.sim.autoBuy=true;a.Staffing(a.Site(1),0);a.SecureFixture();
   a.scopes[0].billing=3;a.sim.priceOffer=a.sim.clientBudget;a.Venture(3);
   Require(a.scopes[0].prepaid>0,"outstanding advance");
+  a.StartCampaign(3,0,5,2);a.Venture(4,1);
+  Require(a.Latest!=null&&a.CargoAt(1)!=null,"campaign and shipment");
   a.vendor[2]=2;a.orderSize[2]=3;a.PlaceOrder(2,true);
   a.Schedule(4,10);a.Contact(2,0,1,"Check stock");a.CheckIn(1);
   a.lastUtc=Epoch;a.Save();

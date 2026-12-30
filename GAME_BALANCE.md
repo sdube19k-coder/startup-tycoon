@@ -32,3 +32,7 @@ The three-rival fixture supersedes the earlier one-rival comparison. All four ma
 ## Retail and studio update
 
 Supplier lead times are 1, 3 or 6 hours. Credit is due in three days. Late bills add 5% weekly with a $1 minimum. Subscription launch costs $120, campaigns $18, updates $28 and support $8. These are initial tuning values.
+
+## Shipments, reviews and marketing
+
+Storage costs $1 per lot each night including transit. Reviews take one hour per employee every seven days. Coaching costs $18. Campaigns run one to seven days at one of three budget levels.

@@ -30,3 +30,7 @@ Shoppers compare available offers, distance, price, service, quality, reputation
 ## Retail and studio update
 
 A purchase on credit adds stock in transit and a payable. Settlement removes the liability and cash. Damage writes off inventory. Advances and milestones are liabilities until delivery. Subscription projections turn into sales only at billing. Hosting continues even with no subscribers.
+
+## Shipments, reviews and marketing
+
+Freight is part of shipment cost. Storage posts nightly and is shown in shipment margin without a second journal expense. Advertising return uses attributed merchandise margin less campaign spend divided by spend.

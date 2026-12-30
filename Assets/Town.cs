@@ -277,6 +277,12 @@ public partial class Town:MonoBehaviour {
   groupSite=0;Visit(76);
   yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Operations76");
   if(!s.Distressed(s.outlets[0]))throw new System.Exception("No recovery scenario");
+  s=new RunState{cash=4000,seed=211};s.Init();s.Venture(1);s.Employ(2);s.Advance(120);
+  s.Venture(4);s.Advance(120);s.Tender(0,0);s.Venture(4);s.Rest();s.Rest();s.Apply(5);s.StartCampaign(1,0,5,2);
+  teamRole=2;commodity=0;
+  foreach(int screen in new[]{82,83,84}){
+   Visit(screen);yield return new WaitForSeconds(.3f);yield return new WaitForEndOfFrame();Capture("Operations"+screen);
+  }
   Debug.Log("Owned shop test passed");
   s=original;Snap();Application.Quit();
  }

@@ -9,6 +9,9 @@ public partial class Town {
   info=s.Operation(a,i);s.Save();Chime(false);
  }
  void Operations(){
+  if(panel==84){CampaignPanel();return;}
+  if(panel==83){ShiftPanel();return;}
+  if(panel==82){CargoPanel();return;}
   if(panel==81){ProductPanel();return;}
   if(panel==80){DealPanel();return;}
   if(panel==79){Payables();return;}
@@ -73,12 +76,12 @@ public partial class Town {
    if(Tap("Statements",365,832,290))Visit(78);
    if(s.late>0&&Tap("Extend loan 5d • $8",365,920,290))Command(14);
   }else if(panel==53){
-   Sheet("Local outreach",cash+"    /    Three-day campaigns");
+   Sheet("Local outreach",cash+"    /    Retail marketing");
    Row(-1,216,64,"Leads","Orders","Margin","Spend");
    Row(0,280,72,""+m.adLeads,""+m.marketingHits,Money(m.marketingGross),Money(m.marketingSpend));
    Txt("Attributed margin less spend   "+Money(m.marketingGross-m.marketingSpend),64,350,590,45);
-   if(m.marketingUntil>=s.day)Txt("Campaign runs through day "+m.marketingUntil,60,520,600,100);
-   else for(int i=0;i<3;i++)if(Button(new[]{"Flyers","Social ads","Street event"}[i]+"   /   "+Money((i+1)*rules.marketingCost),500+105*i,false))Command(12,i);
+   if(Button("Campaigns & results",520))Visit(84);
+   Txt(m.marketingUntil>=s.day?"Campaign active through day "+m.marketingUntil:"Choose a channel, audience, duration and budget.",60,632,600,114,24);
    if(Tap("Stock planner",55,395,296))Visit(71);
    if(Tap("Calendar",365,395,300))Visit(72);
    if(Button(m.discount?"Remove discount":"Reduce shelf prices by $2",819))Command(13);
